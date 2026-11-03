@@ -2,11 +2,11 @@
 
 **Weiqi Luo / B01089309 · COM661 Vinyl Record Discussion API**
 
-> 本指南对应 `submission/` 唯一最新版（旧版已冻结到 `_frozen/`）：**25 个操作、五个 Blueprint、完整元数据 PUT、可解释的相似唱片推荐**。
+> 本指南对应 `submission/` 唯一最新版（旧版已按要求删除）：**25 个操作、五个 Blueprint、完整元数据 PUT、可解释的相似唱片推荐**。
 >
 > 正式要求包含三部分：①应用领域与数据集；②使用 Postman 演示 API；③代码走查，重点解释复杂实现。**视频最长 5 分钟，建议控制在 4:45–4:55。**不要依靠超时容差。
 >
-> 这是新录/补录指南，不表示此前的视频未完成。若只补录新增功能，应替换原视频相应片段，避免拼接后超过总时长。旧的 `VIDEO_SCRIPT.md` 已随旧提交目录冻结到 `_frozen/`，不再适用于本轮。
+> 这是新录/补录指南，不表示此前的视频未完成。若只补录新增功能，应替换原视频相应片段，避免拼接后超过总时长。旧的 `VIDEO_SCRIPT.md` 和旧提交目录已按要求删除。
 
 ---
 
@@ -61,12 +61,12 @@ D:\Python\python.exe app.py --port 5001
 
 ### 3. 使用现有 Postman 集合和环境
 
-左侧选择 **`COM661 Vinyl API - Current Regression`**。如果里面已经有四个文件夹、共 **94 个请求**，就不用重新导入。
+左侧选择正式名称 **`COM661 Vinyl Record Discussion API`**。本次已将导入文件改为正式名称；先导入下方文件，后续不用反复导入。内部仍是四个文件夹、共 **94 个请求**。
 
-只有集合缺失或仍为旧的 77 请求版本时，才导入：
+本次请导入下面这个正式名称文件；之后只保留该集合即可：
 
 ```text
-postman/COM661_Vinyl_API_Test_Suite.postman_collection.json
+postman/COM661_Vinyl_Record_Discussion_API.postman_collection.json
 ```
 
 右上角保持原来的 **`CW1 Vinyl - PRIVATE LOCAL`** 环境，不替换它，不重新导入模板。它应继续使用本机原有配置：
@@ -77,7 +77,7 @@ postman/COM661_Vinyl_API_Test_Suite.postman_collection.json
 | `admin_username` | 原有管理员账号（本机为 `demo_admin`） |
 | `admin_password` | 原有私密密码，保持 secret 类型，不展示或导出 |
 
-- 集合名称应为 **COM661 Vinyl API - Current Regression**。
+- 集合名称应为 **COM661 Vinyl Record Discussion API**，不带 Current Regression 或 Test Suite 后缀。
 - 不要用旧的 `Test Suite` 历史集合冒充最新版。
 - **Final API Reference** 是 25 操作的文档参考集合，不是 94 请求的自动测试集合。
 - 不要新增 `release_id`、`created_release_id` 等同名环境变量；它们由测试脚本在集合作用域维护。
@@ -359,7 +359,7 @@ vinyl_api/mutations.py        → save
 - [ ] 没把演示评论当真实反馈，没把发行版本数当唯一专辑数。
 - [ ] 结果来自真正运行；没有把历史 77 请求结果说成最新版。
 - [ ] 没有密码、完整令牌、私密环境、通知或聊天弹窗入镜。
-- [ ] 视频和当前唯一的 `submission/` 版本一致，不使用 `_frozen/` 旧版。
+- [ ] 视频和当前唯一的 `submission/` 版本一致。
 
 ### 准确数字备查（不必全部念）
 

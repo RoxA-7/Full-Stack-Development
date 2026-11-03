@@ -1,0 +1,9 @@
+{
+  "previous_display_name": "COM661 Vinyl API - Current Regression",
+  "display_name": "COM661 Vinyl Record Discussion API",
+  "previous_collection_sha256": "8de34b82626c87ab3db007449659c5f06a5c95dabd942ec800e284f8fd41c4e5",
+  "content_excluding_display_name_sha256": "9277d926d5ab82b76f2cd3845a36607dfc9a304c9ae394ca654944771d36acba",
+  "collection_path": "postman/COM661_Vinyl_Record_Discussion_API.postman_collection.json",
+  "scope": "Only info.name and the filename change. Historical GUI/Newman evidence retains its original name and hash; no new execution is claimed.",
+  "collection_sha256": "ce4abe458f5a51a66f1e2db53a7ad4cd7825fe130724f03c175def4ab15e1f29"
+}

@@ -1,6 +1,6 @@
 # Vinyl Record Discussion API — 优化增强计划
 
-> 历史可选增强方案，并非本轮必做清单，也不是当前已实现功能声明。本轮实际执行结果见 `CW1_COMPLETION_PLAN.md`，当前提交产物见 `submission/`，旧版冻结于 `_frozen/`。
+> 历史可选增强方案，并非本轮必做清单，也不是当前已实现功能声明。本轮实际执行结果见 `CW1_COMPLETION_PLAN.md`，当前提交产物见 `submission/`，旧版已按要求删除。
 
 > 对象：`Full Stack S&D`（最新版，学生 Weiqi Luo / B01089309）
 > 依据：2026-10-23 更新的要求（`API Coursework Clinic - Detail.pdf`、`Slides`、`Top 5 Tips`、`CW1 Assessment Grid.xlsx`）+ `COM661 CW1 Specification.pdf` 的 rubric

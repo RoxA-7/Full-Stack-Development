@@ -18,7 +18,7 @@ request keeps its own test script.
 Usage:
     python dev/build_combined_postman.py
 Writes:
-    postman/COM661_Vinyl_API_Test_Suite.postman_collection.json
+    postman/COM661_Vinyl_Record_Discussion_API.postman_collection.json
 """
 import json
 from pathlib import Path
@@ -138,7 +138,7 @@ def main() -> int:
 
     combined = {
         "info": {
-            "name": "COM661 Vinyl API - Current Regression",
+            "name": "COM661 Vinyl Record Discussion API",
             "description": (
                 "All four test stages for the COM661 Vinyl Record Discussion API in a single "
                 "collection: public reads/recommendations, authentication, protected CRUD and aggregation "
@@ -153,7 +153,7 @@ def main() -> int:
         "variable": [variables[key] for key in variable_order],
     }
 
-    out = POSTMAN / "COM661_Vinyl_API_Test_Suite.postman_collection.json"
+    out = POSTMAN / "COM661_Vinyl_Record_Discussion_API.postman_collection.json"
     out.write_text(json.dumps(combined, ensure_ascii=False, indent=2), encoding="utf-8")
 
     # Enrich the resulting collection without changing request scripts or order.

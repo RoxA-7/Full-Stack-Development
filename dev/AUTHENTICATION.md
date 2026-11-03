@@ -75,6 +75,6 @@ D:\Python\python.exe dev\smoke_auth_api.py
 - 覆盖非法 JSON/输入、72 字节密码边界、管理员注册注入、JWT 篡改/算法/过期、角色实时更新、退出重放、应用重启、其他 token 不受影响、评论本人/他人/管理员政策、删除及损坏账户的拒绝行为。
 - 报告：`dev/auth_api_validation.json`、`dev/auth_api_pytest.xml`、`dev/auth_api_smoke_results.json`；不记录实际密码、token 或签名密钥。
 
-Postman：认证请求现已并入 `postman/COM661_Vinyl_API_Test_Suite.postman_collection.json` 的 `2. Authentication` 文件夹（16 请求）。**Test Suite 已实际执行 Runner 并导出**：77 请求 / 127 断言 / 0 失败。pytest/HTTP 冒烟不能代替要求的 Postman 自动化结果。
+Postman：认证请求现已并入 `postman/COM661_Vinyl_Record_Discussion_API.postman_collection.json` 的 `2. Authentication` 文件夹（16 请求）。**Test Suite 已实际执行 Runner 并导出**：77 请求 / 127 断言 / 0 失败。pytest/HTTP 冒烟不能代替要求的 Postman 自动化结果。
 
 实际启动 API 后手工注册、退出会正常写主库的账户/撤销集合，这是业务行为，不是种子重置。运行库已用原生 mongoexport 导出（10,000 条），提交包中的数据 zip 即该导出，不是初始种子快照。

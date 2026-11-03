@@ -31,7 +31,7 @@ CODE_PATTERNS = [
     "dev/*.py",
     "dev/requirements*.txt",
     "dev/*.md",
-    "postman/COM661_Vinyl_API_Test_Suite.postman_collection.json",
+    "postman/COM661_Vinyl_Record_Discussion_API.postman_collection.json",
     "postman/COM661_Vinyl_API_Documentation.postman_collection.json",
     "postman/*.md",
     "postman/environments/cw1_vinyl.local_environment.TEMPLATE.json",

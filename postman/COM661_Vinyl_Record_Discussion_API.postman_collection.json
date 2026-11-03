@@ -1,6 +1,6 @@
 {
   "info": {
-    "name": "COM661 Vinyl API - Current Regression",
+    "name": "COM661 Vinyl Record Discussion API",
     "description": "All four test stages for the COM661 Vinyl Record Discussion API in a single collection: public reads/recommendations, authentication, protected CRUD and aggregation statistics. Run the folders in order (1 -> 4); later requests reuse IDs and tokens captured by earlier ones. Stage 3 needs an environment supplying admin_username/admin_password. Requests 3.x create and then delete their own test release, so the seeded corpus is left untouched.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },

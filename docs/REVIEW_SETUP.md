@@ -97,12 +97,12 @@ Never share this directory.
 
 ## 6. Run Postman
 
-1. Import `postman/COM661_Vinyl_API_Test_Suite.postman_collection.json`.
+1. Import `postman/COM661_Vinyl_Record_Discussion_API.postman_collection.json`.
 2. Import `postman/environments/cw1_vinyl.local_environment.TEMPLATE.json`.
 3. Set environment `base_url=http://127.0.0.1:5002`,
    `admin_username=review_admin`, and the locally chosen `admin_password`.
 4. Select that environment. Do not publish/share the populated environment.
-5. The imported collection is named **COM661 Vinyl API - Current Regression**;
+5. The imported collection is named **COM661 Vinyl Record Discussion API**;
    it does not replace the original GUI collection/history. Run all four folders
    **in order**, one iteration, using Collection Runner.
 6. Save a real Runner screenshot (summary, meaningful test names and pass/fail).

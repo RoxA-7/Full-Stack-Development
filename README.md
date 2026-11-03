@@ -20,7 +20,7 @@ Recording checklist, detailed walkthrough and English narration (Chinese guide):
 
 - Fresh-machine restore and administrator setup: `docs/REVIEW_SETUP.md`.
 - Current deliverables: **`submission/`** (the only active submission pack).
-- Historical packs are frozen locally under `_frozen/`; do not submit them.
+- Old version packs have been deleted at your request; only this current pack remains.
 - The frontend is not required for CW1 and is not included. This is a local
   coursework server, not a public production deployment.
 
@@ -116,7 +116,7 @@ comments. Two populated embedded collection levels have ObjectIds. Source is a
 capped official Discogs subset, not a representative market sample. Unknown
 values stay null; synthetic comments are not real listener opinions.
 
-Latest complete regression:
+Recorded complete regression (before packaging/name-only edits):
 
 - **361 pytest passed**, no skipped/failed tests. Includes hand-calculated and
   independently computed real-10,000-dataset recommendation oracles.
@@ -136,8 +136,8 @@ See setup scope notes; a unit-only pass is not proof of database integration.
 
 ## Postman
 
-- `postman/COM661_Vinyl_API_Test_Suite.postman_collection.json` imports as
-  **COM661 Vinyl API - Current Regression**, preserving the old GUI collection.
+- `postman/COM661_Vinyl_Record_Discussion_API.postman_collection.json` imports as
+  **COM661 Vinyl Record Discussion API**, the single current collection.
 - Four folders in order: read/recommendations 23, auth 16, CRUD 42, statistics 13.
 - `postman/COM661_Vinyl_API_Documentation.postman_collection.json` is the separate
   **Final API Reference**, covering all 25 operations with real redacted responses.
@@ -150,8 +150,7 @@ See setup scope notes; a unit-only pass is not proof of database integration.
 python submission/build_all.py
 ```
 
-This rebuilds the current `submission/` pack, never `_frozen/` and never
-Blackboard. It requires genuine pytest, Newman and desktop GUI evidence
+This rebuilds only the current `submission/` pack, never Blackboard. It requires genuine pytest, Newman and desktop GUI evidence
 plus the verified native export and current Postman print provenance. Optional
 build dependencies are in `dev/requirements-build.txt`. Self-assessment scores
 remain proposed values requiring student confirmation, not guaranteed grades.

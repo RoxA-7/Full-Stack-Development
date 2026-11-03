@@ -116,7 +116,7 @@ def main():
                 {"key": "admin_username", "value": "review_admin", "enabled": True},
                 {"key": "admin_password", "value": password, "type": "secret", "enabled": True}]}
             env_path.write_text(json.dumps(environment), encoding="utf-8")
-            command = [shutil.which("node"), str(newman), "run", str(ROOT / "postman/COM661_Vinyl_API_Test_Suite.postman_collection.json"),
+            command = [shutil.which("node"), str(newman), "run", str(ROOT / "postman/COM661_Vinyl_Record_Discussion_API.postman_collection.json"),
                        "-e", str(env_path), "--reporters", "cli,json", "--reporter-json-export", str(raw_path)]
             completed = subprocess.run(command, cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, encoding="utf-8", errors="replace")
             raw = json.loads(raw_path.read_text(encoding="utf-8"))
@@ -131,7 +131,7 @@ def main():
                        "stats": raw["run"]["stats"], "failure_count": len(failures),
                        "exit_code": completed.returncode, "main_database_unchanged": before == after,
                        "main_database_sha256_before": before, "main_database_sha256_after": after,
-                       "collection_sha256": hashlib.sha256((ROOT / "postman/COM661_Vinyl_API_Test_Suite.postman_collection.json").read_bytes()).hexdigest(),
+                       "collection_sha256": hashlib.sha256((ROOT / "postman/COM661_Vinyl_Record_Discussion_API.postman_collection.json").read_bytes()).hexdigest(),
                        "scope": "Disposable imported database; temporary credentials redacted; not a Postman GUI screenshot."}
             (OUT / "validation_summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
             print(json.dumps(summary, indent=2))

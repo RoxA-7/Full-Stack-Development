@@ -1,22 +1,28 @@
-# Evidence scope after submission-pack consolidation
+# Genuine evidence and current formal collection name
 
-The current submission is `submission/`. Prior packs and standalone stage files
-are frozen locally under `_frozen/`, excluded from the public repository.
+The only active submission pack is `submission/`. Old version backups and
+extracted restore copies have been deleted at the student's explicit request.
+Runtime source and native export JSON were compared before deletion; the
+resulting hashes and scope are recorded in `packaging_lineage.json`.
 
-- `gui_run_summary.json`, GUI screenshots, Newman JSON and pytest XML retain
-  their genuine original execution dates. Consolidating directories does not
-  mean those tests were run again today.
-- `clean_restore_validation.json` identifies the pre-consolidation ZIP hashes.
-  The exact ZIPs it verified are preserved in the frozen snapshot. It is
-  historical restore evidence, not a claim that today's repackaged ZIPs were
-  executed again. The current audit separately checks that all runtime/test
-  modules, both current collections and native collection JSON remain
-  byte-identical to that verified snapshot.
-- `submission_audit.json` is the current offline packaging/source-preservation
-  audit. No running MongoDB data or Postman workspace is changed by that audit.
-- The genuine Postman-generated documentation PDF and its provenance are kept
-  unchanged. Supplemental generated PDFs are labelled separately.
+The current import file is:
+`postman/COM661_Vinyl_Record_Discussion_API.postman_collection.json`
+Its formal Postman name is **COM661 Vinyl Record Discussion API**.
 
-Use Current Regression (94 requests, four folders) for tests and recording.
-Use Final API Reference (25 operations) for API documentation. They describe
-the same API but serve different purposes.
+`collection_identity_change.json` records the name-only change. The 94 requests,
+scripts, order, variables, descriptions and saved examples are unchanged.
+Recorded GUI/Newman execution dates, names and hashes have NOT been rewritten.
+The audit reverses only the declared display-name change and verifies the
+original recorded SHA-256, accepting Windows newline normalization only.
+A changed request/script/body cannot pass that comparison.
+
+`clean_restore_validation.json` is historical evidence identifying the original
+verified ZIP hashes, not a claim that today's repackaged ZIPs were executed
+again. `packaging_lineage.json` preserves the pre-deletion comparison with those
+verified ZIPs. `submission_audit.json` checks the current offline package and
+runtime/data preservation. No new full API regression or full restore is
+claimed by repackaging or renaming.
+
+The authentic Postman-generated documentation PDF and its provenance remain
+unchanged; it uses the separate 25-operation reference collection. The optional
+reference import is not an old version or the main sequential collection.

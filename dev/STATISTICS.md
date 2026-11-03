@@ -78,4 +78,4 @@ D:\Python\python.exe dev\smoke_statistics_api.py
 
 证据：`dev/statistics_api_pytest.xml`、`dev/statistics_api_validation.json`、`dev/statistics_api_smoke_results.json`。
 
-Postman：统计请求现已并入 `postman/COM661_Vinyl_API_Test_Suite.postman_collection.json` 的 `4. Statistics (public)` 文件夹（13 请求）。**Test Suite 已实际执行 Runner 并导出**：77 请求 / 127 断言 / 0 失败。统计部分不需要管理员密码。本节 pytest / urllib 证据不是 Postman 证据，详见 `postman/README.md`。
+Postman：统计请求现已并入 `postman/COM661_Vinyl_Record_Discussion_API.postman_collection.json` 的 `4. Statistics (public)` 文件夹（13 请求）。**Test Suite 已实际执行 Runner 并导出**：77 请求 / 127 断言 / 0 失败。统计部分不需要管理员密码。本节 pytest / urllib 证据不是 Postman 证据，详见 `postman/README.md`。

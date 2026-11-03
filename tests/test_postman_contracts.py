@@ -16,14 +16,14 @@ def collection(name):
 
 
 def test_combined_preserves_shared_stage_assertions():
-    suite = collection("COM661_Vinyl_API_Test_Suite.postman_collection.json")
+    suite = collection("COM661_Vinyl_Record_Discussion_API.postman_collection.json")
     assert len(suite["item"]) == 4
     assert all(folder.get("event") for folder in suite["item"])
     assert len(list(walk(suite["item"]))) == 94
 
 
 def test_every_suite_request_has_documentation_and_real_response():
-    suite = collection("COM661_Vinyl_API_Test_Suite.postman_collection.json")
+    suite = collection("COM661_Vinyl_Record_Discussion_API.postman_collection.json")
     for item in walk(suite["item"]):
         assert "Access:" in item["request"]["description"]
         assert item.get("response")

@@ -1,4 +1,4 @@
-"""Audit the current submission, frozen history and local-secret exclusion."""
+"""Audit the single current submission, historical evidence and secret exclusion."""
 from datetime import datetime, timezone
 import hashlib
 import io
@@ -13,6 +13,8 @@ import openpyxl
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "submission"
+sys.path.insert(0, str(ROOT))
+from dev.collection_identity import COLLECTION, DISPLAY_NAME, recorded_collection_matches
 
 
 def digest(path):
@@ -52,7 +54,7 @@ def main():
     check("Actual public Postman payload retained and verified", digest(OUT / "evidence/published_reference_source.json") == provenance["published_payload_sha256"] and provenance["contract_validation"]["descriptions_bodies_headers_match"])
     gui = json.loads((OUT / "evidence/gui_run_summary.json").read_text())
     session = json.loads((OUT / "evidence/gui_session_summary.json").read_text())
-    check("Current GUI evidence matches current collection without inventing a paid native export", gui["failed"] == 0 and gui["source_requests_match"] and gui["collection_sha256"] == digest(ROOT / "postman/COM661_Vinyl_API_Test_Suite.postman_collection.json") and gui["native_gui_json_export"] is False)
+    check("Current GUI evidence matches current collection without inventing a paid native export", gui["failed"] == 0 and gui["source_requests_match"] and recorded_collection_matches(gui["collection_sha256"]) and gui["native_gui_json_export"] is False)
     check("Current real GUI screenshot preserved", digest(OUT / "evidence/postman_runner_current.png") == gui["screenshot_sha256"])
     check("Owned desktop test session cleaned up safely", session["main_database_unchanged"] and session["review_database_removed"])
     for path in OUT.glob("*.pdf"):
@@ -91,32 +93,27 @@ def main():
                         assert_clean(path.name + ":" + name, archive.read(name).decode("utf-8", errors="replace"))
         elif path.suffix in {".md", ".txt", ".json", ".xml"}:
             assert_clean(path.relative_to(OUT).as_posix(), path.read_text(encoding="utf-8-sig"))
-    freeze = json.loads((ROOT / "_frozen/freeze_manifest.json").read_text(encoding="utf-8"))
-    baseline = (ROOT / freeze["frozen_directory"]).resolve()
-    check("Frozen history stays in the local archive", baseline.is_relative_to(ROOT / "_frozen"))
-    for name, expected in freeze["files"].items():
-        check("Frozen original preserved: " + name, digest(baseline / name) == expected)
-    postman_frozen = ROOT / freeze["postman_frozen_directory"]
-    for name, expected in freeze["postman_files"].items():
-        check("Frozen Postman source preserved: " + name, digest(postman_frozen / name) == expected)
+    lineage = json.loads((OUT / "evidence/packaging_lineage.json").read_text(encoding="utf-8"))
     restore = json.loads((OUT / "evidence/clean_restore_validation.json").read_text())
-    old_code, old_data = baseline / "candidate/CW1_API_Code.zip", baseline / "candidate/CW1_MongoDB_JSON.zip"
-    check("Historical restore evidence identifies the preserved pre-promotion ZIPs", restore["code_zip_sha256"] == digest(old_code) and restore["data_zip_sha256"] == digest(old_data))
-    with zipfile.ZipFile(old_code) as previous, zipfile.ZipFile(code) as current:
-        runtime = [n for n in previous.namelist() if n == "app.py" or n.startswith(("vinyl_api/", "tests/")) or n in {"postman/COM661_Vinyl_API_Test_Suite.postman_collection.json", "postman/COM661_Vinyl_API_Documentation.postman_collection.json"}]
-        check("Repackaging preserves every runtime/test module and current collection byte-for-byte", all(n in current.namelist() and previous.read(n) == current.read(n) for n in runtime))
-    with zipfile.ZipFile(old_data) as previous, zipfile.ZipFile(OUT / "CW1_MongoDB_JSON.zip") as current:
-        check("Repackaging preserves native exported collection JSON byte-for-byte", all(previous.read(n) == current.read(n) for n in previous.namelist() if n.endswith(".json")))
+    check("Historical restore is identified honestly, not relabelled as a new run", restore["code_zip_sha256"] == lineage["verified_historical_code_zip_sha256"] and restore["data_zip_sha256"] == lineage["verified_historical_data_zip_sha256"])
+    for name, expected in lineage["runtime_file_sha256"].items():
+        check("Runtime source unchanged since verified restore: " + name, digest(ROOT / name) == expected)
+    with zipfile.ZipFile(OUT / "CW1_MongoDB_JSON.zip") as current:
+        check("Native exported collection JSON unchanged since verified restore", all(hashlib.sha256(current.read(n)).hexdigest() == expected for n, expected in lineage["native_collection_json_sha256"].items()))
+    identity = json.loads((OUT / "evidence/collection_identity_change.json").read_text())
+    check("Formal collection name and import hash match", json.loads(COLLECTION.read_text(encoding="utf-8-sig"))["info"]["name"] == DISPLAY_NAME and digest(COLLECTION) == identity["collection_sha256"])
+    check("Only the display name changed from recorded requests", recorded_collection_matches(identity["previous_collection_sha256"]))
     check("Historical clean extraction preserved main DB", restore["main_database_unchanged"])
+    check("Requested old-version archive removed", not (ROOT / "_frozen").exists())
     check("Only one active submission directory", not (OUT / "candidate").exists())
     report = {"audited_at_utc": datetime.now(timezone.utc).isoformat(), "checks_passed": len(findings), "checks": findings,
-              "originals_preserved": True, "local_secrets_excluded": True,
-              "student_confirmations": ["Proposed assessment scores", "Off-device video content/duration"]}
-    report["restore_evidence_scope"] = "Historical clean restore of preserved ZIPs; runtime/tests/collections/export JSON remain byte-identical after repackaging. No new restore or API regression run is claimed."
+              "old_versions_removed_by_request": True, "runtime_preserved": True, "local_secrets_excluded": True,
+              "student_confirmations": ["Proposed assessment scores", "Current video content/duration"]}
+    report["restore_evidence_scope"] = "Historical restore hashes and pre-deletion comparison lineage retained; runtime/export JSON unchanged. Collection requests unchanged apart from formal display name. No new full restore or API regression run is claimed."
     (OUT / "evidence/submission_audit.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
     manifest = {p.relative_to(OUT).as_posix(): digest(p) for p in OUT.rglob("*") if p.is_file() and p.name != "SHA256.json" and "__pycache__" not in p.parts}
     (OUT / "SHA256.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
-    print("Submission audit passed:", len(findings), "checks; frozen history and runtime preserved; local secrets excluded.")
+    print("Submission audit passed:", len(findings), "checks; one current version, runtime preserved, local secrets excluded.")
 
 
 if __name__ == "__main__":

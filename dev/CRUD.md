@@ -98,7 +98,7 @@ D:\Python\python.exe dev\smoke_write_api.py
 - 验证三层 CRUD 持久化、Location、204 空 Body、管理员/本人/他人权限、作者注入、不可变字段、部分更新、日期/数值/Unicode/JSON校验、曲目重复、文档/数量限制、父子错误、级联、撤销 token 拒绝写入和并发冲突不覆盖。
 - CRUD 阶段报告：write_api_validation.json、write_api_pytest.xml、write_api_smoke_results.json；当前完整报告是 statistics_api_validation.json 和 statistics_api_pytest.xml。
 
-Postman：CRUD 请求现已并入 `postman/COM661_Vinyl_API_Test_Suite.postman_collection.json` 的 `3. Protected CRUD` 文件夹（34 请求）。**Test Suite 已实际执行 Runner 并导出**：77 请求 / 127 断言 / 0 失败，证据文件 `postman/*postman_test_run.json`。不把 pytest/urllib 当 Postman 证据。
+Postman：CRUD 请求现已并入 `postman/COM661_Vinyl_Record_Discussion_API.postman_collection.json` 的 `3. Protected CRUD` 文件夹（34 请求）。**Test Suite 已实际执行 Runner 并导出**：77 请求 / 127 断言 / 0 失败，证据文件 `postman/*postman_test_run.json`。不把 pytest/urllib 当 Postman 证据。
 
 该集合必须先提供本机私有管理员密码，创建两个新普通测试账户并保留；只创建、修改、删除本轮新建的测试发行版本，不使用原始样本 ID。中断可能留下测试记录，不能用清空数据库恢复。详见 postman/README.md。
 

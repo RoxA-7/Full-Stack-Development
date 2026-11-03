@@ -1,7 +1,7 @@
 """Build the single current CW1 submission pack under submission/.
 
 Requires a verified native snapshot under submission/mongoexport and genuine
-pytest/Newman evidence. Historical packs are frozen separately in _frozen/.
+pytest/Newman evidence. Only the current submission pack is retained.
 """
 from pathlib import Path
 import sys

@@ -18,7 +18,7 @@ from dev.document_postman import raw_url, route_key, walk
 
 
 def main():
-    source = ROOT / "postman/COM661_Vinyl_API_Test_Suite.postman_collection.json"
+    source = ROOT / "postman/COM661_Vinyl_Record_Discussion_API.postman_collection.json"
     collection = json.loads(source.read_text(encoding="utf-8"))
     items = list(walk(collection["item"]))
     session = json.loads((ROOT / ".secrets/gui_review/session.local.json").read_text())

@@ -37,6 +37,7 @@ pdf = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(pdf)
 from dev.document_postman import walk
 from vinyl_api import create_app
+from dev.collection_identity import recorded_collection_matches
 
 
 def read_json(path):
@@ -61,7 +62,7 @@ def facts():
         raise ValueError("Full pytest evidence must have no failures/errors/skips")
     if validation["failure_count"] or not validation["main_database_unchanged"]:
         raise ValueError("Newman validation or main-database preservation failed")
-    if validation["collection_sha256"] != hashlib.sha256((ROOT / "postman/COM661_Vinyl_API_Test_Suite.postman_collection.json").read_bytes()).hexdigest():
+    if not recorded_collection_matches(validation["collection_sha256"]):
         raise ValueError("Collection changed since Newman execution; rerun validation before building")
     gui = read_json(ROOT / "dev/cw1_review/gui_run_summary.json")
     session = read_json(ROOT / "dev/cw1_review/gui_session_summary.json")
@@ -158,7 +159,8 @@ def build_test_report(f):
     story = [para("1. Current regression (Newman)", "h2"),
              para(f"Executed: {f['newman']['executed_at_utc']}. Imported 10,000 releases into an owned disposable database, created a new local reviewer admin, and ran {f['newman']['stats']['requests']['total']} requests with preserved stage assertions and PUT/recommendation checks."),
              para(f"{f['newman']['stats']['requests']['total']} requests, {f['newman']['stats']['assertions']['total']} assertions, zero failed assertions/requests. Main cw1_vinyl database fingerprints matched before and after. Temporary database/server were removed. Evidence JSON contains redacted credentials and tokens."),
-             para(f"pytest: {f['pytest']['tests']} passed; zero failures, errors or skipped tests. XML evidence is included separately."),
+             para(f"Recorded full pytest run: {f['pytest']['tests']} passed; zero failures, errors or skipped tests. XML evidence retains its original execution date; repackaging is not a new full regression run."),
+             para("The current import is formally named COM661 Vinyl Record Discussion API. Historical runs keep their original collection name; only the display name and filename changed, with the request content and original recorded SHA-256 verified separately."),
              para("2. Actual current Postman Collection Runner", "h2"),
              para(f"Desktop GUI execution: {f['gui']['requests']} requests / {f['gui']['passed']} passed assertions / {f['gui']['failed']} failed, captured at {f['gui']['executed_at_utc']}. The owned HTTP log matches the full current request sequence, statuses, query keys and literal query values. Screenshots are actual application captures, not CLI renderings or an older run relabelled. Native GUI JSON export requires a paid plan; it was not purchased or bypassed. This screenshot/log summary is not misrepresented as a native export. The original 77/127 historical evidence is retained separately.")]
     screenshot = ROOT / "docs/evidence/postman_runner_current.png"
@@ -253,11 +255,13 @@ def build_readme(f):
 
 Student: Weiqi Luo | B01089309
 
-This is the single current submission directory. Old submission versions are
-frozen under ../_frozen/ and are not part of this pack or the public repository.
-There is no candidate subdirectory. Recording uses the existing Current
-Regression collection (94 requests); the separate Final API Reference covers
-25 API operations. This build does not upload to Blackboard or verify a video.
+This is the single current submission directory. Old submission versions and
+temporary restore copies have been deleted at the student's request.
+There is no candidate subdirectory. Import
+postman/COM661_Vinyl_Record_Discussion_API.postman_collection.json from the
+project or code ZIP. Its formal name is COM661 Vinyl Record Discussion API
+(94 requests). The separate Final API Reference documents 25 API operations.
+This build does not upload to Blackboard or verify a video.
 
 ## Artifacts
 
@@ -270,7 +274,7 @@ Regression collection (94 requests); the separate Final API Reference covers
   including the empty revocation collection.
 - Source Dataset ZIP: optional preparation/source evidence, not required for API restore.
 - Completed assessment XLSX/PDF: **proposed** /10 scores requiring student confirmation.
-- Test report: actual current GUI Runner screenshots and correlated log evidence, plus separate Newman results; not a fabricated native GUI JSON export.
+- Test report: actual GUI Runner screenshots and correlated log evidence, plus separate Newman results; not a fabricated native GUI JSON export. Historical evidence keeps its original collection name; only the current import display name was changed, with the request content verified unchanged.
 - API Reference Supplement: generated helper, not a substitute for Postman's own PDF.
 
 ## Verified facts
@@ -281,7 +285,7 @@ track duration {f['missing_duration']:,}. {f['operations']} API operations; PATC
 administrator PUT replaces the complete writable release metadata. Explainable
 similar-edition recommendations add score/reasons without using demo comments.
 
-{f['pytest']['tests']} pytest passed (zero failures/errors/skips).
+Recorded full pytest evidence: {f['pytest']['tests']} passed (zero failures/errors/skips); original execution date retained.
 Current Newman: {f['newman']['stats']['requests']['total']} requests / {f['newman']['stats']['assertions']['total']} assertions / zero failures, isolated imported DB.
 Current GUI Runner: {f['gui']['requests']} requests / {f['gui']['passed']} passed assertions / zero failures.
 Historical GUI run: 77 requests / 127 assertions / zero failures, 13 October 2026.

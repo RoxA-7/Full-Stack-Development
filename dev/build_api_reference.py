@@ -10,7 +10,7 @@ sys.path.insert(0, str(ROOT))
 from dev.document_postman import enrich_file, route_key, walk
 from vinyl_api import create_app
 
-SUITE = ROOT / "postman/COM661_Vinyl_API_Test_Suite.postman_collection.json"
+SUITE = ROOT / "postman/COM661_Vinyl_Record_Discussion_API.postman_collection.json"
 RUN = ROOT / "dev/cw1_review/newman_review_run.json"
 DOCS = ROOT / "postman/COM661_Vinyl_API_Documentation.postman_collection.json"
 

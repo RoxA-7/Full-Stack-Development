@@ -81,7 +81,7 @@ def main():
                 (PRIVATE / "environment.local.json").write_text(json.dumps(environment, indent=2), encoding="utf-8")
             metadata = {"purpose": "owned-desktop-postman-review", "identity": identity, "database": name,
                         "pid": os.getpid(), "port": port, "existing_environment_unchanged": existing_environment is not None, "started_at_utc": datetime.now(timezone.utc).isoformat(),
-                        "collection_sha256": hashlib.sha256((ROOT / "postman/COM661_Vinyl_API_Test_Suite.postman_collection.json").read_bytes()).hexdigest()}
+                        "collection_sha256": hashlib.sha256((ROOT / "postman/COM661_Vinyl_Record_Discussion_API.postman_collection.json").read_bytes()).hexdigest()}
             (PRIVATE / "session.local.json").write_text(json.dumps(metadata, indent=2), encoding="utf-8")
             (PRIVATE / "ready.local").write_text("ready\n", encoding="utf-8")
             print("Disposable Postman GUI server ready; credentials are private and were not printed.", flush=True)

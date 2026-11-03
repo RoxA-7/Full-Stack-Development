@@ -28,7 +28,7 @@
 
 - 当前正式提交文件：`submission/`（只有这一份最新版）
 - 测试与清洁恢复/审计证据：`submission/evidence/`
-- 旧提交版本冻结于 `_frozen/`，不再作为提交入口
+- 旧提交版本已按要求删除，只保留当前最新版
 - 推荐设计/限制/参考：`docs/SIMILAR.md`
 - PUT：`docs/PUT.md`
 - 评阅复现：`docs/REVIEW_SETUP.md`

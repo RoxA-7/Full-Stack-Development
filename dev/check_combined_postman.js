@@ -17,7 +17,7 @@ const FILES = process.argv.slice(2);
 const TARGETS = FILES.length
   ? FILES
   : [
-      'postman/COM661_Vinyl_API_Test_Suite.postman_collection.json',
+      'postman/COM661_Vinyl_Record_Discussion_API.postman_collection.json',
       'postman/read_stage.postman_collection.json',
       'postman/auth_stage.postman_collection.json',
       'postman/write_stage.postman_collection.json',
