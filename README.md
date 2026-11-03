@@ -19,8 +19,8 @@ Recording checklist, detailed walkthrough and English narration (Chinese guide):
 ## Start here
 
 - Fresh-machine restore and administrator setup: `docs/REVIEW_SETUP.md`.
-- Revised candidate deliverables: `submission/candidate/`.
-- Original PDFs/ZIPs directly under `submission/` are preserved.
+- Current deliverables: **`submission/`** (the only active submission pack).
+- Historical packs are frozen locally under `_frozen/`; do not submit them.
 - The frontend is not required for CW1 and is not included. This is a local
   coursework server, not a public production deployment.
 
@@ -129,7 +129,7 @@ Latest complete regression:
 - Original 77-request/127-assertion GUI evidence remains labelled historical.
 - Owned temporary DBs/servers were removed; main DB fingerprints were unchanged.
 
-`dev/cw1_review/` contains the source evidence; candidate/evidence carries the
+`dev/cw1_review/` contains the source evidence; submission/evidence carries the
 selected public, redacted files. Legacy read tests explicitly require cw1_vinyl;
 on another machine some cases can skip unless the original seed DB is imported.
 See setup scope notes; a unit-only pass is not proof of database integration.
@@ -144,14 +144,14 @@ See setup scope notes; a unit-only pass is not proof of database integration.
 - Safe template: `postman/environments/cw1_vinyl.local_environment.TEMPLATE.json`.
 - Never publish a populated private environment, password/token or signing key.
 
-## Candidate build
+## Submission build
 
 ```powershell
 python submission/build_all.py
 ```
 
-This writes only the candidate directory, not the original top-level artifacts
-and not Blackboard. It requires genuine pytest, Newman and desktop GUI evidence
+This rebuilds the current `submission/` pack, never `_frozen/` and never
+Blackboard. It requires genuine pytest, Newman and desktop GUI evidence
 plus the verified native export and current Postman print provenance. Optional
 build dependencies are in `dev/requirements-build.txt`. Self-assessment scores
 remain proposed values requiring student confirmation, not guaranteed grades.

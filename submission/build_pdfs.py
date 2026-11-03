@@ -32,7 +32,7 @@ from reportlab.platypus.tableofcontents import TableOfContents
 from reportlab.pdfgen import canvas as rl_canvas
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = Path(os.environ.get("CW1_OUTPUT_DIR", ROOT / "submission/candidate")).resolve()
+OUT = Path(os.environ.get("CW1_OUTPUT_DIR", ROOT / "submission")).resolve()
 if not OUT.is_relative_to(ROOT / "submission"):
     raise ValueError("Candidate output must stay inside submission/")
 OUT.mkdir(parents=True, exist_ok=True)
@@ -1410,12 +1410,12 @@ def verify(paths):
 
 def main():
     # The legacy report/self-appraisal builders below are retained only as
-    # historical helpers. Direct execution uses the verified candidate pipeline
-    # so outdated statements cannot overwrite the revised assessment/report.
+    # historical helpers. Direct execution uses the current submission pipeline
+    # so outdated statements cannot overwrite the current assessment/report.
     if str(ROOT) not in sys.path:
         sys.path.insert(0, str(ROOT))
-    from submission.build_candidate import main as build_candidate
-    build_candidate()
+    from submission.build_submission import main as build_submission
+    build_submission()
 
 
 def build_endpoints_from_app():

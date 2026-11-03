@@ -1,6 +1,6 @@
 {
-  "audited_at_utc": "2026-10-30T09:24:06.630450+00:00",
-  "checks_passed": 264,
+  "audited_at_utc": "2026-11-03T08:37:17.723592+00:00",
+  "checks_passed": 304,
   "checks": [
     {
       "check": "Safe environment template included",
@@ -28,6 +28,10 @@
     },
     {
       "check": "ZIP version matches workspace: README.md",
+      "passed": true
+    },
+    {
+      "check": "ZIP version matches workspace: CW1_\u6700\u65b0\u7248\u5f55\u89c6\u9891\u6307\u5bfc.md",
       "passed": true
     },
     {
@@ -275,31 +279,11 @@
       "passed": true
     },
     {
-      "check": "ZIP version matches workspace: postman/auth_stage.postman_collection.json",
-      "passed": true
-    },
-    {
-      "check": "ZIP version matches workspace: postman/COM661 Vinyl API - Test Suite.postman_test_run.json",
-      "passed": true
-    },
-    {
-      "check": "ZIP version matches workspace: postman/COM661_Vinyl_API_Documentation.postman_collection.json",
-      "passed": true
-    },
-    {
       "check": "ZIP version matches workspace: postman/COM661_Vinyl_API_Test_Suite.postman_collection.json",
       "passed": true
     },
     {
-      "check": "ZIP version matches workspace: postman/read_stage.postman_collection.json",
-      "passed": true
-    },
-    {
-      "check": "ZIP version matches workspace: postman/statistics_stage.postman_collection.json",
-      "passed": true
-    },
-    {
-      "check": "ZIP version matches workspace: postman/write_stage.postman_collection.json",
+      "check": "ZIP version matches workspace: postman/COM661_Vinyl_API_Documentation.postman_collection.json",
       "passed": true
     },
     {
@@ -339,10 +323,6 @@
       "passed": true
     },
     {
-      "check": "ZIP version matches workspace: submission/build_candidate.py",
-      "passed": true
-    },
-    {
       "check": "ZIP version matches workspace: submission/build_dataset_zip.py",
       "passed": true
     },
@@ -351,7 +331,7 @@
       "passed": true
     },
     {
-      "check": "ZIP version matches workspace: submission/merge_api_docs.py",
+      "check": "ZIP version matches workspace: submission/build_submission.py",
       "passed": true
     },
     {
@@ -476,6 +456,10 @@
     },
     {
       "check": "No actual local secret in CW1_API_Code.zip:README.md",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in CW1_API_Code.zip:CW1_\u6700\u65b0\u7248\u5f55\u89c6\u9891\u6307\u5bfc.md",
       "passed": true
     },
     {
@@ -719,31 +703,11 @@
       "passed": true
     },
     {
-      "check": "No actual local secret in CW1_API_Code.zip:postman/auth_stage.postman_collection.json",
-      "passed": true
-    },
-    {
-      "check": "No actual local secret in CW1_API_Code.zip:postman/COM661 Vinyl API - Test Suite.postman_test_run.json",
-      "passed": true
-    },
-    {
-      "check": "No actual local secret in CW1_API_Code.zip:postman/COM661_Vinyl_API_Documentation.postman_collection.json",
-      "passed": true
-    },
-    {
       "check": "No actual local secret in CW1_API_Code.zip:postman/COM661_Vinyl_API_Test_Suite.postman_collection.json",
       "passed": true
     },
     {
-      "check": "No actual local secret in CW1_API_Code.zip:postman/read_stage.postman_collection.json",
-      "passed": true
-    },
-    {
-      "check": "No actual local secret in CW1_API_Code.zip:postman/statistics_stage.postman_collection.json",
-      "passed": true
-    },
-    {
-      "check": "No actual local secret in CW1_API_Code.zip:postman/write_stage.postman_collection.json",
+      "check": "No actual local secret in CW1_API_Code.zip:postman/COM661_Vinyl_API_Documentation.postman_collection.json",
       "passed": true
     },
     {
@@ -783,10 +747,6 @@
       "passed": true
     },
     {
-      "check": "No actual local secret in CW1_API_Code.zip:submission/build_candidate.py",
-      "passed": true
-    },
-    {
       "check": "No actual local secret in CW1_API_Code.zip:submission/build_dataset_zip.py",
       "passed": true
     },
@@ -795,7 +755,7 @@
       "passed": true
     },
     {
-      "check": "No actual local secret in CW1_API_Code.zip:submission/merge_api_docs.py",
+      "check": "No actual local secret in CW1_API_Code.zip:submission/build_submission.py",
       "passed": true
     },
     {
@@ -927,10 +887,6 @@
       "passed": true
     },
     {
-      "check": "No actual local secret in evidence/candidate_audit.json",
-      "passed": true
-    },
-    {
       "check": "No actual local secret in evidence/clean_restore_validation.json",
       "passed": true
     },
@@ -967,6 +923,10 @@
       "passed": true
     },
     {
+      "check": "No actual local secret in evidence/README.md",
+      "passed": true
+    },
+    {
       "check": "No actual local secret in evidence/validation_summary.json",
       "passed": true
     },
@@ -995,67 +955,267 @@
       "passed": true
     },
     {
-      "check": "Verified prior-version backup exists",
+      "check": "Frozen history stays in the local archive",
       "passed": true
     },
     {
-      "check": "Original preserved: submission/CW1_API_Documentation.pdf",
+      "check": "Frozen original preserved: build_all.py",
       "passed": true
     },
     {
-      "check": "Original preserved: submission/CW1_API_Endpoints.pdf",
+      "check": "Frozen original preserved: build_archives.py",
       "passed": true
     },
     {
-      "check": "Original preserved: submission/CW1_Code_Listing.pdf",
+      "check": "Frozen original preserved: build_candidate.py",
       "passed": true
     },
     {
-      "check": "Original preserved: submission/CW1_Postman_Test_Report.pdf",
+      "check": "Frozen original preserved: build_dataset_zip.py",
       "passed": true
     },
     {
-      "check": "Original preserved: submission/CW1_Self_Evaluation.pdf",
+      "check": "Frozen original preserved: build_pdfs.py",
       "passed": true
     },
     {
-      "check": "Original preserved: submission/CW1_API_Code.zip",
+      "check": "Frozen original preserved: CW1_API_Code.zip",
       "passed": true
     },
     {
-      "check": "Original preserved: submission/CW1_MongoDB_JSON.zip",
+      "check": "Frozen original preserved: CW1_API_Documentation.pdf",
       "passed": true
     },
     {
-      "check": "Original preserved: submission/CW1_Source_Dataset.zip",
+      "check": "Frozen original preserved: CW1_API_Endpoints.pdf",
       "passed": true
     },
     {
-      "check": "Original preserved: COM661 CW1 Specification.pdf",
+      "check": "Frozen original preserved: CW1_Code_Listing.pdf",
       "passed": true
     },
     {
-      "check": "Original preserved: API Coursework Clinic - Detail.pdf",
+      "check": "Frozen original preserved: CW1_MongoDB_JSON.zip",
       "passed": true
     },
     {
-      "check": "Original preserved: API Coursework Clinic - Slides.pdf",
+      "check": "Frozen original preserved: CW1_Postman_Test_Report.pdf",
       "passed": true
     },
     {
-      "check": "Original preserved: CW1 Assessment Grid.xlsx",
+      "check": "Frozen original preserved: CW1_Self_Evaluation.pdf",
       "passed": true
     },
     {
-      "check": "Original preserved: Top 5 Tips for Dataset Preparation.pdf",
+      "check": "Frozen original preserved: CW1_Source_Dataset.zip",
       "passed": true
     },
     {
-      "check": "Clean extraction/restore evidence is for the current ZIPs",
+      "check": "Frozen original preserved: merge_api_docs.py",
       "passed": true
     },
     {
-      "check": "Clean extraction preserved main DB",
+      "check": "Frozen original preserved: README.md",
+      "passed": true
+    },
+    {
+      "check": "Frozen original preserved: VIDEO_SCRIPT.md",
+      "passed": true
+    },
+    {
+      "check": "Frozen original preserved: candidate/CW1_API_Code.zip",
+      "passed": true
+    },
+    {
+      "check": "Frozen original preserved: candidate/CW1_API_Documentation.pdf",
+      "passed": true
+    },
+    {
+      "check": "Frozen original preserved: candidate/CW1_API_Documentation.provenance.json",
+      "passed": true
+    },
+    {
+      "check": "Frozen original preserved: candidate/CW1_API_Endpoints.pdf",
+      "passed": true
+    },
+    {
+      "check": "Frozen original preserved: candidate/CW1_API_Reference_Supplement.pdf",
+      "passed": true
+    },
+    {
+      "check": "Frozen original preserved: candidate/CW1_Assessment_Grid_Completed.xlsx",
+      "passed": true
+    },
+    {
+      "check": "Frozen original preserved: candidate/CW1_Code_Listing.pdf",
+      "passed": true
+    },
+    {
+      "check": "Frozen original preserved: candidate/CW1_MongoDB_JSON.zip",
+      "passed": true
+    },
+    {
+      "check": "Frozen original preserved: candidate/CW1_Postman_Test_Report.pdf",
+      "passed": true
+    },
+    {
+      "check": "Frozen original preserved: candidate/CW1_Self_Evaluation.pdf",
+      "passed": true
+    },
+    {
+      "check": "Frozen original preserved: candidate/CW1_Source_Dataset.zip",
+      "passed": true
+    },
+    {
+      "check": "Frozen original preserved: candidate/README.md",
+      "passed": true
+    },
+    {
+      "check": "Frozen original preserved: candidate/SELF_EVALUATION_CONFIRMATION.txt",
+      "passed": true
+    },
+    {
+      "check": "Frozen original preserved: candidate/SHA256.json",
+      "passed": true
+    },
+    {
+      "check": "Frozen original preserved: candidate/verified_facts.json",
+      "passed": true
+    },
+    {
+      "check": "Frozen original preserved: mongoexport/README.md",
+      "passed": true
+    },
+    {
+      "check": "Frozen original preserved: mongoexport/releases.json",
+      "passed": true
+    },
+    {
+      "check": "Frozen original preserved: mongoexport/users.json",
+      "passed": true
+    },
+    {
+      "check": "Frozen original preserved: mongoexport/_seed_metadata.json",
+      "passed": true
+    },
+    {
+      "check": "Frozen original preserved: candidate/evidence/candidate_audit.json",
+      "passed": true
+    },
+    {
+      "check": "Frozen original preserved: candidate/evidence/clean_restore_validation.json",
+      "passed": true
+    },
+    {
+      "check": "Frozen original preserved: candidate/evidence/export_validation.json",
+      "passed": true
+    },
+    {
+      "check": "Frozen original preserved: candidate/evidence/final_pytest.xml",
+      "passed": true
+    },
+    {
+      "check": "Frozen original preserved: candidate/evidence/gui_http_validation.json",
+      "passed": true
+    },
+    {
+      "check": "Frozen original preserved: candidate/evidence/gui_run_summary.json",
+      "passed": true
+    },
+    {
+      "check": "Frozen original preserved: candidate/evidence/gui_session_summary.json",
+      "passed": true
+    },
+    {
+      "check": "Frozen original preserved: candidate/evidence/newman_review_cli.txt",
+      "passed": true
+    },
+    {
+      "check": "Frozen original preserved: candidate/evidence/newman_review_run.json",
+      "passed": true
+    },
+    {
+      "check": "Frozen original preserved: candidate/evidence/postman_runner_2026-10-13.png",
+      "passed": true
+    },
+    {
+      "check": "Frozen original preserved: candidate/evidence/postman_runner_current.png",
+      "passed": true
+    },
+    {
+      "check": "Frozen original preserved: candidate/evidence/postman_runner_current_setup.png",
+      "passed": true
+    },
+    {
+      "check": "Frozen original preserved: candidate/evidence/published_reference_source.json",
+      "passed": true
+    },
+    {
+      "check": "Frozen original preserved: candidate/evidence/validation_summary.json",
+      "passed": true
+    },
+    {
+      "check": "Frozen original preserved: candidate/mongoexport/export_validation.json",
+      "passed": true
+    },
+    {
+      "check": "Frozen original preserved: candidate/mongoexport/README.md",
+      "passed": true
+    },
+    {
+      "check": "Frozen original preserved: candidate/mongoexport/releases.json",
+      "passed": true
+    },
+    {
+      "check": "Frozen original preserved: candidate/mongoexport/users.json",
+      "passed": true
+    },
+    {
+      "check": "Frozen original preserved: candidate/mongoexport/_auth_revocations.json",
+      "passed": true
+    },
+    {
+      "check": "Frozen original preserved: candidate/mongoexport/_seed_metadata.json",
+      "passed": true
+    },
+    {
+      "check": "Frozen Postman source preserved: auth_stage.postman_collection.json",
+      "passed": true
+    },
+    {
+      "check": "Frozen Postman source preserved: COM661 Vinyl API - Test Suite.postman_test_run.json",
+      "passed": true
+    },
+    {
+      "check": "Frozen Postman source preserved: read_stage.postman_collection.json",
+      "passed": true
+    },
+    {
+      "check": "Frozen Postman source preserved: statistics_stage.postman_collection.json",
+      "passed": true
+    },
+    {
+      "check": "Frozen Postman source preserved: write_stage.postman_collection.json",
+      "passed": true
+    },
+    {
+      "check": "Historical restore evidence identifies the preserved pre-promotion ZIPs",
+      "passed": true
+    },
+    {
+      "check": "Repackaging preserves every runtime/test module and current collection byte-for-byte",
+      "passed": true
+    },
+    {
+      "check": "Repackaging preserves native exported collection JSON byte-for-byte",
+      "passed": true
+    },
+    {
+      "check": "Historical clean extraction preserved main DB",
+      "passed": true
+    },
+    {
+      "check": "Only one active submission directory",
       "passed": true
     }
   ],
@@ -1064,5 +1224,6 @@
   "student_confirmations": [
     "Proposed assessment scores",
     "Off-device video content/duration"
-  ]
+  ],
+  "restore_evidence_scope": "Historical clean restore of preserved ZIPs; runtime/tests/collections/export JSON remain byte-identical after repackaging. No new restore or API regression run is claimed."
 }

@@ -1,4 +1,4 @@
-"""Audit candidate artifacts, consistency, preservation and local-secret exclusion."""
+"""Audit the current submission, frozen history and local-secret exclusion."""
 from datetime import datetime, timezone
 import hashlib
 import io
@@ -12,7 +12,7 @@ import fitz
 import openpyxl
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "submission/candidate"
+OUT = ROOT / "submission"
 
 
 def digest(path):
@@ -91,22 +91,32 @@ def main():
                         assert_clean(path.name + ":" + name, archive.read(name).decode("utf-8", errors="replace"))
         elif path.suffix in {".md", ".txt", ".json", ".xml"}:
             assert_clean(path.relative_to(OUT).as_posix(), path.read_text(encoding="utf-8-sig"))
-    baseline = ROOT.parent / (ROOT.name + "_backup_20261030_132857")
-    check("Verified prior-version backup exists", (baseline / "BACKUP_SHA256.csv").exists())
-    originals = list((ROOT / "submission").glob("CW1_*.pdf")) + list((ROOT / "submission").glob("CW1_*.zip"))
-    originals += [ROOT / n for n in ["COM661 CW1 Specification.pdf", "API Coursework Clinic - Detail.pdf", "API Coursework Clinic - Slides.pdf", "CW1 Assessment Grid.xlsx", "Top 5 Tips for Dataset Preparation.pdf"]]
-    for path in originals:
-        check("Original preserved: " + path.relative_to(ROOT).as_posix(), digest(path) == digest(baseline / path.relative_to(ROOT)))
+    freeze = json.loads((ROOT / "_frozen/freeze_manifest.json").read_text(encoding="utf-8"))
+    baseline = (ROOT / freeze["frozen_directory"]).resolve()
+    check("Frozen history stays in the local archive", baseline.is_relative_to(ROOT / "_frozen"))
+    for name, expected in freeze["files"].items():
+        check("Frozen original preserved: " + name, digest(baseline / name) == expected)
+    postman_frozen = ROOT / freeze["postman_frozen_directory"]
+    for name, expected in freeze["postman_files"].items():
+        check("Frozen Postman source preserved: " + name, digest(postman_frozen / name) == expected)
     restore = json.loads((OUT / "evidence/clean_restore_validation.json").read_text())
-    check("Clean extraction/restore evidence is for the current ZIPs", restore["code_zip_sha256"] == digest(code) and restore["data_zip_sha256"] == digest(OUT / "CW1_MongoDB_JSON.zip"))
-    check("Clean extraction preserved main DB", restore["main_database_unchanged"])
+    old_code, old_data = baseline / "candidate/CW1_API_Code.zip", baseline / "candidate/CW1_MongoDB_JSON.zip"
+    check("Historical restore evidence identifies the preserved pre-promotion ZIPs", restore["code_zip_sha256"] == digest(old_code) and restore["data_zip_sha256"] == digest(old_data))
+    with zipfile.ZipFile(old_code) as previous, zipfile.ZipFile(code) as current:
+        runtime = [n for n in previous.namelist() if n == "app.py" or n.startswith(("vinyl_api/", "tests/")) or n in {"postman/COM661_Vinyl_API_Test_Suite.postman_collection.json", "postman/COM661_Vinyl_API_Documentation.postman_collection.json"}]
+        check("Repackaging preserves every runtime/test module and current collection byte-for-byte", all(n in current.namelist() and previous.read(n) == current.read(n) for n in runtime))
+    with zipfile.ZipFile(old_data) as previous, zipfile.ZipFile(OUT / "CW1_MongoDB_JSON.zip") as current:
+        check("Repackaging preserves native exported collection JSON byte-for-byte", all(previous.read(n) == current.read(n) for n in previous.namelist() if n.endswith(".json")))
+    check("Historical clean extraction preserved main DB", restore["main_database_unchanged"])
+    check("Only one active submission directory", not (OUT / "candidate").exists())
     report = {"audited_at_utc": datetime.now(timezone.utc).isoformat(), "checks_passed": len(findings), "checks": findings,
               "originals_preserved": True, "local_secrets_excluded": True,
               "student_confirmations": ["Proposed assessment scores", "Off-device video content/duration"]}
-    (OUT / "evidence/candidate_audit.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
-    manifest = {p.relative_to(OUT).as_posix(): digest(p) for p in OUT.rglob("*") if p.is_file() and p.name != "SHA256.json"}
+    report["restore_evidence_scope"] = "Historical clean restore of preserved ZIPs; runtime/tests/collections/export JSON remain byte-identical after repackaging. No new restore or API regression run is claimed."
+    (OUT / "evidence/submission_audit.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
+    manifest = {p.relative_to(OUT).as_posix(): digest(p) for p in OUT.rglob("*") if p.is_file() and p.name != "SHA256.json" and "__pycache__" not in p.parts}
     (OUT / "SHA256.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
-    print("Candidate audit passed:", len(findings), "checks; original artifacts unchanged; local secrets excluded.")
+    print("Submission audit passed:", len(findings), "checks; frozen history and runtime preserved; local secrets excluded.")
 
 
 if __name__ == "__main__":

@@ -26,8 +26,9 @@
 
 ## 文件位置
 
-- 最终候选文件：`submission/candidate/`
-- 测试与清洁恢复/审计证据：`submission/candidate/evidence/`
+- 当前正式提交文件：`submission/`（只有这一份最新版）
+- 测试与清洁恢复/审计证据：`submission/evidence/`
+- 旧提交版本冻结于 `_frozen/`，不再作为提交入口
 - 推荐设计/限制/参考：`docs/SIMILAR.md`
 - PUT：`docs/PUT.md`
 - 评阅复现：`docs/REVIEW_SETUP.md`

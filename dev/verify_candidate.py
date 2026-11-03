@@ -30,7 +30,7 @@ def main():
     code, data = output / "code", output / "database"
     code.mkdir(parents=True)
     data.mkdir()
-    candidate = ROOT / "submission/candidate"
+    candidate = ROOT / "submission"
     for archive_path, destination in [(candidate / "CW1_API_Code.zip", code), (candidate / "CW1_MongoDB_JSON.zip", data)]:
         with zipfile.ZipFile(archive_path) as archive:
             if any(not (destination / n).resolve().is_relative_to(destination.resolve()) for n in archive.namelist()):

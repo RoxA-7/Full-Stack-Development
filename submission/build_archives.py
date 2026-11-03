@@ -13,9 +13,9 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = Path(os.environ.get("CW1_OUTPUT_DIR", ROOT / "submission/candidate")).resolve()
+OUT = Path(os.environ.get("CW1_OUTPUT_DIR", ROOT / "submission")).resolve()
 if not OUT.is_relative_to(ROOT / "submission"):
-    raise ValueError("Candidate output must stay inside submission/")
+    raise ValueError("Submission output must stay inside submission/")
 OUT.mkdir(parents=True, exist_ok=True)
 
 # ---------------------------------------------------------------- code archive
@@ -23,6 +23,7 @@ CODE_PATTERNS = [
     "app.py",
     "pytest.ini",
     "README.md",
+    "CW1_最新版录视频指导.md",
     ".gitignore",
     "vinyl_api/*.py",
     "tests/*.py",
@@ -30,7 +31,8 @@ CODE_PATTERNS = [
     "dev/*.py",
     "dev/requirements*.txt",
     "dev/*.md",
-    "postman/*.json",
+    "postman/COM661_Vinyl_API_Test_Suite.postman_collection.json",
+    "postman/COM661_Vinyl_API_Documentation.postman_collection.json",
     "postman/*.md",
     "postman/environments/cw1_vinyl.local_environment.TEMPLATE.json",
     "docs/**/*.md",

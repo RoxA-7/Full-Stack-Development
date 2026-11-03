@@ -3,8 +3,9 @@
 ## Current Runner suite
 
 Import `COM661_Vinyl_API_Test_Suite.postman_collection.json` as
-**COM661 Vinyl API - Current Regression**. The distinct name preserves the
-original GUI collection and its history. Run four folders in order:
+**COM661 Vinyl API - Current Regression**. This is the single current Runner collection; the separate old GUI collections
+and their history are not needed for recording. If this collection already has
+94 requests in Postman, no re-import is needed. Run four folders in order:
 
 - Read/recommendations: 23 requests.
 - Authentication: 16.
@@ -49,21 +50,28 @@ PDF is not misrepresented as Postman's own generated document.
   or presented as a fabricated native Postman export.
 - Full current CLI detail: redacted Newman JSON and assertion-by-assertion report.
 - Original historical GUI export: `COM661 Vinyl API - Test Suite.postman_test_run.json`,
-  77 requests/127 assertions, retained unchanged and labelled historical.
+  77 requests/127 assertions, frozen unchanged under `../_frozen/postman_legacy_*/`.
+- Standalone stage collection files are frozen there too. The active directory
+  contains only Current Regression (94 test requests) and Final API Reference
+  (25 documented operations); the code ZIP includes only these two collections.
 
 Source evidence is in `../dev/cw1_review/`; selected public artifacts are copied
-to `../submission/candidate/evidence/`. Never upload .secrets or local raw logs.
+to `../submission/evidence/`. Never upload .secrets or local raw logs.
 
 ## Regeneration
 
 ```powershell
 python dev/build_read_postman.py
+python dev/build_auth_postman.py
 python dev/build_write_postman.py
+python dev/build_statistics_postman.py
 python dev/build_combined_postman.py
 python dev/run_review_validation.py
 python dev/build_api_reference.py
 ```
 
+These are development-only commands: individual stage generators recreate
+intermediate stage JSON files; they are not needed for recording or submission.
 Generators are not test evidence. Combining regenerates requests and removes
 saved examples; attach real samples only after successful HTTP execution, then
 rerun the exact final suite so source and evidence fingerprints agree. Desktop

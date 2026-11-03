@@ -1,4 +1,4 @@
-"""Build revised CW1 deliverables without overwriting the original submission.
+"""Build the single current CW1 submission pack; historical packs are frozen.
 
 Requires genuine validation evidence and native mongoexport output. No test run,
 PDF screenshot or Postman-generated documentation is fabricated by this build.
@@ -17,9 +17,9 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-OUT = Path(os.environ.get("CW1_OUTPUT_DIR", ROOT / "submission/candidate")).resolve()
+OUT = Path(os.environ.get("CW1_OUTPUT_DIR", ROOT / "submission")).resolve()
 if not OUT.is_relative_to(ROOT / "submission"):
-    raise ValueError("Candidate output must stay inside submission/")
+    raise ValueError("Submission output must stay inside submission/")
 OUT.mkdir(parents=True, exist_ok=True)
 os.environ["CW1_OUTPUT_DIR"] = str(OUT)
 
@@ -86,7 +86,7 @@ def facts():
             "users": len(json_util.loads((export / "users.json").read_text(encoding="utf-8"))),
             "collections": {e["collection"]: e["documents"] for e in report["exports"]},
             "pytest": test_stats, "newman": validation,
-            "video": "Video completed on another device, as confirmed by the student; not inspected here."}
+            "video": "The current recording is the student's responsibility; this packaging step does not verify a video."}
 
 
 def para(text, style="body"):
@@ -100,9 +100,9 @@ def make_pdf(name, title, story, *, pagesize=A4):
     def footer(c, d):
         c.setFont("Body", 8)
         c.setFillColor(colors.HexColor("#526274"))
-        c.drawString(16*mm, 10*mm, "Weiqi Luo | B01089309 | Candidate revision")
+        c.drawString(16*mm, 10*mm, "Weiqi Luo | B01089309 | Current submission")
         c.drawRightString(pagesize[0]-16*mm, 10*mm, str(d.page))
-    doc.build([para(title, "h1"), para(datetime.now(timezone.utc).strftime("%d %B %Y") + " | Local candidate; original deliverables preserved.", "small"), *story], onFirstPage=footer, onLaterPages=footer)
+    doc.build([para(title, "h1"), para(datetime.now(timezone.utc).strftime("%d %B %Y") + " | Current submission; historical test execution times are stated separately.", "small"), *story], onFirstPage=footer, onLaterPages=footer)
 
 
 def build_assessment(f):
@@ -155,7 +155,7 @@ def build_assessment(f):
 
 def build_test_report(f):
     data = read_json(ROOT / "dev/cw1_review/newman_review_run.json")
-    story = [para("1. Candidate regression (Newman)", "h2"),
+    story = [para("1. Current regression (Newman)", "h2"),
              para(f"Executed: {f['newman']['executed_at_utc']}. Imported 10,000 releases into an owned disposable database, created a new local reviewer admin, and ran {f['newman']['stats']['requests']['total']} requests with preserved stage assertions and PUT/recommendation checks."),
              para(f"{f['newman']['stats']['requests']['total']} requests, {f['newman']['stats']['assertions']['total']} assertions, zero failed assertions/requests. Main cw1_vinyl database fingerprints matched before and after. Temporary database/server were removed. Evidence JSON contains redacted credentials and tokens."),
              para(f"pytest: {f['pytest']['tests']} passed; zero failures, errors or skipped tests. XML evidence is included separately."),
@@ -172,7 +172,7 @@ def build_test_report(f):
     setup_image.drawHeight = 178*mm*800/1280
     story += [PageBreak(), para("Desktop Runner setup: 94 of 94 selected", "h2"), setup_image,
               para("The actual desktop setup capture identifies the complete selected collection. The results screenshot and independently correlated owned-server log identify the completed run. CLI request/assertion details below are separately labelled as Newman evidence.")]
-    story += [PageBreak(), para("3. Candidate request-by-request results (Newman)", "h2")]
+    story += [PageBreak(), para("3. Current request-by-request results (Newman)", "h2")]
     rows = []
     for index, e in enumerate(data["run"]["executions"],1):
         assertions = e.get("assertions", [])
@@ -249,14 +249,15 @@ def build_readme(f):
     for p in sorted(OUT.glob("*")):
         if p.is_file() and p.suffix in {".pdf", ".zip", ".xlsx"}:
             artifacts.append(f"| `{p.name}` | {p.stat().st_size:,} |")
-    text = """# CW1 revised local candidate
+    text = """# CW1 current submission pack
 
 Student: Weiqi Luo | B01089309
 
-This directory is a revised candidate, not an automatic Blackboard replacement.
-The original top-level submission files are preserved; a full prior-version
-backup exists beside the project. Video was completed on another device per
-student confirmation and is not duplicated or verified here.
+This is the single current submission directory. Old submission versions are
+frozen under ../_frozen/ and are not part of this pack or the public repository.
+There is no candidate subdirectory. Recording uses the existing Current
+Regression collection (94 requests); the separate Final API Reference covers
+25 API operations. This build does not upload to Blackboard or verify a video.
 
 ## Artifacts
 
@@ -269,7 +270,7 @@ student confirmation and is not duplicated or verified here.
   including the empty revocation collection.
 - Source Dataset ZIP: optional preparation/source evidence, not required for API restore.
 - Completed assessment XLSX/PDF: **proposed** /10 scores requiring student confirmation.
-- Test report: actual current GUI Runner screenshot/export plus separate current Newman results; historical evidence retained.
+- Test report: actual current GUI Runner screenshots and correlated log evidence, plus separate Newman results; not a fabricated native GUI JSON export.
 - API Reference Supplement: generated helper, not a substitute for Postman's own PDF.
 
 ## Verified facts
@@ -291,7 +292,7 @@ Main database fingerprints matched across validation.
 1. Confirm the proposed self-evaluation scores.
 2. PUT and explainable recommendations are now implemented; PATCH remains unchanged. These are additional to the previously recorded video.
 3. Confirm final Postman-generated documentation is present and readable.
-4. Off-device video remains the student's responsibility; this build did not inspect it.
+4. The current video remains the student's responsibility; this build did not inspect it.
 5. Decide personally whether and how to update an existing Blackboard submission.
 
 Read docs/REVIEW_SETUP.md inside the code ZIP for a fresh-machine import and
@@ -318,12 +319,11 @@ def main():
     build_test_report(f)
     build_supplement()
     build_listing_and_endpoints()
-    # Preserve the authentic old Postman PDF only as a fallback. A new authentic
-    # print has an accompanying provenance record from print_postman_docs.py.
+    # Preserve the genuine Postman-generated PDF; never substitute a generated
+    # helper or an older printout for missing authenticated documentation.
     formal = OUT / "CW1_API_Documentation.pdf"
     if not formal.exists():
-        shutil.copy2(ROOT / "submission/CW1_API_Documentation.pdf", formal)
-        (OUT / "POSTMAN_DOCUMENTATION_STATUS.txt").write_text("The formal PDF currently preserves the original genuine 28-page Postman printout. The revised reference collection and supplement add parameter descriptions and real response examples. Reprint the new reference using Postman for a single updated formal document.\n", encoding="utf-8")
+        raise ValueError("Genuine current Postman PDF is required; print it before packaging")
     if (OUT / "CW1_API_Documentation.provenance.json").exists():
         provenance = read_json(OUT / "CW1_API_Documentation.provenance.json")
         if provenance["collection_sha256"] != hashlib.sha256((ROOT / "postman/COM661_Vinyl_API_Documentation.postman_collection.json").read_bytes()).hexdigest():
@@ -339,9 +339,9 @@ def main():
                 raise ValueError("Corrupt archive: " + p.name)
     build_readme(f)
     manifest = {p.relative_to(OUT).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
-                for p in OUT.rglob("*") if p.is_file() and p.name != "SHA256.json"}
+                for p in OUT.rglob("*") if p.is_file() and p.name != "SHA256.json" and "__pycache__" not in p.parts}
     (OUT / "SHA256.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
-    print("Candidate built:", OUT)
+    print("Current submission built:", OUT)
     print("Facts:", f["releases"], "releases;", f["pytest"]["tests"], "pytest passed;", f["newman"]["stats"]["requests"]["total"], "requests /", f["newman"]["stats"]["assertions"]["total"], "Newman assertions")
     print("Student confirmation required for proposed self-evaluation scores; no Blackboard action performed.")
 

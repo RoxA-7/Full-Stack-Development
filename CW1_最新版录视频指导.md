@@ -2,11 +2,11 @@
 
 **Weiqi Luo / B01089309 · COM661 Vinyl Record Discussion API**
 
-> 本指南对应 `submission/candidate/` 最新版：**25 个操作、五个 Blueprint、完整元数据 PUT、可解释的相似唱片推荐**。
+> 本指南对应 `submission/` 唯一最新版（旧版已冻结到 `_frozen/`）：**25 个操作、五个 Blueprint、完整元数据 PUT、可解释的相似唱片推荐**。
 >
 > 正式要求包含三部分：①应用领域与数据集；②使用 Postman 演示 API；③代码走查，重点解释复杂实现。**视频最长 5 分钟，建议控制在 4:45–4:55。**不要依靠超时容差。
 >
-> 这是新录/补录指南，不表示此前的视频未完成。若只补录新增功能，应替换原视频相应片段，避免拼接后超过总时长。`submission/VIDEO_SCRIPT.md` 是旧版脚本，里面的集合名称、请求数量及部分数据数字不再适用于本轮。
+> 这是新录/补录指南，不表示此前的视频未完成。若只补录新增功能，应替换原视频相应片段，避免拼接后超过总时长。旧的 `VIDEO_SCRIPT.md` 已随旧提交目录冻结到 `_frozen/`，不再适用于本轮。
 
 ---
 
@@ -39,56 +39,43 @@
   - `vinyl_api/mutations.py`：`save`（最后简短说明并发保护）。
 - 口播必须是你自己能解释的内容。下方英文是参考，不必逐字背诵；若课程另有语言要求，以老师要求为准。
 
-### 2. 使用独立录制数据库，不碰原库
+### 2. 直接使用本机现有环境
 
-**不要对原始 `cw1_vinyl` 跑写入演示。此前自动验证的临时库和服务已经清理，不要以为旧的 5001 测试服务仍在运行。**
+**这台电脑录制时沿用原来的 `cw1_vinyl` 数据库、5001 服务和 Postman 私密环境，不必新建数据库、切换环境或重新导入数据。**
 
-完整恢复说明见 `docs/REVIEW_SETUP.md`。以下是在项目根目录操作的简版，假设 MongoDB 正常运行、`mongoimport` 已在 PATH 中：
+- 先发送 `Read 01 Health`，确认 `http://127.0.0.1:5001/api/v1/health` 返回 200。
+- 如果服务已在运行，直接使用，不要再开第二个实例，也不要为了整理文件而停止服务。
+- 只有服务未运行时，在项目根目录依次执行：
 
 ```powershell
-# 必须选择一个尚未使用、且以 cw1_vinyl_ 开头的数据库名。
-# 如果下面这个名字已用过，换一个名字，并同步替换后面的所有命令。
-$videoDb = 'cw1_vinyl_video_01'
-
-# 目标目录也应是新目录，不加 --drop，不覆盖已有数据库。
-Expand-Archive -LiteralPath .\submission\candidate\CW1_MongoDB_JSON.zip -DestinationPath .\video_data_01
-
-mongoimport --uri='mongodb://127.0.0.1:27017' --db=$videoDb --collection=releases --file=video_data_01/releases.json --jsonArray --stopOnError
-mongoimport --uri='mongodb://127.0.0.1:27017' --db=$videoDb --collection=users --file=video_data_01/users.json --jsonArray --stopOnError
-mongoimport --uri='mongodb://127.0.0.1:27017' --db=$videoDb --collection=_seed_metadata --file=video_data_01/_seed_metadata.json --jsonArray --stopOnError
-
-# 私下输入你自己选的新密码；该命令不回显密码。
-python dev/bootstrap_admin.py --database $videoDb --username video_admin
-
-$env:MONGO_DATABASE = $videoDb
-python app.py --port 5002
+powershell -NoProfile -File .\dev\start_mongodb.ps1
+$env:MONGO_DATABASE = 'cw1_vinyl'
+D:\Python\python.exe app.py --port 5001
 ```
 
-注意：
+保持 API 终端开启。不要结束不认识的进程，不要删除或重置数据库。
 
-- 若 `python` 指错解释器，可使用本机 `D:\Python\python.exe`。
-- 若提示找不到 `mongoimport`，使用你实际安装的 Database Tools 完整路径，或按 `docs/REVIEW_SETUP.md` 配置；不要临时更改已有数据库来省事。
-- 当前 `_auth_revocations.json` 是空数组，**不需要导入**；退出登录时应用会按需创建集合。
-- MongoDB 至少 **5.2**，因为推荐理由排序用了 `$sortArray`。
-- 端口 5002 若已占用，换一个空闲端口并同步修改 Postman；不要结束不认识的进程。
-- 保持 API 终端开启。先确认 `http://127.0.0.1:5002/api/v1/health` 返回 200。
+写入演示只使用集合自行创建的 `created_*` 测试资源，不能把源唱片 ID 填入修改/删除请求。完整回归会清理自己创建的唱片、曲目和评论，但会留下少量测试账号及令牌撤销记录，这是正常行为。
 
-### 3. 设置 Postman
+换机器的恢复步骤另见 `docs/REVIEW_SETUP.md`，其中的独立 review 数据库是恢复验证方案，不是本机录屏的强制要求。MongoDB 至少需要 5.2。
 
-导入：
+### 3. 使用现有 Postman 集合和环境
+
+左侧选择 **`COM661 Vinyl API - Current Regression`**。如果里面已经有四个文件夹、共 **94 个请求**，就不用重新导入。
+
+只有集合缺失或仍为旧的 77 请求版本时，才导入：
 
 ```text
 postman/COM661_Vinyl_API_Test_Suite.postman_collection.json
-postman/environments/cw1_vinyl.local_environment.TEMPLATE.json
 ```
 
-若导入提示替换已有环境，选择创建副本，保留原私密环境；可将新环境命名为 `CW1 - Video 5002`。选择这份录制环境，私下设置：
+右上角保持原来的 **`CW1 Vinyl - PRIVATE LOCAL`** 环境，不替换它，不重新导入模板。它应继续使用本机原有配置：
 
 | 变量 | 值 |
 |---|---|
-| `base_url` | `http://127.0.0.1:5002` |
-| `admin_username` | `video_admin` |
-| `admin_password` | 刚刚自己设定的密码，保持 secret 类型 |
+| `base_url` | `http://127.0.0.1:5001` |
+| `admin_username` | 原有管理员账号（本机为 `demo_admin`） |
+| `admin_password` | 原有私密密码，保持 secret 类型，不展示或导出 |
 
 - 集合名称应为 **COM661 Vinyl API - Current Regression**。
 - 不要用旧的 `Test Suite` 历史集合冒充最新版。
@@ -372,7 +359,7 @@ vinyl_api/mutations.py        → save
 - [ ] 没把演示评论当真实反馈，没把发行版本数当唯一专辑数。
 - [ ] 结果来自真正运行；没有把历史 77 请求结果说成最新版。
 - [ ] 没有密码、完整令牌、私密环境、通知或聊天弹窗入镜。
-- [ ] 视频和最终 `submission/candidate/` 版本一致。
+- [ ] 视频和当前唯一的 `submission/` 版本一致，不使用 `_frozen/` 旧版。
 
 ### 准确数字备查（不必全部念）
 

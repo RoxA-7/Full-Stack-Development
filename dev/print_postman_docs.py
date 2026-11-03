@@ -21,7 +21,7 @@ from reportlab.pdfgen import canvas
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from dev.published_contract import verify_published
-OUT = ROOT / "submission/candidate"
+OUT = ROOT / "submission"
 
 
 def append_binding_guide(document, data):

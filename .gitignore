@@ -25,8 +25,8 @@ review_data/
 **/users.json
 submission/CW1_MongoDB_JSON.zip
 submission/CW1_Source_Dataset.zip
-submission/candidate/CW1_MongoDB_JSON.zip
-submission/candidate/CW1_Source_Dataset.zip
+# Frozen historical submission packs may contain private database exports.
+/_frozen/
 
 # Instructor-provided course material is local reference, not project source.
 /*.pdf

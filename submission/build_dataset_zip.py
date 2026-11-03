@@ -10,9 +10,9 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = Path(os.environ.get("CW1_OUTPUT_DIR", ROOT / "submission/candidate")).resolve()
+OUT = Path(os.environ.get("CW1_OUTPUT_DIR", ROOT / "submission")).resolve()
 if not OUT.is_relative_to(ROOT / "submission"):
-    raise ValueError("Candidate output must stay inside submission/")
+    raise ValueError("Submission output must stay inside submission/")
 OUT.mkdir(parents=True, exist_ok=True)
 
 # prepared seed data (what prepare_dataset.py reads / what seeds cw1_vinyl)
