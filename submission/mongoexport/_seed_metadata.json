@@ -1,0 +1,22 @@
+[{
+	"_id": "com661-vinyl-seed",
+	"namespace": "com661-vinyl-demo-v1",
+	"source_sha256": "34495368232c2e00652b46f4ac08e1b3e7d8decd5e3a0b332bb05efdc096f99c",
+	"seed": 661,
+	"created_at": {
+		"$date": "2026-10-10T14:39:21.745Z"
+	}
+},
+{
+	"_id": "com661-vinyl-expansion-72a9e172f1e461a1b124",
+	"namespace": "com661-vinyl-demo-v1",
+	"source_sha256": "72a9e172f1e461a1b124866092811594d75fd3beedfde55fec0b28d833fb788d",
+	"base_source_sha256": "34495368232c2e00652b46f4ac08e1b3e7d8decd5e3a0b332bb05efdc096f99c",
+	"prepared_release_count": 10000,
+	"append_release_count": 8500,
+	"created_at": {
+		"$date": "2026-10-12T09:19:32.221Z"
+	},
+	"strategy": "insert-only; existing business records/accounts preserved"
+}]
+

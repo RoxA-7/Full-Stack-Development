@@ -1,0 +1,23 @@
+{
+  "source": "Actual published Postman page printed by Chromium, plus a labelled local ID-binding appendix",
+  "url": "https://documenter.getpostman.com/view/58874245/2sBYHVxKt9",
+  "title": "COM661 Vinyl API - Final API Reference",
+  "printed_at_utc": "2026-10-30T09:23:47.787429+00:00",
+  "environment": "No Environment",
+  "operations_checked": 25,
+  "postman_print_pages": 29,
+  "local_appendix_pages": 1,
+  "print_layout_fix": "Print-only table expansion; no published HTML/text or response data replaced",
+  "collection_sha256": "8cd28258f4c403bfefc20f74f26895e4a8b51cfc5f9c2e8512d45254de10461e",
+  "published_payload_sha256": "d7294cb50b9862ecf344b3c8f9b33237e43fd367e0dca7607c90cdca1c11314e",
+  "contract_validation": {
+    "operations_checked": 25,
+    "descriptions_bodies_headers_match": true,
+    "public_payload": "dev\\cw1_review\\published_reference_source.json",
+    "public_endpoint": "https://documenter.gw.postman.com/api/collections/58874245/2sBYHVxKt9?segregateAuth=true&versionTag=latest",
+    "sample_note": "Packaged reference pre-fills public read IDs from actual responses. Published page may leave these variables unbound; the PDF includes a labelled ID-binding appendix. Saved examples can originate from different real regression runs."
+  },
+  "pdf_sha256": "c51f2e06da8682ff5dfe857d05d2c283605ff3b103264ac2612cad5592963956",
+  "expected_parameters_present": true,
+  "missing_operations": []
+}

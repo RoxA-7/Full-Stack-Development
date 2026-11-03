@@ -1,0 +1,220 @@
+{
+  "runner": "Python urllib + temporary Werkzeug server, NOT Postman",
+  "checked_at_utc": "2026-10-11T05:17:56.985838+00:00",
+  "results": [
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "expected_status": 200,
+      "actual_status": 200,
+      "passed": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "expected_status": 200,
+      "actual_status": 200,
+      "passed": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "expected_status": 200,
+      "actual_status": 200,
+      "passed": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/releases",
+      "expected_status": 401,
+      "actual_status": 401,
+      "passed": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/releases",
+      "expected_status": 403,
+      "actual_status": 403,
+      "passed": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/releases",
+      "expected_status": 201,
+      "actual_status": 201,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/releases/6acb1c048a24d16af9e950de",
+      "expected_status": 200,
+      "actual_status": 200,
+      "passed": true
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/releases/6acb1c048a24d16af9e950de",
+      "expected_status": 200,
+      "actual_status": 200,
+      "passed": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/releases/6acb1c048a24d16af9e950de/tracks",
+      "expected_status": 201,
+      "actual_status": 201,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/releases/6acb1c048a24d16af9e950de/tracks/6acb1c048a24d16af9e950df",
+      "expected_status": 200,
+      "actual_status": 200,
+      "passed": true
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/releases/6acb1c048a24d16af9e950de/tracks/6acb1c048a24d16af9e950df",
+      "expected_status": 200,
+      "actual_status": 200,
+      "passed": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/releases/6acb1c048a24d16af9e950de/tracks/6acb1c048a24d16af9e950df/comments",
+      "expected_status": 201,
+      "actual_status": 201,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/releases/6acb1c048a24d16af9e950de/tracks/6acb1c048a24d16af9e950df/comments/6acb1c048a24d16af9e950e0",
+      "expected_status": 200,
+      "actual_status": 200,
+      "passed": true
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/releases/6acb1c048a24d16af9e950de/tracks/6acb1c048a24d16af9e950df/comments/6acb1c048a24d16af9e950e0",
+      "expected_status": 403,
+      "actual_status": 403,
+      "passed": true
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/releases/6acb1c048a24d16af9e950de/tracks/6acb1c048a24d16af9e950df/comments/6acb1c048a24d16af9e950e0",
+      "expected_status": 403,
+      "actual_status": 403,
+      "passed": true
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/releases/6acb1c048a24d16af9e950de/tracks/6acb1c048a24d16af9e950df/comments/6acb1c048a24d16af9e950e0",
+      "expected_status": 200,
+      "actual_status": 200,
+      "passed": true
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/releases/6acb1c048a24d16af9e950de/tracks/6acb1c048a24d16af9e950df/comments/6acb1c048a24d16af9e950e0",
+      "expected_status": 200,
+      "actual_status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/releases/6acb1c048a24d16af9e950de/tracks/6acb1c048a24d16af9e950df/comments/6acb1c048a24d16af9e950e0",
+      "expected_status": 200,
+      "actual_status": 200,
+      "passed": true
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/releases/6acb1c048a24d16af9e950de/tracks/6acb1c048a24d16af9e950df/comments/6acb1c048a24d16af9e950e0",
+      "expected_status": 204,
+      "actual_status": 204,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/releases/6acb1c048a24d16af9e950de/tracks/6acb1c048a24d16af9e950df/comments/6acb1c048a24d16af9e950e0",
+      "expected_status": 404,
+      "actual_status": 404,
+      "passed": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/releases/6acb1c048a24d16af9e950de/tracks/6acb1c048a24d16af9e950df/comments",
+      "expected_status": 201,
+      "actual_status": 201,
+      "passed": true
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/releases/6acb1c048a24d16af9e950de/tracks/6acb1c048a24d16af9e950df",
+      "expected_status": 204,
+      "actual_status": 204,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/releases/6acb1c048a24d16af9e950de/tracks/6acb1c048a24d16af9e950df",
+      "expected_status": 404,
+      "actual_status": 404,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/releases/6acb1c048a24d16af9e950de/tracks/6acb1c048a24d16af9e950df/comments/6acb1c048a24d16af9e950e1",
+      "expected_status": 404,
+      "actual_status": 404,
+      "passed": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/releases/6acb1c048a24d16af9e950de/tracks",
+      "expected_status": 201,
+      "actual_status": 201,
+      "passed": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/releases/6acb1c048a24d16af9e950de/tracks/6acb1c048a24d16af9e950e2/comments",
+      "expected_status": 201,
+      "actual_status": 201,
+      "passed": true
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/releases/6acb1c048a24d16af9e950de",
+      "expected_status": 204,
+      "actual_status": 204,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/releases/6acb1c048a24d16af9e950de",
+      "expected_status": 404,
+      "actual_status": 404,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/releases/6acb1c048a24d16af9e950de/tracks/6acb1c048a24d16af9e950e2",
+      "expected_status": 404,
+      "actual_status": 404,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/releases/6acb1c048a24d16af9e950de/tracks/6acb1c048a24d16af9e950e2/comments/6acb1c048a24d16af9e950e3",
+      "expected_status": 404,
+      "actual_status": 404,
+      "passed": true
+    }
+  ],
+  "temporary_server_closed": true,
+  "owned_test_database_removed": true,
+  "main_database_fingerprint_unchanged": true,
+  "passwords_tokens_and_keys_recorded": false
+}

@@ -1,0 +1,190 @@
+﻿python : 127.0.0.1 - - [30/Oct/2026 16:33:52] "GET /api/v1/health HTTP/1.1" 200 -
+At line:2 char:129
++ ... CODE -ne 0){exit 1}; python dev/run_review_validation.py 2>&1 | Out-F ...
++                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (127.0.0.1 - - [...HTTP/1.1" 200 -:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+127.0.0.1 - - [30/Oct/2026 16:33:53] "GET /api/v1/releases?per_page=2 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Oct/2026 16:33:53] "GET /api/v1/releases/17c81a01e2345fab36361e06 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Oct/2026 16:33:53] "GET /api/v1/releases/17c81a01e2345fab36361e06/tracks?per_page=2 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Oct/2026 16:33:53] "GET /api/v1/releases/17c81a01e2345fab36361e06/tracks/8053e23691f4ba1f78fbac08 HTT
+P/1.1" 200 -
+127.0.0.1 - - [30/Oct/2026 16:33:53] "GET /api/v1/releases/17c81a01e2345fab36361e06/tracks/8053e23691f4ba1f78fbac08/com
+ments?per_page=1 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Oct/2026 16:33:53] "GET /api/v1/releases/17c81a01e2345fab36361e06/tracks/8053e23691f4ba1f78fbac08/com
+ments/8fdcec819653d904a0f6c28c HTTP/1.1" 200 -
+127.0.0.1 - - [30/Oct/2026 16:33:53] "GET /api/v1/releases?per_page=2&page=2 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Oct/2026 16:33:53] "GET /api/v1/releases?genre=Electronic&q=!%20The%20Poke%20! HTTP/1.1" 200 -
+127.0.0.1 - - [30/Oct/2026 16:33:53] "GET /api/v1/releases?per_page=101 HTTP/1.1" 400 -
+127.0.0.1 - - [30/Oct/2026 16:33:53] "GET /api/v1/releases/not-an-id HTTP/1.1" 400 -
+127.0.0.1 - - [30/Oct/2026 16:33:54] "GET /api/v1/releases/000000000000000000000000 HTTP/1.1" 404 -
+127.0.0.1 - - [30/Oct/2026 16:33:54] "GET /api/v1/releases/2f280d4e5e6a3023d7841f38/tracks/8053e23691f4ba1f78fbac08 HTT
+P/1.1" 404 -
+127.0.0.1 - - [30/Oct/2026 16:33:54] "GET /api/v1/releases?q=.* HTTP/1.1" 200 -
+127.0.0.1 - - [30/Oct/2026 16:33:54] "GET /api/v1/releases/17c81a01e2345fab36361e06/similar?per_page=2 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Oct/2026 16:33:54] "GET /api/v1/releases/17c81a01e2345fab36361e06/similar?per_page=2&page=2 HTTP/1.1"
+ 200 -
+127.0.0.1 - - [30/Oct/2026 16:33:54] "GET /api/v1/releases/17c81a01e2345fab36361e06/similar?country=UK&year_min=1990&ye
+ar_max=2000&min_score=2 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Oct/2026 16:33:54] "GET /api/v1/releases/17c81a01e2345fab36361e06/similar?min_score=1000 HTTP/1.1" 20
+0 -
+127.0.0.1 - - [30/Oct/2026 16:33:54] "GET /api/v1/releases/17c81a01e2345fab36361e06/similar?min_score=0 HTTP/1.1" 400 -
+127.0.0.1 - - [30/Oct/2026 16:33:55] "GET /api/v1/releases/000000000000000000000000/similar HTTP/1.1" 404 -
+127.0.0.1 - - [30/Oct/2026 16:33:55] "GET /api/v1/releases/bad-id/similar HTTP/1.1" 400 -
+127.0.0.1 - - [30/Oct/2026 16:33:55] "GET /api/v1/releases/17c81a01e2345fab36361e06/similar?unknown=x HTTP/1.1" 400 -
+127.0.0.1 - - [30/Oct/2026 16:33:55] "POST /api/v1/releases/17c81a01e2345fab36361e06/similar HTTP/1.1" 405 -
+127.0.0.1 - - [30/Oct/2026 16:33:55] "GET /api/v1/auth/me HTTP/1.1" 401 -
+127.0.0.1 - - [30/Oct/2026 16:33:55] "POST /api/v1/auth/register HTTP/1.1" 400 -
+127.0.0.1 - - [30/Oct/2026 16:33:55] "POST /api/v1/auth/register HTTP/1.1" 201 -
+127.0.0.1 - - [30/Oct/2026 16:33:56] "POST /api/v1/auth/register HTTP/1.1" 409 -
+127.0.0.1 - - [30/Oct/2026 16:33:56] "POST /api/v1/auth/login HTTP/1.1" 401 -
+127.0.0.1 - - [30/Oct/2026 16:33:56] "POST /api/v1/auth/login HTTP/1.1" 200 -
+127.0.0.1 - - [30/Oct/2026 16:33:57] "POST /api/v1/auth/login HTTP/1.1" 200 -
+127.0.0.1 - - [30/Oct/2026 16:33:57] "GET /api/v1/auth/me HTTP/1.1" 200 -
+127.0.0.1 - - [30/Oct/2026 16:33:57] "GET /api/v1/auth/admin-status HTTP/1.1" 403 -
+127.0.0.1 - - [30/Oct/2026 16:33:57] "POST /api/v1/auth/logout HTTP/1.1" 200 -
+127.0.0.1 - - [30/Oct/2026 16:33:57] "GET /api/v1/auth/me HTTP/1.1" 401 -
+127.0.0.1 - - [30/Oct/2026 16:33:57] "GET /api/v1/auth/me HTTP/1.1" 200 -
+127.0.0.1 - - [30/Oct/2026 16:33:57] "POST /api/v1/auth/logout HTTP/1.1" 200 -
+127.0.0.1 - - [30/Oct/2026 16:33:57] "POST /api/v1/auth/login HTTP/1.1" 200 -
+127.0.0.1 - - [30/Oct/2026 16:33:58] "GET /api/v1/auth/admin-status HTTP/1.1" 200 -
+127.0.0.1 - - [30/Oct/2026 16:33:58] "POST /api/v1/auth/logout HTTP/1.1" 200 -
+127.0.0.1 - - [30/Oct/2026 16:33:58] "POST /api/v1/auth/login HTTP/1.1" 200 -
+127.0.0.1 - - [30/Oct/2026 16:33:58] "POST /api/v1/auth/register HTTP/1.1" 201 -
+127.0.0.1 - - [30/Oct/2026 16:33:59] "POST /api/v1/auth/login HTTP/1.1" 200 -
+127.0.0.1 - - [30/Oct/2026 16:33:59] "POST /api/v1/auth/register HTTP/1.1" 201 -
+127.0.0.1 - - [30/Oct/2026 16:33:59] "POST /api/v1/auth/login HTTP/1.1" 200 -
+127.0.0.1 - - [30/Oct/2026 16:33:59] "POST /api/v1/releases HTTP/1.1" 401 -
+127.0.0.1 - - [30/Oct/2026 16:33:59] "POST /api/v1/releases HTTP/1.1" 403 -
+127.0.0.1 - - [30/Oct/2026 16:34:00] "POST /api/v1/releases HTTP/1.1" 201 -
+127.0.0.1 - - [30/Oct/2026 16:34:00] "GET /api/v1/releases/6ae4567839cc8648b9aaa9c2 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Oct/2026 16:34:00] "PATCH /api/v1/releases/6ae4567839cc8648b9aaa9c2 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Oct/2026 16:34:00] "GET /api/v1/releases/6ae4567839cc8648b9aaa9c2 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Oct/2026 16:34:00] "POST /api/v1/releases/6ae4567839cc8648b9aaa9c2/tracks HTTP/1.1" 201 -
+127.0.0.1 - - [30/Oct/2026 16:34:00] "PATCH /api/v1/releases/6ae4567839cc8648b9aaa9c2/tracks/6ae4567839cc8648b9aaa9c3 H
+TTP/1.1" 200 -
+127.0.0.1 - - [30/Oct/2026 16:34:00] "GET /api/v1/releases/6ae4567839cc8648b9aaa9c2/tracks/6ae4567839cc8648b9aaa9c3 HTT
+P/1.1" 200 -
+127.0.0.1 - - [30/Oct/2026 16:34:00] "POST /api/v1/releases/6ae4567839cc8648b9aaa9c2/tracks/6ae4567839cc8648b9aaa9c3/co
+mments HTTP/1.1" 201 -
+127.0.0.1 - - [30/Oct/2026 16:34:00] "PUT /api/v1/releases/6ae4567839cc8648b9aaa9c2 HTTP/1.1" 401 -
+127.0.0.1 - - [30/Oct/2026 16:34:00] "PUT /api/v1/releases/6ae4567839cc8648b9aaa9c2 HTTP/1.1" 403 -
+127.0.0.1 - - [30/Oct/2026 16:34:00] "PUT /api/v1/releases/6ae4567839cc8648b9aaa9c2 HTTP/1.1" 400 -
+127.0.0.1 - - [30/Oct/2026 16:34:01] "PUT /api/v1/releases/6ae4567839cc8648b9aaa9c2 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Oct/2026 16:34:01] "PUT /api/v1/releases/6ae4567839cc8648b9aaa9c2 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Oct/2026 16:34:01] "GET /api/v1/releases/6ae4567839cc8648b9aaa9c2 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Oct/2026 16:34:01] "GET /api/v1/releases/6ae4567839cc8648b9aaa9c2/tracks/6ae4567839cc8648b9aaa9c3 HTT
+P/1.1" 200 -
+127.0.0.1 - - [30/Oct/2026 16:34:01] "PUT /api/v1/releases/6ae4567839cc8648b9aaa9c2 HTTP/1.1" 400 -
+127.0.0.1 - - [30/Oct/2026 16:34:01] "PATCH /api/v1/releases/6ae4567839cc8648b9aaa9c2/tracks/6ae4567839cc8648b9aaa9c3/c
+omments/6ae4567839cc8648b9aaa9c4 HTTP/1.1" 403 -
+127.0.0.1 - - [30/Oct/2026 16:34:01] "DELETE /api/v1/releases/6ae4567839cc8648b9aaa9c2/tracks/6ae4567839cc8648b9aaa9c3/
+comments/6ae4567839cc8648b9aaa9c4 HTTP/1.1" 403 -
+127.0.0.1 - - [30/Oct/2026 16:34:01] "PATCH /api/v1/releases/6ae4567839cc8648b9aaa9c2/tracks/6ae4567839cc8648b9aaa9c3/c
+omments/6ae4567839cc8648b9aaa9c4 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Oct/2026 16:34:01] "GET /api/v1/releases/6ae4567839cc8648b9aaa9c2/tracks/6ae4567839cc8648b9aaa9c3/com
+ments/6ae4567839cc8648b9aaa9c4 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Oct/2026 16:34:01] "PATCH /api/v1/releases/6ae4567839cc8648b9aaa9c2/tracks/6ae4567839cc8648b9aaa9c3/c
+omments/6ae4567839cc8648b9aaa9c4 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Oct/2026 16:34:02] "DELETE /api/v1/releases/6ae4567839cc8648b9aaa9c2/tracks/6ae4567839cc8648b9aaa9c3/
+comments/6ae4567839cc8648b9aaa9c4 HTTP/1.1" 204 -
+127.0.0.1 - - [30/Oct/2026 16:34:02] "GET /api/v1/releases/6ae4567839cc8648b9aaa9c2/tracks/6ae4567839cc8648b9aaa9c3/com
+ments/6ae4567839cc8648b9aaa9c4 HTTP/1.1" 404 -
+127.0.0.1 - - [30/Oct/2026 16:34:02] "POST /api/v1/releases/6ae4567839cc8648b9aaa9c2/tracks/6ae4567839cc8648b9aaa9c3/co
+mments HTTP/1.1" 201 -
+127.0.0.1 - - [30/Oct/2026 16:34:02] "DELETE /api/v1/releases/6ae4567839cc8648b9aaa9c2/tracks/6ae4567839cc8648b9aaa9c3 
+HTTP/1.1" 204 -
+127.0.0.1 - - [30/Oct/2026 16:34:02] "GET /api/v1/releases/6ae4567839cc8648b9aaa9c2/tracks/6ae4567839cc8648b9aaa9c3/com
+ments/6ae4567a39cc8648b9aaa9c5 HTTP/1.1" 404 -
+127.0.0.1 - - [30/Oct/2026 16:34:02] "POST /api/v1/releases/6ae4567839cc8648b9aaa9c2/tracks HTTP/1.1" 201 -
+127.0.0.1 - - [30/Oct/2026 16:34:02] "POST /api/v1/releases/6ae4567839cc8648b9aaa9c2/tracks/6ae4567a39cc8648b9aaa9c6/co
+mments HTTP/1.1" 201 -
+127.0.0.1 - - [30/Oct/2026 16:34:02] "DELETE /api/v1/releases/6ae4567839cc8648b9aaa9c2 HTTP/1.1" 204 -
+127.0.0.1 - - [30/Oct/2026 16:34:02] "GET /api/v1/releases/6ae4567839cc8648b9aaa9c2 HTTP/1.1" 404 -
+127.0.0.1 - - [30/Oct/2026 16:34:02] "GET /api/v1/releases/6ae4567839cc8648b9aaa9c2/tracks/6ae4567a39cc8648b9aaa9c6 HTT
+P/1.1" 404 -
+127.0.0.1 - - [30/Oct/2026 16:34:02] "GET /api/v1/releases/6ae4567839cc8648b9aaa9c2/tracks/6ae4567a39cc8648b9aaa9c6/com
+ments/6ae4567a39cc8648b9aaa9c7 HTTP/1.1" 404 -
+127.0.0.1 - - [30/Oct/2026 16:34:02] "POST /api/v1/auth/logout HTTP/1.1" 200 -
+127.0.0.1 - - [30/Oct/2026 16:34:03] "POST /api/v1/auth/logout HTTP/1.1" 200 -
+127.0.0.1 - - [30/Oct/2026 16:34:03] "POST /api/v1/auth/logout HTTP/1.1" 200 -
+127.0.0.1 - - [30/Oct/2026 16:34:03] "GET /api/v1/releases?per_page=1 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Oct/2026 16:34:03] "GET /api/v1/stats/genres?per_page=100 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Oct/2026 16:34:03] "GET /api/v1/stats/genres?sort=genre&direction=asc&per_page=1&page=1 HTTP/1.1" 200
+ -
+127.0.0.1 - - [30/Oct/2026 16:34:03] "GET /api/v1/stats/genres?sort=genre&direction=asc&per_page=1&page=2 HTTP/1.1" 200
+ -
+127.0.0.1 - - [30/Oct/2026 16:34:03] "GET /api/v1/stats/genres?genre=Electronic&per_page=100 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Oct/2026 16:34:04] "GET /api/v1/stats/comment-activity?per_page=100 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Oct/2026 16:34:04] "GET /api/v1/stats/comment-activity?include_demo=false&min_comments=0&per_page=100
+ HTTP/1.1" 200 -
+127.0.0.1 - - [30/Oct/2026 16:34:04] "GET /api/v1/releases?country=UK&year_min=1990&year_max=2000&per_page=1 HTTP/1.1" 
+200 -
+127.0.0.1 - - [30/Oct/2026 16:34:04] "GET /api/v1/stats/comment-activity?country=UK&year_min=1990&year_max=2000 HTTP/1.
+1" 200 -
+127.0.0.1 - - [30/Oct/2026 16:34:05] "GET /api/v1/stats/comment-activity?include_demo=0 HTTP/1.1" 400 -
+127.0.0.1 - - [30/Oct/2026 16:34:05] "GET /api/v1/stats/comment-activity?min_comments=-1 HTTP/1.1" 400 -
+127.0.0.1 - - [30/Oct/2026 16:34:05] "GET /api/v1/stats/genres?include_demo=false HTTP/1.1" 400 -
+127.0.0.1 - - [30/Oct/2026 16:34:05] "POST /api/v1/stats/genres HTTP/1.1" 405 -
+{
+  "executed_at_utc": "2026-10-30T08:34:09.731945+00:00",
+  "tool": "Newman",
+  "database": "cw1_vinyl_review_9d47b7f19c9b461d8555e37e39e6e805",
+  "imported_releases": 10000,
+  "stats": {
+    "iterations": {
+      "total": 1,
+      "pending": 0,
+      "failed": 0
+    },
+    "items": {
+      "total": 94,
+      "pending": 0,
+      "failed": 0
+    },
+    "scripts": {
+      "total": 190,
+      "pending": 0,
+      "failed": 0
+    },
+    "prerequests": {
+      "total": 94,
+      "pending": 0,
+      "failed": 0
+    },
+    "requests": {
+      "total": 94,
+      "pending": 0,
+      "failed": 0
+    },
+    "tests": {
+      "total": 94,
+      "pending": 0,
+      "failed": 0
+    },
+    "assertions": {
+      "total": 358,
+      "pending": 0,
+      "failed": 0
+    },
+    "testScripts": {
+      "total": 188,
+      "pending": 0,
+      "failed": 0
+    },
+    "prerequestScripts": {
+      "total": 2,
+      "pending": 0,
+      "failed": 0
+    }
+  },
+  "failure_count": 0,
+  "exit_code": 0,
+  "main_database_unchanged": true,
+  "main_database_sha256_before": "9105039337edf670b59bc0015e2f806aa6e00730c6a52f3eae0b7de5f683534e",
+  "main_database_sha256_after": "9105039337edf670b59bc0015e2f806aa6e00730c6a52f3eae0b7de5f683534e",
+  "collection_sha256": "8de34b82626c87ab3db007449659c5f06a5c95dabd942ec800e284f8fd41c4e5",
+  "scope": "Disposable imported database; temporary credentials redacted; not a Postman GUI screenshot."
+}
+Owned review database/server removed; original database unchanged.

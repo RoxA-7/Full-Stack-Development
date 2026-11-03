@@ -1,0 +1,58 @@
+{
+  "database": "cw1_vinyl",
+  "counts": {
+    "releases": 1500,
+    "users": 11,
+    "tracks": 7240,
+    "comments": 14496,
+    "demo_comments": 14496,
+    "admins": 1,
+    "normal_users": 10,
+    "maximum_release_bson_bytes": 16900
+  },
+  "exports": [
+    {
+      "collection": "releases",
+      "documents": 1500,
+      "command": [
+        "D:\\Desktop\\我的文件\\课程资料\\全栈开发\\.dev\\tools\\mongodb-database-tools-windows-x86_64-100.14.0\\bin\\mongoexport.exe",
+        "--uri=mongodb://127.0.0.1:27017",
+        "--db=cw1_vinyl",
+        "--collection=releases",
+        "--jsonArray",
+        "--jsonFormat=canonical"
+      ],
+      "output": "data\\prepared\\mongoexport\\releases.json",
+      "writer": "mongoexport native stdout, unmodified"
+    },
+    {
+      "collection": "users",
+      "documents": 11,
+      "command": [
+        "D:\\Desktop\\我的文件\\课程资料\\全栈开发\\.dev\\tools\\mongodb-database-tools-windows-x86_64-100.14.0\\bin\\mongoexport.exe",
+        "--uri=mongodb://127.0.0.1:27017",
+        "--db=cw1_vinyl",
+        "--collection=users",
+        "--jsonArray",
+        "--jsonFormat=canonical"
+      ],
+      "output": "data\\prepared\\mongoexport\\users.json",
+      "writer": "mongoexport native stdout, unmodified"
+    },
+    {
+      "collection": "_seed_metadata",
+      "documents": 1,
+      "command": [
+        "D:\\Desktop\\我的文件\\课程资料\\全栈开发\\.dev\\tools\\mongodb-database-tools-windows-x86_64-100.14.0\\bin\\mongoexport.exe",
+        "--uri=mongodb://127.0.0.1:27017",
+        "--db=cw1_vinyl",
+        "--collection=_seed_metadata",
+        "--jsonArray",
+        "--jsonFormat=canonical"
+      ],
+      "output": "data\\prepared\\mongoexport\\_seed_metadata.json",
+      "writer": "mongoexport native stdout, unmodified"
+    }
+  ],
+  "validation": "Native export parsed as Extended JSON; all release/user field values match the prepared documents, including identifiers, dates, Unicode text and password hashes."
+}

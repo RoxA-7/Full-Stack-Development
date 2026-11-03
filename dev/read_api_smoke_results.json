@@ -1,0 +1,99 @@
+{
+  "runner": "Python urllib + temporary Werkzeug HTTP server, NOT Postman",
+  "base_url": "http://127.0.0.1:50321",
+  "checked_at_utc": "2026-10-11T14:19:24.972090+00:00",
+  "server_closed_after_test": true,
+  "results": [
+    {
+      "method": "GET",
+      "path": "/api/v1/health",
+      "expected_status": 200,
+      "actual_status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/releases?per_page=2",
+      "expected_status": 200,
+      "actual_status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/releases/c52fd9edf967703ec0c6572e",
+      "expected_status": 200,
+      "actual_status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/releases/c52fd9edf967703ec0c6572e/tracks?per_page=2",
+      "expected_status": 200,
+      "actual_status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/releases/c52fd9edf967703ec0c6572e/tracks/9a3a0781d1fe1aa5035ccbaa",
+      "expected_status": 200,
+      "actual_status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/releases/c52fd9edf967703ec0c6572e/tracks/9a3a0781d1fe1aa5035ccbaa/comments?per_page=1",
+      "expected_status": 200,
+      "actual_status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/releases/c52fd9edf967703ec0c6572e/tracks/9a3a0781d1fe1aa5035ccbaa/comments/9abc7a9fda139f2a0aee6e04",
+      "expected_status": 200,
+      "actual_status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/releases?page=2&per_page=2",
+      "expected_status": 200,
+      "actual_status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/releases?year_min=1990&year_max=2000&sort=year&direction=desc",
+      "expected_status": 200,
+      "actual_status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/releases/bad-id",
+      "expected_status": 400,
+      "actual_status": 400,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/releases?per_page=101",
+      "expected_status": 400,
+      "actual_status": 400,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/releases/000000000000000000000000",
+      "expected_status": 404,
+      "actual_status": 404,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/releases/54d1a578d9a1d85bf8ad444c/tracks/9a3a0781d1fe1aa5035ccbaa",
+      "expected_status": 404,
+      "actual_status": 404,
+      "passed": true
+    }
+  ]
+}

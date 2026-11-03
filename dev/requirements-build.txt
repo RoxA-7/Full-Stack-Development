@@ -1,0 +1,7 @@
+# Optional documentation/verification tools; not needed to serve the API.
+reportlab==5.0.1
+openpyxl==3.1.5
+PyMuPDF==1.27.2.3
+playwright==1.64.1
+requests==2.34.2
+Markdown==3.5.2

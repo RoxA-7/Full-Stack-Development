@@ -1,0 +1,34 @@
+{
+  "database": "cw1_vinyl",
+  "verified_at_utc": "2026-10-12T09:19:32.222183+00:00",
+  "before_counts": {
+    "releases": 1500,
+    "tracks": 7240,
+    "comments": 14496,
+    "users": 20
+  },
+  "after_counts": {
+    "releases": 10000,
+    "tracks": 49594,
+    "comments": 99164,
+    "users": 20
+  },
+  "inserted_releases": 8500,
+  "kept_existing_expansion_releases": 0,
+  "all_preexisting_collection_documents_unchanged": true,
+  "existing_users_and_password_hashes_unchanged": true,
+  "original_seed_ownership_marker_unchanged": true,
+  "new_inserted_values_match_prepared": true,
+  "expansion_marker": "com661-vinyl-expansion-72a9e172f1e461a1b124",
+  "prepared_baseline_counts": {
+    "releases": 10000,
+    "users": 11,
+    "tracks": 49594,
+    "comments": 99164,
+    "demo_comments": 99164,
+    "admins": 1,
+    "normal_users": 10,
+    "maximum_release_bson_bytes": 57838
+  },
+  "note": "Running counts may differ from prepared seed counts after business edits. Never restore old seed values to force a count match."
+}

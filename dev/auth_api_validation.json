@@ -1,0 +1,31 @@
+{
+  "checked_at_utc": "2026-10-11T04:31:44.515550+00:00",
+  "pytest": {
+    "total": 121,
+    "passed": 121,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "authentication_cases": 59,
+    "previous_cases": 62,
+    "auth_mongodb_integration_cases": 12,
+    "junit": "dev/auth_api_pytest.xml"
+  },
+  "http": {
+    "authentication_passed": 16,
+    "authentication_total": 16,
+    "public_reads_passed": 13,
+    "public_reads_total": 13
+  },
+  "safety": {
+    "authentication_writes_only_in_owned_disposable_databases": true,
+    "temporary_databases_removed": true,
+    "cw1_vinyl_fingerprint_unchanged": true,
+    "passwords_tokens_and_signing_keys_not_in_reports": true
+  },
+  "postman": {
+    "authentication_requests": 16,
+    "scripts_syntax_validated": 18,
+    "executed": false
+  }
+}

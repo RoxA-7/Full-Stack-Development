@@ -1,0 +1,31 @@
+{
+  "namespace": "com661-vinyl-demo-v1",
+  "seed": 661,
+  "source_sha256": "72a9e172f1e461a1b124866092811594d75fd3beedfde55fec0b28d833fb788d",
+  "base_source_sha256": "34495368232c2e00652b46f4ac08e1b3e7d8decd5e3a0b332bb05efdc096f99c",
+  "base_manifest_sha256": "fe15fc145a3e72a09f4f76ef49d21bfe165596bb858d4ccedafb6be69d4db686",
+  "base_release_count": 1500,
+  "timestamp_window_seconds": 604800,
+  "source": "data\\expanded_10000\\discogs_vinyl_10000.json",
+  "counts": {
+    "releases": 10000,
+    "users": 11,
+    "tracks": 49594,
+    "comments": 99164,
+    "demo_comments": 99164,
+    "admins": 1,
+    "normal_users": 10,
+    "maximum_release_bson_bytes": 57838
+  },
+  "append_release_count": 8500,
+  "prepared_at_utc": "2026-10-12T09:19:12.267383+00:00",
+  "original_prepared_prefix_unchanged": true,
+  "existing_demo_accounts_reused": true,
+  "credentials_policy": "No new passwords or accounts; original local credential file retained, not copied into this bundle.",
+  "provenance": "Discogs release/track metadata preserved. All generated comments/accounts are labelled synthetic demonstration data, not verified listening events.",
+  "date_policy": "Generated comment offsets modulo seven days from 2026-10-02T12:00:00Z. Original prepared prefix unchanged. Never infer dates from stable ObjectIds.",
+  "file_sha256": {
+    "releases.json": "881a39b506c240a7efcae32c817936cd181217732ffc90cf6f9755ac768d9593",
+    "users.json": "56940da065b715382cffd5928719701b4a9e4a08b7f068fefeaa41124f3df6db"
+  }
+}

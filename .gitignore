@@ -1,0 +1,35 @@
+﻿__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+_envcheck/
+.env
+.env.*
+!.env.example
+**/demo_credentials.local.json
+**/*.tmp
+dev/logs/
+dev/installers/*.exe
+dev/installers/*.download
+.secrets/
+**/auth_stage.local*.json
+
+# Local tool/workspace state and disposable restore copies
+.postman/
+dev/cw1_review/clean_restore_*/
+video_data*/
+review_data/
+
+# Never publish account password hashes or archives containing them.
+**/users.json
+submission/CW1_MongoDB_JSON.zip
+submission/CW1_Source_Dataset.zip
+submission/candidate/CW1_MongoDB_JSON.zip
+submission/candidate/CW1_Source_Dataset.zip
+
+# Instructor-provided course material is local reference, not project source.
+/*.pdf
+/CW1 Assessment Grid.xlsx
+/_reference_text/
+/cfa6be83-4737-4c21-af76-ec175e2948d4.png

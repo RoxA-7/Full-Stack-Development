@@ -1,0 +1,28 @@
+{
+  "checked_at_utc": "2026-10-10T17:17:29.462587+00:00",
+  "pytest": {
+    "total": 62,
+    "passed": 62,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "data_preparation_cases": 15,
+    "api_cases": 47,
+    "mongo_integration_cases": 11,
+    "database_integrity": "All three cw1_vinyl collection fingerprints were unchanged across read integration tests.",
+    "junit": "dev/read_api_pytest.xml"
+  },
+  "real_http_smoke": {
+    "passed": 13,
+    "total": 13,
+    "temporary_server_closed": true,
+    "report": "dev/read_api_smoke_results.json"
+  },
+  "postman": {
+    "requests": 14,
+    "javascript_scripts_syntax_checked": 15,
+    "executed": false,
+    "collection": "postman/read_stage.postman_collection.json",
+    "note": "Collection prepared, not executed with Postman Runner. pytest/urllib are not Postman evidence."
+  }
+}

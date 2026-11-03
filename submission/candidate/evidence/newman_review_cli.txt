@@ -1,0 +1,670 @@
+(node:65416) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+(Use `node.EXE --trace-deprecation ...` to show where the warning was created)
+newman
+
+COM661 Vinyl API - Current Regression
+
+□ 1. Read Queries (public)
+└ Read 01 Health
+  GET http://127.0.0.1:64780/api/v1/health [200 OK, 213B, 19ms]
+  √  Response is JSON
+  √  No private fields in response
+  √  HTTP 200
+  √  Database connected
+
+└ Read 02 Releases and discover IDs
+  GET http://127.0.0.1:64780/api/v1/releases?per_page=2 [200 OK, 1.13kB, 45ms]
+  √  Response is JSON
+  √  No private fields in response
+  √  HTTP 200
+  √  Pagination shape and page size
+  √  Release summary excludes nested tracks
+
+└ Read 03 Release detail
+  GET http://127.0.0.1:64780/api/v1/releases/17c81a01e2345fab36361e06 [200 OK, 712B, 3ms]
+  √  Response is JSON
+  √  No private fields in response
+  √  HTTP 200
+  √  Correct release
+  √  Original source retained
+
+└ Read 04 Tracks and discover ID
+  GET http://127.0.0.1:64780/api/v1/releases/17c81a01e2345fab36361e06/tracks?per_page=2 [200 OK, 675B, 4ms]
+  √  Response is JSON
+  √  No private fields in response
+  √  HTTP 200
+  √  Tracks exist with pagination
+  √  Track summary excludes comments
+
+└ Read 05 Track detail
+  GET http://127.0.0.1:64780/api/v1/releases/17c81a01e2345fab36361e06/tracks/8053e23691f4ba1f78fbac08 [200 OK, 377B, 8ms]
+  √  Response is JSON
+  √  No private fields in response
+  √  HTTP 200
+  √  Correct track
+  √  Track has comment count
+
+└ Read 06 Comments and discover ID
+  GET http://127.0.0.1:64780/api/v1/releases/17c81a01e2345fab36361e06/tracks/8053e23691f4ba1f78fbac08/comments?per_page=1 [200 OK, 547B, 6ms]
+  √  Response is JSON
+  √  No private fields in response
+  √  HTTP 200
+  √  Comment pagination
+
+└ Read 07 Comment detail
+  GET http://127.0.0.1:64780/api/v1/releases/17c81a01e2345fab36361e06/tracks/8053e23691f4ba1f78fbac08/comments/8fdcec819653d904a0f6c28c [200 OK, 445B, 4ms]
+  √  Response is JSON
+  √  No private fields in response
+  √  HTTP 200
+  √  Correct comment
+  √  Explicit demo provenance
+  √  UTC ISO date
+
+└ Read 08 Releases page two
+  GET http://127.0.0.1:64780/api/v1/releases?per_page=2&page=2 [200 OK, 1.31kB, 34ms]
+  √  Response is JSON
+  √  No private fields in response
+  √  HTTP 200
+  √  No overlapping page IDs
+
+└ Read 09 Combined genre and text filter
+  GET http://127.0.0.1:64780/api/v1/releases?genre=Electronic&q=!%20The%20Poke%20! [200 OK, 707B, 26ms]
+  √  Response is JSON
+  √  No private fields in response
+  √  HTTP 200
+  √  Combined filter finds a match
+
+└ Read 10 Invalid page size
+  GET http://127.0.0.1:64780/api/v1/releases?per_page=101 [400 BAD REQUEST, 268B, 3ms]
+  √  Response is JSON
+  √  No private fields in response
+  √  HTTP 400
+  √  Query error code
+
+└ Read 11 Invalid resource ID
+  GET http://127.0.0.1:64780/api/v1/releases/not-an-id [400 BAD REQUEST, 275B, 2ms]
+  √  Response is JSON
+  √  No private fields in response
+  √  HTTP 400
+  √  ID error code
+
+└ Read 12 Missing release
+  GET http://127.0.0.1:64780/api/v1/releases/000000000000000000000000 [404 NOT FOUND, 242B, 4ms]
+  √  Response is JSON
+  √  No private fields in response
+  √  HTTP 404
+  √  Missing resource code
+
+└ Read 13 Wrong release-track parent
+  GET http://127.0.0.1:64780/api/v1/releases/2f280d4e5e6a3023d7841f38/tracks/8053e23691f4ba1f78fbac08 [404 NOT FOUND, 254B, 5ms]
+  √  Response is JSON
+  √  No private fields in response
+  √  HTTP 404
+  √  Parent-child relationship checked
+
+└ Read 14 Regex characters are literal
+  GET http://127.0.0.1:64780/api/v1/releases?q=.%2A [200 OK, 280B, 15ms]
+  √  Response is JSON
+  √  No private fields in response
+  √  HTTP 200
+  √  Not interpreted as a wildcard
+
+└ Read 15 Explainable similar release editions
+  GET http://127.0.0.1:64780/api/v1/releases/17c81a01e2345fab36361e06/similar?per_page=2 [200 OK, 1.9kB, 61ms]
+  √  Response is JSON
+  √  No private fields in response
+  √  HTTP 200
+  √  Source excluded and bounded page
+  √  Score reconstructed from transparent reasons
+  √  Score descending, ID breaks ties
+  √  Heuristic not claimed as listening prediction
+
+└ Read 16 Similarity stable page two
+  GET http://127.0.0.1:64780/api/v1/releases/17c81a01e2345fab36361e06/similar?per_page=2&page=2 [200 OK, 2.02kB, 85ms]
+  √  Response is JSON
+  √  No private fields in response
+  √  HTTP 200
+  √  No duplicate editions across pages
+
+└ Read 17 Similarity compound filter and threshold
+  GET http://127.0.0.1:64780/api/v1/releases/17c81a01e2345fab36361e06/similar?country=UK&year_min=1990&year_max=2000&min_score=2 [200 OK, 1.9kB, 56ms]
+  √  Response is JSON
+  √  No private fields in response
+  √  HTTP 200
+  √  Every recommendation meets filters
+
+└ Read 18 No arbitrary fallback for high threshold
+  GET http://127.0.0.1:64780/api/v1/releases/17c81a01e2345fab36361e06/similar?min_score=1000 [200 OK, 889B, 79ms]
+  √  Response is JSON
+  √  No private fields in response
+  √  HTTP 200
+  √  Empty honest result
+
+└ Read 19 Similarity invalid threshold
+  GET http://127.0.0.1:64780/api/v1/releases/17c81a01e2345fab36361e06/similar?min_score=0 [400 BAD REQUEST, 270B, 3ms]
+  √  Response is JSON
+  √  No private fields in response
+  √  HTTP 400
+  √  Query validation
+
+└ Read 20 Similarity missing source
+  GET http://127.0.0.1:64780/api/v1/releases/000000000000000000000000/similar [404 NOT FOUND, 242B, 6ms]
+  √  Response is JSON
+  √  No private fields in response
+  √  HTTP 404
+  √  Source must exist
+
+└ Read 21 Similarity malformed source ID
+  GET http://127.0.0.1:64780/api/v1/releases/bad-id/similar [400 BAD REQUEST, 275B, 3ms]
+  √  Response is JSON
+  √  No private fields in response
+  √  HTTP 400
+  √  ID validation
+
+└ Read 22 Similarity unknown parameter rejected
+  GET http://127.0.0.1:64780/api/v1/releases/17c81a01e2345fab36361e06/similar?unknown=x [400 BAD REQUEST, 259B, 2ms]
+  √  Response is JSON
+  √  No private fields in response
+  √  HTTP 400
+
+└ Read 23 Similarity is read-only
+  POST http://127.0.0.1:64780/api/v1/releases/17c81a01e2345fab36361e06/similar [405 METHOD NOT ALLOWED, 338B, 4ms]
+  √  Response is JSON
+  √  No private fields in response
+  √  HTTP 405
+  √  Allow includes GET
+
+□ 2. Authentication / Ordinary authentication flow (13 requests)
+└ Auth 01 Missing authentication
+  GET http://127.0.0.1:64780/api/v1/auth/me [401 UNAUTHORIZED, 308B, 4ms]
+  √  JSON response
+  √  Auth responses not cached
+  √  No password fields
+  √  HTTP 401
+
+└ Auth 02 Reject administrator registration
+  POST http://127.0.0.1:64780/api/v1/auth/register [400 BAD REQUEST, 322B, 4ms]
+  √  JSON response
+  √  Auth responses not cached
+  √  No password fields
+  √  HTTP 400
+
+└ Auth 03 Register ordinary account
+  POST http://127.0.0.1:64780/api/v1/auth/register [201 CREATED, 355B, 244ms]
+  √  JSON response
+  √  Auth responses not cached
+  √  No password fields
+  √  HTTP 201
+  √  Server assigns user role
+
+└ Auth 04 Duplicate username
+  POST http://127.0.0.1:64780/api/v1/auth/register [409 CONFLICT, 276B, 238ms]
+  √  JSON response
+  √  Auth responses not cached
+  √  No password fields
+  √  HTTP 409
+
+└ Auth 05 Wrong password
+  POST http://127.0.0.1:64780/api/v1/auth/login [401 UNAUTHORIZED, 314B, 243ms]
+  √  JSON response
+  √  Auth responses not cached
+  √  No password fields
+  √  HTTP 401
+
+└ Auth 06 Login
+  POST http://127.0.0.1:64780/api/v1/auth/login [200 OK, 728B, 244ms]
+  √  JSON response
+  √  Auth responses not cached
+  √  No password fields
+  √  HTTP 200
+  √  JWT lifetime
+
+└ Auth 07 Second independent login
+  POST http://127.0.0.1:64780/api/v1/auth/login [200 OK, 728B, 225ms]
+  √  JSON response
+  √  Auth responses not cached
+  √  No password fields
+  √  HTTP 200
+  √  Unique login token
+
+└ Auth 08 Current user
+  GET http://127.0.0.1:64780/api/v1/auth/me [200 OK, 350B, 4ms]
+  √  JSON response
+  √  Auth responses not cached
+  √  No password fields
+  √  HTTP 200
+  √  Expected identity
+
+└ Auth 09 Normal user cannot access admin resource
+  GET http://127.0.0.1:64780/api/v1/auth/admin-status [403 FORBIDDEN, 290B, 4ms]
+  √  JSON response
+  √  Auth responses not cached
+  √  No password fields
+  √  HTTP 403
+
+└ Auth 10 Logout first token
+  POST http://127.0.0.1:64780/api/v1/auth/logout [200 OK, 225B, 22ms]
+  √  JSON response
+  √  Auth responses not cached
+  √  No password fields
+  √  HTTP 200
+
+└ Auth 11 Replay of logged-out token rejected
+  GET http://127.0.0.1:64780/api/v1/auth/me [401 UNAUTHORIZED, 304B, 4ms]
+  √  JSON response
+  √  Auth responses not cached
+  √  No password fields
+  √  HTTP 401
+  √  Persistent revocation
+
+└ Auth 12 Other token remains active
+  GET http://127.0.0.1:64780/api/v1/auth/me [200 OK, 350B, 5ms]
+  √  JSON response
+  √  Auth responses not cached
+  √  No password fields
+  √  HTTP 200
+
+└ Auth 13 Logout second token
+  POST http://127.0.0.1:64780/api/v1/auth/logout [200 OK, 225B, 5ms]
+  √  JSON response
+  √  Auth responses not cached
+  √  No password fields
+  √  HTTP 200
+
+□ 2. Authentication / OPTIONAL administrator flow (supply private environment first)
+└ Auth A1 Login existing demo administrator
+  POST http://127.0.0.1:64780/api/v1/auth/login [200 OK, 721B, 226ms]
+  √  JSON response
+  √  Auth responses not cached
+  √  No password fields
+  √  HTTP 200
+
+└ Auth A2 Administrator resource allowed
+  GET http://127.0.0.1:64780/api/v1/auth/admin-status [200 OK, 360B, 3ms]
+  √  JSON response
+  √  Auth responses not cached
+  √  No password fields
+  √  HTTP 200
+  √  Administrator role
+
+└ Auth A3 Logout administrator token
+  POST http://127.0.0.1:64780/api/v1/auth/logout [200 OK, 225B, 5ms]
+  √  JSON response
+  √  Auth responses not cached
+  √  No password fields
+  √  HTTP 200
+
+□ 3. Protected CRUD
+└ CRUD 01 Login administrator (private environment required)
+  POST http://127.0.0.1:64780/api/v1/auth/login [200 OK, 721B, 258ms]
+  √  JSON response
+  √  No private fields
+  √  HTTP 200
+  √  Admin identity
+
+└ CRUD 02 Register owner
+  POST http://127.0.0.1:64780/api/v1/auth/register [201 CREATED, 356B, 245ms]
+  √  JSON response
+  √  No private fields
+  √  HTTP 201
+
+└ CRUD 03 Login owner
+  POST http://127.0.0.1:64780/api/v1/auth/login [200 OK, 729B, 219ms]
+  √  JSON response
+  √  No private fields
+  √  HTTP 200
+
+└ CRUD 04 Register other
+  POST http://127.0.0.1:64780/api/v1/auth/register [201 CREATED, 356B, 230ms]
+  √  JSON response
+  √  No private fields
+  √  HTTP 201
+
+└ CRUD 05 Login other
+  POST http://127.0.0.1:64780/api/v1/auth/login [200 OK, 729B, 243ms]
+  √  JSON response
+  √  No private fields
+  √  HTTP 200
+
+└ CRUD 06 Anonymous create denied
+  POST http://127.0.0.1:64780/api/v1/releases [401 UNAUTHORIZED, 308B, 4ms]
+  √  JSON response
+  √  No private fields
+  √  HTTP 401
+
+└ CRUD 07 Ordinary metadata create denied
+  POST http://127.0.0.1:64780/api/v1/releases [403 FORBIDDEN, 290B, 5ms]
+  √  JSON response
+  √  No private fields
+  √  HTTP 403
+
+└ CRUD 08 Create independent test release
+  POST http://127.0.0.1:64780/api/v1/releases [201 CREATED, 710B, 5ms]
+  √  JSON response
+  √  No private fields
+  √  HTTP 201
+  √  Not a Discogs source record
+
+└ CRUD 09 Read created release
+  GET http://127.0.0.1:64780/api/v1/releases/6ae4567839cc8648b9aaa9c2 [200 OK, 627B, 4ms]
+  √  JSON response
+  √  No private fields
+  √  HTTP 200
+  √  Created title
+
+└ CRUD 10 Partial release update
+  PATCH http://127.0.0.1:64780/api/v1/releases/6ae4567839cc8648b9aaa9c2 [200 OK, 696B, 6ms]
+  √  JSON response
+  √  No private fields
+  √  HTTP 200
+
+└ CRUD 11 Verify release update persistence
+  GET http://127.0.0.1:64780/api/v1/releases/6ae4567839cc8648b9aaa9c2 [200 OK, 671B, 2ms]
+  √  JSON response
+  √  No private fields
+  √  HTTP 200
+  √  Title changed, year retained
+
+└ CRUD 12 Create track
+  POST http://127.0.0.1:64780/api/v1/releases/6ae4567839cc8648b9aaa9c2/tracks [201 CREATED, 517B, 6ms]
+  √  JSON response
+  √  No private fields
+  √  HTTP 201
+
+└ CRUD 13 Partial track update
+  PATCH http://127.0.0.1:64780/api/v1/releases/6ae4567839cc8648b9aaa9c2/tracks/6ae4567839cc8648b9aaa9c3 [200 OK, 477B, 7ms]
+  √  JSON response
+  √  No private fields
+  √  HTTP 200
+
+└ CRUD 14 Verify track update persistence
+  GET http://127.0.0.1:64780/api/v1/releases/6ae4567839cc8648b9aaa9c2/tracks/6ae4567839cc8648b9aaa9c3 [200 OK, 452B, 3ms]
+  √  JSON response
+  √  No private fields
+  √  HTTP 200
+  √  Title changed, side/duration retained
+
+└ CRUD 15 Owner creates comment
+  POST http://127.0.0.1:64780/api/v1/releases/6ae4567839cc8648b9aaa9c2/tracks/6ae4567839cc8648b9aaa9c3/comments [201 CREATED, 524B, 6ms]
+  √  JSON response
+  √  No private fields
+  √  HTTP 201
+  √  Actor assigned by server
+
+└ CRUD 15a Anonymous PUT denied
+  PUT http://127.0.0.1:64780/api/v1/releases/6ae4567839cc8648b9aaa9c2 [401 UNAUTHORIZED, 308B, 3ms]
+  √  JSON response
+  √  No private fields
+  √  HTTP 401
+
+└ CRUD 15b Ordinary user PUT denied
+  PUT http://127.0.0.1:64780/api/v1/releases/6ae4567839cc8648b9aaa9c2 [403 FORBIDDEN, 290B, 3ms]
+  √  JSON response
+  √  No private fields
+  √  HTTP 403
+
+└ CRUD 15c Incomplete PUT rejected
+  PUT http://127.0.0.1:64780/api/v1/releases/6ae4567839cc8648b9aaa9c2 [400 BAD REQUEST, 332B, 4ms]
+  √  JSON response
+  √  No private fields
+  √  HTTP 400
+
+└ CRUD 15d Replace complete release metadata
+  PUT http://127.0.0.1:64780/api/v1/releases/6ae4567839cc8648b9aaa9c2 [200 OK, 691B, 6ms]
+  √  JSON response
+  √  No private fields
+  √  HTTP 200
+  √  Complete metadata replaced; source and children kept
+  √  PUT response is not cached
+
+└ CRUD 15e Repeat identical PUT is a no-op
+  PUT http://127.0.0.1:64780/api/v1/releases/6ae4567839cc8648b9aaa9c2 [200 OK, 691B, 5ms]
+  √  JSON response
+  √  No private fields
+  √  HTTP 200
+  √  Idempotent replay including timestamps
+
+└ CRUD 15f Read PUT persistence
+  GET http://127.0.0.1:64780/api/v1/releases/6ae4567839cc8648b9aaa9c2 [200 OK, 666B, 2ms]
+  √  JSON response
+  √  No private fields
+  √  HTTP 200
+  √  Full replacement persisted
+
+└ CRUD 15g PUT preserves track and comment
+  GET http://127.0.0.1:64780/api/v1/releases/6ae4567839cc8648b9aaa9c2/tracks/6ae4567839cc8648b9aaa9c3 [200 OK, 452B, 5ms]
+  √  JSON response
+  √  No private fields
+  √  HTTP 200
+  √  Existing subtree preserved
+
+└ CRUD 15h PUT source overposting rejected
+  PUT http://127.0.0.1:64780/api/v1/releases/6ae4567839cc8648b9aaa9c2 [400 BAD REQUEST, 332B, 3ms]
+  √  JSON response
+  √  No private fields
+  √  HTTP 400
+
+└ CRUD 16 Other user cannot edit comment
+  PATCH http://127.0.0.1:64780/api/v1/releases/6ae4567839cc8648b9aaa9c2/tracks/6ae4567839cc8648b9aaa9c3/comments/6ae4567839cc8648b9aaa9c4 [403 FORBIDDEN, 279B, 5ms]
+  √  JSON response
+  √  No private fields
+  √  HTTP 403
+
+└ CRUD 17 Other user cannot delete comment
+  DELETE http://127.0.0.1:64780/api/v1/releases/6ae4567839cc8648b9aaa9c2/tracks/6ae4567839cc8648b9aaa9c3/comments/6ae4567839cc8648b9aaa9c4 [403 FORBIDDEN, 279B, 6ms]
+  √  JSON response
+  √  No private fields
+  √  HTTP 403
+
+└ CRUD 18 Owner edits comment
+  PATCH http://127.0.0.1:64780/api/v1/releases/6ae4567839cc8648b9aaa9c2/tracks/6ae4567839cc8648b9aaa9c3/comments/6ae4567839cc8648b9aaa9c4 [200 OK, 451B, 4ms]
+  √  JSON response
+  √  No private fields
+  √  HTTP 200
+
+└ CRUD 19 Verify comment persistence
+  GET http://127.0.0.1:64780/api/v1/releases/6ae4567839cc8648b9aaa9c2/tracks/6ae4567839cc8648b9aaa9c3/comments/6ae4567839cc8648b9aaa9c4 [200 OK, 426B, 5ms]
+  √  JSON response
+  √  No private fields
+  √  HTTP 200
+  √  Text persisted
+
+└ CRUD 20 Admin moderates comment
+  PATCH http://127.0.0.1:64780/api/v1/releases/6ae4567839cc8648b9aaa9c2/tracks/6ae4567839cc8648b9aaa9c3/comments/6ae4567839cc8648b9aaa9c4 [200 OK, 445B, 7ms]
+  √  JSON response
+  √  No private fields
+  √  HTTP 200
+
+└ CRUD 21 Owner deletes comment
+  DELETE http://127.0.0.1:64780/api/v1/releases/6ae4567839cc8648b9aaa9c2/tracks/6ae4567839cc8648b9aaa9c3/comments/6ae4567839cc8648b9aaa9c4 [204 NO CONTENT, 186B, 6ms]
+  √  HTTP 204
+  √  204 has no body
+
+└ CRUD 22 Comment is absent
+  GET http://127.0.0.1:64780/api/v1/releases/6ae4567839cc8648b9aaa9c2/tracks/6ae4567839cc8648b9aaa9c3/comments/6ae4567839cc8648b9aaa9c4 [404 NOT FOUND, 256B, 6ms]
+  √  JSON response
+  √  No private fields
+  √  HTTP 404
+
+└ CRUD 23 Create child for track cascade
+  POST http://127.0.0.1:64780/api/v1/releases/6ae4567839cc8648b9aaa9c2/tracks/6ae4567839cc8648b9aaa9c3/comments [201 CREATED, 517B, 6ms]
+  √  JSON response
+  √  No private fields
+  √  HTTP 201
+
+└ CRUD 24 Delete track with comments
+  DELETE http://127.0.0.1:64780/api/v1/releases/6ae4567839cc8648b9aaa9c2/tracks/6ae4567839cc8648b9aaa9c3 [204 NO CONTENT, 186B, 6ms]
+  √  HTTP 204
+  √  204 has no body
+
+└ CRUD 25 Cascade child is absent
+  GET http://127.0.0.1:64780/api/v1/releases/6ae4567839cc8648b9aaa9c2/tracks/6ae4567839cc8648b9aaa9c3/comments/6ae4567a39cc8648b9aaa9c5 [404 NOT FOUND, 254B, 11ms]
+  √  JSON response
+  √  No private fields
+  √  HTTP 404
+
+└ CRUD 26 Create track for release cascade
+  POST http://127.0.0.1:64780/api/v1/releases/6ae4567839cc8648b9aaa9c2/tracks [201 CREATED, 518B, 6ms]
+  √  JSON response
+  √  No private fields
+  √  HTTP 201
+
+└ CRUD 27 Create release cascade child
+  POST http://127.0.0.1:64780/api/v1/releases/6ae4567839cc8648b9aaa9c2/tracks/6ae4567a39cc8648b9aaa9c6/comments [201 CREATED, 525B, 5ms]
+  √  JSON response
+  √  No private fields
+  √  HTTP 201
+
+└ CRUD 28 Delete ONLY this created release
+  DELETE http://127.0.0.1:64780/api/v1/releases/6ae4567839cc8648b9aaa9c2 [204 NO CONTENT, 186B, 5ms]
+  √  HTTP 204
+  √  204 has no body
+
+└ CRUD 29 Release is absent
+  GET http://127.0.0.1:64780/api/v1/releases/6ae4567839cc8648b9aaa9c2 [404 NOT FOUND, 242B, 10ms]
+  √  JSON response
+  √  No private fields
+  √  HTTP 404
+
+└ CRUD 30 Track is absent
+  GET http://127.0.0.1:64780/api/v1/releases/6ae4567839cc8648b9aaa9c2/tracks/6ae4567a39cc8648b9aaa9c6 [404 NOT FOUND, 242B, 4ms]
+  √  JSON response
+  √  No private fields
+  √  HTTP 404
+
+└ CRUD 31 Nested comment is absent
+  GET http://127.0.0.1:64780/api/v1/releases/6ae4567839cc8648b9aaa9c2/tracks/6ae4567a39cc8648b9aaa9c6/comments/6ae4567a39cc8648b9aaa9c7 [404 NOT FOUND, 242B, 7ms]
+  √  JSON response
+  √  No private fields
+  √  HTTP 404
+
+└ CRUD 32 Logout owner
+  POST http://127.0.0.1:64780/api/v1/auth/logout [200 OK, 225B, 4ms]
+  √  JSON response
+  √  No private fields
+  √  HTTP 200
+
+└ CRUD 33 Logout other
+  POST http://127.0.0.1:64780/api/v1/auth/logout [200 OK, 225B, 6ms]
+  √  JSON response
+  √  No private fields
+  √  HTTP 200
+
+└ CRUD 34 Logout admin
+  POST http://127.0.0.1:64780/api/v1/auth/logout [200 OK, 225B, 6ms]
+  √  JSON response
+  √  No private fields
+  √  HTTP 200
+
+□ 4. Statistics (public)
+└ Stats 01 Discover current release count
+  GET http://127.0.0.1:64780/api/v1/releases?per_page=1 [200 OK, 713B, 30ms]
+  √  JSON response
+  √  No private fields
+  √  HTTP 200
+
+└ Stats 02 Genre counts and overlapping membership totals
+  GET http://127.0.0.1:64780/api/v1/stats/genres?per_page=100 [200 OK, 1.43kB, 45ms]
+  √  JSON response
+  √  No private fields
+  √  HTTP 200
+  √  Scope matches catalogue
+  √  Positive per-genre edition counts
+  √  Membership totals account for paging
+
+└ Stats 03 Genre first page
+  GET http://127.0.0.1:64780/api/v1/stats/genres?sort=genre&direction=asc&per_page=1&page=1 [200 OK, 844B, 29ms]
+  √  JSON response
+  √  No private fields
+  √  HTTP 200
+
+└ Stats 04 Genre second page
+  GET http://127.0.0.1:64780/api/v1/stats/genres?sort=genre&direction=asc&per_page=1&page=2 [200 OK, 854B, 47ms]
+  √  JSON response
+  √  No private fields
+  √  HTTP 200
+  √  No overlap across pages
+
+└ Stats 05 Genre-filtered release scope
+  GET http://127.0.0.1:64780/api/v1/stats/genres?genre=Electronic&per_page=100 [200 OK, 1.25kB, 22ms]
+  √  JSON response
+  √  No private fields
+  √  HTTP 200
+  √  Filtered scope bounded by full catalogue
+  √  Every category count is bounded by matched releases
+
+└ Stats 06 Discussion activity and provenance
+  GET http://127.0.0.1:64780/api/v1/stats/comment-activity?per_page=100 [200 OK, 35.06kB, 405ms]
+  √  JSON response
+  √  No private fields
+  √  HTTP 200
+  √  Comment provenance sums exactly
+  √  Stable count-descending ranking
+  √  No implied real-market popularity
+
+└ Stats 07 Exclude demos, include quiet releases
+  GET http://127.0.0.1:64780/api/v1/stats/comment-activity?include_demo=false&min_comments=0&per_page=100 [200 OK, 33.05kB, 232ms]
+  √  JSON response
+  √  No private fields
+  √  HTTP 200
+  √  Quiet releases retained
+  √  Only explicit non-demo flags counted
+
+└ Stats 08 Discover UK/year filtered count
+  GET http://127.0.0.1:64780/api/v1/releases?country=UK&year_min=1990&year_max=2000&per_page=1 [200 OK, 766B, 12ms]
+  √  JSON response
+  √  No private fields
+  √  HTTP 200
+
+└ Stats 09 Compound-filtered activity
+  GET http://127.0.0.1:64780/api/v1/stats/comment-activity?country=UK&year_min=1990&year_max=2000 [200 OK, 4.37kB, 90ms]
+  √  JSON response
+  √  No private fields
+  √  HTTP 200
+  √  Catalogue and statistics filters agree
+  √  Rows meet compound filter
+
+└ Stats 10 Invalid demo switch
+  GET http://127.0.0.1:64780/api/v1/stats/comment-activity?include_demo=0 [400 BAD REQUEST, 257B, 3ms]
+  √  JSON response
+  √  No private fields
+  √  HTTP 400
+  √  Query validation
+
+└ Stats 11 Invalid threshold
+  GET http://127.0.0.1:64780/api/v1/stats/comment-activity?min_comments=-1 [400 BAD REQUEST, 277B, 3ms]
+  √  JSON response
+  √  No private fields
+  √  HTTP 400
+
+└ Stats 12 Unknown genre parameter rejected
+  GET http://127.0.0.1:64780/api/v1/stats/genres?include_demo=false [400 BAD REQUEST, 264B, 3ms]
+  √  JSON response
+  √  No private fields
+  √  HTTP 400
+
+└ Stats 13 Statistics do not accept writes
+  POST http://127.0.0.1:64780/api/v1/stats/genres [405 METHOD NOT ALLOWED, 338B, 3ms]
+  √  JSON response
+  √  No private fields
+  √  HTTP 405
+
+┌─────────────────────────┬───────────────────┬──────────────────┐
+│                         │          executed │           failed │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              iterations │                 1 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│                requests │                94 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│            test-scripts │               188 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│      prerequest-scripts │                 2 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              assertions │               358 │                0 │
+├─────────────────────────┴───────────────────┴──────────────────┤
+│ total run duration: 12.4s                                      │
+├────────────────────────────────────────────────────────────────┤
+│ total data received: 101.03kB (approx)                         │
+├────────────────────────────────────────────────────────────────┤
+│ average response time: 45ms [min: 2ms, max: 405ms, s.d.: 85ms] │
+└────────────────────────────────────────────────────────────────┘

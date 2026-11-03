@@ -1,0 +1,32 @@
+[
+  {
+    "url": "https://api.discogs.com/releases/1",
+    "http_status": 200,
+    "release_id": 1,
+    "title": "Stockholm",
+    "vinyl_in_live_formats": true,
+    "title_matches_dump": true,
+    "saved_track_count": 6,
+    "live_positioned_track_count": 6
+  },
+  {
+    "url": "https://api.discogs.com/releases/10029",
+    "http_status": 200,
+    "release_id": 10029,
+    "title": "Party Time / City Lights",
+    "vinyl_in_live_formats": true,
+    "title_matches_dump": true,
+    "saved_track_count": 2,
+    "live_positioned_track_count": 2
+  },
+  {
+    "url": "https://api.discogs.com/releases/4090",
+    "http_status": 200,
+    "release_id": 4090,
+    "title": "The Ghetto / El Barrio",
+    "vinyl_in_live_formats": true,
+    "title_matches_dump": true,
+    "saved_track_count": 4,
+    "live_positioned_track_count": 4
+  }
+]

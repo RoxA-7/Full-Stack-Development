@@ -1,0 +1,33 @@
+{
+  "database": "cw1_vinyl",
+  "users": {
+    "inserted": 11,
+    "kept_existing": 0
+  },
+  "releases": {
+    "inserted": 1500,
+    "kept_existing": 0
+  },
+  "expected_counts": {
+    "releases": 1500,
+    "users": 11,
+    "tracks": 7240,
+    "comments": 14496,
+    "demo_comments": 14496,
+    "admins": 1,
+    "normal_users": 10,
+    "maximum_release_bson_bytes": 16900
+  },
+  "actual_counts": {
+    "releases": 1500,
+    "users": 11,
+    "tracks": 7240,
+    "comments": 14496,
+    "demo_comments": 14496,
+    "admins": 1,
+    "normal_users": 10,
+    "maximum_release_bson_bytes": 16900
+  },
+  "baseline_counts_match": true,
+  "verified_at_utc": "2026-10-10T14:39:21.968053+00:00"
+}

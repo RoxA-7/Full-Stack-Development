@@ -1,0 +1,1577 @@
+{
+  "info": {
+    "name": "COM661 Vinyl API - Stage 3 Protected CRUD",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Prepared, NOT executed. Supply private admin_password environment. Creates two ordinary accounts (remain) and one fresh test release (cascade-deleted). Never substitute original dataset IDs into created_* variables. Interrupted runs may leave test records; no blanket database reset."
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:5001"
+    },
+    {
+      "key": "admin_username",
+      "value": "demo_admin"
+    },
+    {
+      "key": "admin_password",
+      "value": ""
+    },
+    {
+      "key": "run_id",
+      "value": ""
+    },
+    {
+      "key": "run_password",
+      "value": ""
+    },
+    {
+      "key": "owner_username",
+      "value": ""
+    },
+    {
+      "key": "other_username",
+      "value": ""
+    },
+    {
+      "key": "admin_token",
+      "value": ""
+    },
+    {
+      "key": "owner_token",
+      "value": ""
+    },
+    {
+      "key": "other_token",
+      "value": ""
+    },
+    {
+      "key": "created_release_id",
+      "value": ""
+    },
+    {
+      "key": "created_track_id",
+      "value": ""
+    },
+    {
+      "key": "created_comment_id",
+      "value": ""
+    },
+    {
+      "key": "cascade_comment_id",
+      "value": ""
+    },
+    {
+      "key": "put_response",
+      "value": ""
+    }
+  ],
+  "event": [
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "if (pm.response.code !== 204) { pm.test(\"JSON response\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\")); pm.test(\"No private fields\", () => inspect(pm.response.json())); }",
+          "function inspect(value) { if (!value || typeof value !== \"object\") return; Object.keys(value).forEach(key => { pm.expect([\"password\", \"password_hash\", \"seed_namespace\", \"_api_revision\", \"created_by\", \"updated_by\"]).not.to.include(key); inspect(value[key]); }); }"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "01 Login administrator (private environment required)",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/api/v1/auth/login",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"username\": \"{{admin_username}}\", \"password\": \"{{admin_password}}\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const id = pm.variables.replaceIn(\"{{$guid}}\").replace(/-/g, \"\").slice(0, 12);",
+              "pm.collectionVariables.set(\"run_id\", id);",
+              "pm.collectionVariables.set(\"owner_username\", \"pm_owner_\" + id);",
+              "pm.collectionVariables.set(\"other_username\", \"pm_other_\" + id);",
+              "pm.collectionVariables.set(\"run_password\", \"PM!\" + pm.variables.replaceIn(\"{{$guid}}\"));",
+              "for (const name of [\"created_release_id\", \"created_track_id\", \"created_comment_id\", \"cascade_comment_id\", \"admin_token\", \"owner_token\", \"other_token\"]) pm.collectionVariables.set(name, \"\");"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "pm.test(\"Admin identity\", () => pm.expect(body.data.user.role).to.eql(\"admin\"));",
+              "pm.collectionVariables.set(\"admin_token\", body.data.access_token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "02 Register owner",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/api/v1/auth/register",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"username\": \"{{owner_username}}\", \"password\": \"{{run_password}}\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+              "const body = pm.response.json();"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 Login owner",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/api/v1/auth/login",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"username\": \"{{owner_username}}\", \"password\": \"{{run_password}}\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "pm.collectionVariables.set(\"owner_token\", body.data.access_token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "04 Register other",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/api/v1/auth/register",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"username\": \"{{other_username}}\", \"password\": \"{{run_password}}\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+              "const body = pm.response.json();"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "05 Login other",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/api/v1/auth/login",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"username\": \"{{other_username}}\", \"password\": \"{{run_password}}\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "pm.collectionVariables.set(\"other_token\", body.data.access_token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "06 Anonymous create denied",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/api/v1/releases",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"title\": \"POSTMAN_CRUD_{{run_id}}\", \"artists\": [{\"name\": \"Postman Test Artist\"}], \"formats\": [{\"name\": \"Vinyl\"}], \"year\": 2020, \"genres\": [\"Electronic\"]}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 401\", () => pm.response.to.have.status(401));",
+              "const body = pm.response.json();"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "07 Ordinary metadata create denied",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/api/v1/releases",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{owner_token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"title\": \"POSTMAN_CRUD_{{run_id}}\", \"artists\": [{\"name\": \"Postman Test Artist\"}], \"formats\": [{\"name\": \"Vinyl\"}], \"year\": 2020, \"genres\": [\"Electronic\"]}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 403\", () => pm.response.to.have.status(403));",
+              "const body = pm.response.json();"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "08 Create independent test release",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/api/v1/releases",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{admin_token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"title\": \"POSTMAN_CRUD_{{run_id}}\", \"artists\": [{\"name\": \"Postman Test Artist\"}], \"formats\": [{\"name\": \"Vinyl\"}], \"year\": 2020, \"genres\": [\"Electronic\"]}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+              "const body = pm.response.json();",
+              "pm.test(\"Not a Discogs source record\", () => { pm.expect(body.data.source.provider).to.eql(\"application\"); pm.expect(body.data.discogs_release_id).to.eql(null); });",
+              "pm.collectionVariables.set(\"created_release_id\", body.data.id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "09 Read created release",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/v1/releases/{{created_release_id}}",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "pm.test(\"Created title\", () => pm.expect(body.data.title).to.eql(\"POSTMAN_CRUD_\" + pm.collectionVariables.get(\"run_id\")));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "10 Partial release update",
+      "request": {
+        "method": "PATCH",
+        "url": "{{base_url}}/api/v1/releases/{{created_release_id}}",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{admin_token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"title\": \"POSTMAN_EDITED_{{run_id}}\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "11 Verify release update persistence",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/v1/releases/{{created_release_id}}",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "pm.test(\"Title changed, year retained\", () => { pm.expect(body.data.title).to.eql(\"POSTMAN_EDITED_\" + pm.collectionVariables.get(\"run_id\")); pm.expect(body.data.year).to.eql(2020); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "12 Create track",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/api/v1/releases/{{created_release_id}}/tracks",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{admin_token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"title\": \"Test Track\", \"position\": \"B(d)\", \"duration_seconds\": 285}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+              "const body = pm.response.json();",
+              "pm.collectionVariables.set(\"created_track_id\", body.data.id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "13 Partial track update",
+      "request": {
+        "method": "PATCH",
+        "url": "{{base_url}}/api/v1/releases/{{created_release_id}}/tracks/{{created_track_id}}",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{admin_token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"title\": \"Edited Test Track\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "14 Verify track update persistence",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/v1/releases/{{created_release_id}}/tracks/{{created_track_id}}",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "pm.test(\"Title changed, side/duration retained\", () => { pm.expect(body.data.title).to.eql(\"Edited Test Track\"); pm.expect(body.data.position).to.eql(\"B(d)\"); pm.expect(body.data.duration).to.eql(\"4:45\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "15 Owner creates comment",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/api/v1/releases/{{created_release_id}}/tracks/{{created_track_id}}/comments",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{owner_token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"text\": \"[API TEST] Owner feedback\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+              "const body = pm.response.json();",
+              "pm.collectionVariables.set(\"created_comment_id\", body.data.id);",
+              "pm.test(\"Actor assigned by server\", () => pm.expect(body.data.username).to.eql(pm.collectionVariables.get(\"owner_username\")));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "15a Anonymous PUT denied",
+      "request": {
+        "method": "PUT",
+        "url": "{{base_url}}/api/v1/releases/{{created_release_id}}",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"title\": \"POSTMAN_REPLACED_{{run_id}}\", \"artists\": [{\"name\": \"Replacement Artist\"}], \"formats\": [{\"name\": \"Vinyl\"}], \"year\": null, \"released\": null, \"country\": null, \"genres\": [\"Rock\"], \"styles\": [], \"labels\": []}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 401\", () => pm.response.to.have.status(401));",
+              "const body = pm.response.json();"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "15b Ordinary user PUT denied",
+      "request": {
+        "method": "PUT",
+        "url": "{{base_url}}/api/v1/releases/{{created_release_id}}",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{owner_token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"title\": \"POSTMAN_REPLACED_{{run_id}}\", \"artists\": [{\"name\": \"Replacement Artist\"}], \"formats\": [{\"name\": \"Vinyl\"}], \"year\": null, \"released\": null, \"country\": null, \"genres\": [\"Rock\"], \"styles\": [], \"labels\": []}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 403\", () => pm.response.to.have.status(403));",
+              "const body = pm.response.json();"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "15c Incomplete PUT rejected",
+      "request": {
+        "method": "PUT",
+        "url": "{{base_url}}/api/v1/releases/{{created_release_id}}",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{admin_token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"title\": \"Not complete\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));",
+              "const body = pm.response.json();"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "15d Replace complete release metadata",
+      "request": {
+        "method": "PUT",
+        "url": "{{base_url}}/api/v1/releases/{{created_release_id}}",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{admin_token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"title\": \"POSTMAN_REPLACED_{{run_id}}\", \"artists\": [{\"name\": \"Replacement Artist\"}], \"formats\": [{\"name\": \"Vinyl\"}], \"year\": null, \"released\": null, \"country\": null, \"genres\": [\"Rock\"], \"styles\": [], \"labels\": []}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "pm.test(\"Complete metadata replaced; source and children kept\", () => { pm.expect(body.data.title).to.eql(\"POSTMAN_REPLACED_\" + pm.collectionVariables.get(\"run_id\")); pm.expect(body.data.year).to.eql(null); pm.expect(body.data.genres).to.eql([\"Rock\"]); pm.expect(body.data.track_count).to.eql(1); pm.expect(body.data.source.provider).to.eql(\"application\"); });",
+              "pm.test(\"PUT response is not cached\", () => pm.expect(pm.response.headers.get(\"Cache-Control\")).to.eql(\"no-store\"));",
+              "pm.collectionVariables.set(\"put_response\", JSON.stringify(body.data));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "15e Repeat identical PUT is a no-op",
+      "request": {
+        "method": "PUT",
+        "url": "{{base_url}}/api/v1/releases/{{created_release_id}}",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{admin_token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"title\": \"POSTMAN_REPLACED_{{run_id}}\", \"artists\": [{\"name\": \"Replacement Artist\"}], \"formats\": [{\"name\": \"Vinyl\"}], \"year\": null, \"released\": null, \"country\": null, \"genres\": [\"Rock\"], \"styles\": [], \"labels\": []}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "pm.test(\"Idempotent replay including timestamps\", () => pm.expect(body.data).to.deep.eql(JSON.parse(pm.collectionVariables.get(\"put_response\"))));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "15f Read PUT persistence",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/v1/releases/{{created_release_id}}",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "pm.test(\"Full replacement persisted\", () => pm.expect(body.data).to.deep.eql(JSON.parse(pm.collectionVariables.get(\"put_response\"))));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "15g PUT preserves track and comment",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/v1/releases/{{created_release_id}}/tracks/{{created_track_id}}",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "pm.test(\"Existing subtree preserved\", () => { pm.expect(body.data.title).to.eql(\"Edited Test Track\"); pm.expect(body.data.comment_count).to.eql(1); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "15h PUT source overposting rejected",
+      "request": {
+        "method": "PUT",
+        "url": "{{base_url}}/api/v1/releases/{{created_release_id}}",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{admin_token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"title\": \"POSTMAN_REPLACED_{{run_id}}\", \"artists\": [{\"name\": \"Replacement Artist\"}], \"formats\": [{\"name\": \"Vinyl\"}], \"year\": null, \"released\": null, \"country\": null, \"genres\": [\"Rock\"], \"styles\": [], \"labels\": [], \"source\": {\"provider\": \"spoof\"}}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));",
+              "const body = pm.response.json();"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "16 Other user cannot edit comment",
+      "request": {
+        "method": "PATCH",
+        "url": "{{base_url}}/api/v1/releases/{{created_release_id}}/tracks/{{created_track_id}}/comments/{{created_comment_id}}",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{other_token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"text\": \"Must not edit\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 403\", () => pm.response.to.have.status(403));",
+              "const body = pm.response.json();"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "17 Other user cannot delete comment",
+      "request": {
+        "method": "DELETE",
+        "url": "{{base_url}}/api/v1/releases/{{created_release_id}}/tracks/{{created_track_id}}/comments/{{created_comment_id}}",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{other_token}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 403\", () => pm.response.to.have.status(403));",
+              "const body = pm.response.json();"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "18 Owner edits comment",
+      "request": {
+        "method": "PATCH",
+        "url": "{{base_url}}/api/v1/releases/{{created_release_id}}/tracks/{{created_track_id}}/comments/{{created_comment_id}}",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{owner_token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"text\": \"[API TEST] Updated owner feedback\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "19 Verify comment persistence",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/v1/releases/{{created_release_id}}/tracks/{{created_track_id}}/comments/{{created_comment_id}}",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "pm.test(\"Text persisted\", () => pm.expect(body.data.text).to.eql(\"[API TEST] Updated owner feedback\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "20 Admin moderates comment",
+      "request": {
+        "method": "PATCH",
+        "url": "{{base_url}}/api/v1/releases/{{created_release_id}}/tracks/{{created_track_id}}/comments/{{created_comment_id}}",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{admin_token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"text\": \"[API TEST] Admin moderation\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "21 Owner deletes comment",
+      "request": {
+        "method": "DELETE",
+        "url": "{{base_url}}/api/v1/releases/{{created_release_id}}/tracks/{{created_track_id}}/comments/{{created_comment_id}}",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{owner_token}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 204\", () => pm.response.to.have.status(204));",
+              "pm.test(\"204 has no body\", () => pm.expect(pm.response.text()).to.eql(\"\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "22 Comment is absent",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/v1/releases/{{created_release_id}}/tracks/{{created_track_id}}/comments/{{created_comment_id}}",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));",
+              "const body = pm.response.json();"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "23 Create child for track cascade",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/api/v1/releases/{{created_release_id}}/tracks/{{created_track_id}}/comments",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{owner_token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"text\": \"[API TEST] Cascade\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+              "const body = pm.response.json();",
+              "pm.collectionVariables.set(\"cascade_comment_id\", body.data.id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "24 Delete track with comments",
+      "request": {
+        "method": "DELETE",
+        "url": "{{base_url}}/api/v1/releases/{{created_release_id}}/tracks/{{created_track_id}}",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{admin_token}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 204\", () => pm.response.to.have.status(204));",
+              "pm.test(\"204 has no body\", () => pm.expect(pm.response.text()).to.eql(\"\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "25 Cascade child is absent",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/v1/releases/{{created_release_id}}/tracks/{{created_track_id}}/comments/{{cascade_comment_id}}",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));",
+              "const body = pm.response.json();"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "26 Create track for release cascade",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/api/v1/releases/{{created_release_id}}/tracks",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{admin_token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"title\": \"Cascade Track\", \"position\": \"AA1\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+              "const body = pm.response.json();",
+              "pm.collectionVariables.set(\"created_track_id\", body.data.id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "27 Create release cascade child",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/api/v1/releases/{{created_release_id}}/tracks/{{created_track_id}}/comments",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{owner_token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"text\": \"[API TEST] Release cascade\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+              "const body = pm.response.json();",
+              "pm.collectionVariables.set(\"created_comment_id\", body.data.id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "28 Delete ONLY this created release",
+      "request": {
+        "method": "DELETE",
+        "url": "{{base_url}}/api/v1/releases/{{created_release_id}}",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{admin_token}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 204\", () => pm.response.to.have.status(204));",
+              "pm.test(\"204 has no body\", () => pm.expect(pm.response.text()).to.eql(\"\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "29 Release is absent",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/v1/releases/{{created_release_id}}",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));",
+              "const body = pm.response.json();"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "30 Track is absent",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/v1/releases/{{created_release_id}}/tracks/{{created_track_id}}",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));",
+              "const body = pm.response.json();"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "31 Nested comment is absent",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/v1/releases/{{created_release_id}}/tracks/{{created_track_id}}/comments/{{created_comment_id}}",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));",
+              "const body = pm.response.json();"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "32 Logout owner",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/api/v1/auth/logout",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{owner_token}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "33 Logout other",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/api/v1/auth/logout",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{other_token}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "34 Logout admin",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/api/v1/auth/logout",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{admin_token}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

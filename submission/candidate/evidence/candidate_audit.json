@@ -1,0 +1,1068 @@
+{
+  "audited_at_utc": "2026-10-30T09:24:06.630450+00:00",
+  "checks_passed": 264,
+  "checks": [
+    {
+      "check": "Safe environment template included",
+      "passed": true
+    },
+    {
+      "check": "Review bootstrap/setup included",
+      "passed": true
+    },
+    {
+      "check": "Optional build dependencies included",
+      "passed": true
+    },
+    {
+      "check": "No PDFs/caches/private credential files in code ZIP",
+      "passed": true
+    },
+    {
+      "check": "ZIP version matches workspace: app.py",
+      "passed": true
+    },
+    {
+      "check": "ZIP version matches workspace: pytest.ini",
+      "passed": true
+    },
+    {
+      "check": "ZIP version matches workspace: README.md",
+      "passed": true
+    },
+    {
+      "check": "ZIP version matches workspace: .gitignore",
+      "passed": true
+    },
+    {
+      "check": "ZIP version matches workspace: vinyl_api/__init__.py",
+      "passed": true
+    },
+    {
+      "check": "ZIP version matches workspace: vinyl_api/auth.py",
+      "passed": true
+    },
+    {
+      "check": "ZIP version matches workspace: vinyl_api/catalogue.py",
+      "passed": true
+    },
+    {
+      "check": "ZIP version matches workspace: vinyl_api/common.py",
+      "passed": true
+    },
+    {
+      "check": "ZIP version matches workspace: vinyl_api/filters.py",
+      "passed": true
+    },
+    {
+      "check": "ZIP version matches workspace: vinyl_api/mutations.py",
+      "passed": true
+    },
+    {
+      "check": "ZIP version matches workspace: vinyl_api/recommendations.py",
+      "passed": true
+    },
+    {
+      "check": "ZIP version matches workspace: vinyl_api/security.py",
+      "passed": true
+    },
+    {
+      "check": "ZIP version matches workspace: vinyl_api/statistics.py",
+      "passed": true
+    },
+    {
+      "check": "ZIP version matches workspace: vinyl_api/validation.py",
+      "passed": true
+    },
+    {
+      "check": "ZIP version matches workspace: vinyl_api/writes.py",
+      "passed": true
+    },
+    {
+      "check": "ZIP version matches workspace: tests/test_auth_api.py",
+      "passed": true
+    },
+    {
+      "check": "ZIP version matches workspace: tests/test_expand_dataset.py",
+      "passed": true
+    },
+    {
+      "check": "ZIP version matches workspace: tests/test_postman_contracts.py",
+      "passed": true
+    },
+    {
+      "check": "ZIP version matches workspace: tests/test_prepare_dataset.py",
+      "passed": true
+    },
+    {
+      "check": "ZIP version matches workspace: tests/test_put_api.py",
+      "passed": true
+    },
+    {
+      "check": "ZIP version matches workspace: tests/test_read_api.py",
+      "passed": true
+    },
+    {
+      "check": "ZIP version matches workspace: tests/test_recommendations_api.py",
+      "passed": true
+    },
+    {
+      "check": "ZIP version matches workspace: tests/test_review_setup.py",
+      "passed": true
+    },
+    {
+      "check": "ZIP version matches workspace: tests/test_statistics_api.py",
+      "passed": true
+    },
+    {
+      "check": "ZIP version matches workspace: tests/test_write_api.py",
+      "passed": true
+    },
+    {
+      "check": "ZIP version matches workspace: data/expand_dataset.py",
+      "passed": true
+    },
+    {
+      "check": "ZIP version matches workspace: data/export_prepared.py",
+      "passed": true
+    },
+    {
+      "check": "ZIP version matches workspace: data/export_runtime_snapshot.py",
+      "passed": true
+    },
+    {
+      "check": "ZIP version matches workspace: data/prepare_dataset.py",
+      "passed": true
+    },
+    {
+      "check": "ZIP version matches workspace: data/validate_discogs_vinyl.py",
+      "passed": true
+    },
+    {
+      "check": "ZIP version matches workspace: dev/audit_candidate.py",
+      "passed": true
+    },
+    {
+      "check": "ZIP version matches workspace: dev/audit_freshness.py",
+      "passed": true
+    },
+    {
+      "check": "ZIP version matches workspace: dev/auth_test_support.py",
+      "passed": true
+    },
+    {
+      "check": "ZIP version matches workspace: dev/bootstrap_admin.py",
+      "passed": true
+    },
+    {
+      "check": "ZIP version matches workspace: dev/build_api_reference.py",
+      "passed": true
+    },
+    {
+      "check": "ZIP version matches workspace: dev/build_auth_postman.py",
+      "passed": true
+    },
+    {
+      "check": "ZIP version matches workspace: dev/build_combined_postman.py",
+      "passed": true
+    },
+    {
+      "check": "ZIP version matches workspace: dev/build_read_postman.py",
+      "passed": true
+    },
+    {
+      "check": "ZIP version matches workspace: dev/build_statistics_postman.py",
+      "passed": true
+    },
+    {
+      "check": "ZIP version matches workspace: dev/build_write_postman.py",
+      "passed": true
+    },
+    {
+      "check": "ZIP version matches workspace: dev/check_environment.py",
+      "passed": true
+    },
+    {
+      "check": "ZIP version matches workspace: dev/check_video_script.py",
+      "passed": true
+    },
+    {
+      "check": "ZIP version matches workspace: dev/document_postman.py",
+      "passed": true
+    },
+    {
+      "check": "ZIP version matches workspace: dev/populate_doc_samples.py",
+      "passed": true
+    },
+    {
+      "check": "ZIP version matches workspace: dev/postman_gui_session.py",
+      "passed": true
+    },
+    {
+      "check": "ZIP version matches workspace: dev/postman_ui.py",
+      "passed": true
+    },
+    {
+      "check": "ZIP version matches workspace: dev/prepare_postman_environment.py",
+      "passed": true
+    },
+    {
+      "check": "ZIP version matches workspace: dev/print_postman_docs.py",
+      "passed": true
+    },
+    {
+      "check": "ZIP version matches workspace: dev/process_gui_evidence.py",
+      "passed": true
+    },
+    {
+      "check": "ZIP version matches workspace: dev/published_contract.py",
+      "passed": true
+    },
+    {
+      "check": "ZIP version matches workspace: dev/run_review_validation.py",
+      "passed": true
+    },
+    {
+      "check": "ZIP version matches workspace: dev/smoke_auth_api.py",
+      "passed": true
+    },
+    {
+      "check": "ZIP version matches workspace: dev/smoke_read_api.py",
+      "passed": true
+    },
+    {
+      "check": "ZIP version matches workspace: dev/smoke_statistics_api.py",
+      "passed": true
+    },
+    {
+      "check": "ZIP version matches workspace: dev/smoke_write_api.py",
+      "passed": true
+    },
+    {
+      "check": "ZIP version matches workspace: dev/stats_test_support.py",
+      "passed": true
+    },
+    {
+      "check": "ZIP version matches workspace: dev/verify_candidate.py",
+      "passed": true
+    },
+    {
+      "check": "ZIP version matches workspace: dev/verify_expansion.py",
+      "passed": true
+    },
+    {
+      "check": "ZIP version matches workspace: dev/requirements-build.txt",
+      "passed": true
+    },
+    {
+      "check": "ZIP version matches workspace: dev/requirements.txt",
+      "passed": true
+    },
+    {
+      "check": "ZIP version matches workspace: dev/AUTHENTICATION.md",
+      "passed": true
+    },
+    {
+      "check": "ZIP version matches workspace: dev/CRUD.md",
+      "passed": true
+    },
+    {
+      "check": "ZIP version matches workspace: dev/ENVIRONMENT.md",
+      "passed": true
+    },
+    {
+      "check": "ZIP version matches workspace: dev/STATISTICS.md",
+      "passed": true
+    },
+    {
+      "check": "ZIP version matches workspace: postman/auth_stage.postman_collection.json",
+      "passed": true
+    },
+    {
+      "check": "ZIP version matches workspace: postman/COM661 Vinyl API - Test Suite.postman_test_run.json",
+      "passed": true
+    },
+    {
+      "check": "ZIP version matches workspace: postman/COM661_Vinyl_API_Documentation.postman_collection.json",
+      "passed": true
+    },
+    {
+      "check": "ZIP version matches workspace: postman/COM661_Vinyl_API_Test_Suite.postman_collection.json",
+      "passed": true
+    },
+    {
+      "check": "ZIP version matches workspace: postman/read_stage.postman_collection.json",
+      "passed": true
+    },
+    {
+      "check": "ZIP version matches workspace: postman/statistics_stage.postman_collection.json",
+      "passed": true
+    },
+    {
+      "check": "ZIP version matches workspace: postman/write_stage.postman_collection.json",
+      "passed": true
+    },
+    {
+      "check": "ZIP version matches workspace: postman/README.md",
+      "passed": true
+    },
+    {
+      "check": "ZIP version matches workspace: postman/environments/cw1_vinyl.local_environment.TEMPLATE.json",
+      "passed": true
+    },
+    {
+      "check": "ZIP version matches workspace: docs/HIGH_BAND_EVIDENCE.md",
+      "passed": true
+    },
+    {
+      "check": "ZIP version matches workspace: docs/POSTMAN_DOCUMENTATION.md",
+      "passed": true
+    },
+    {
+      "check": "ZIP version matches workspace: docs/PUT.md",
+      "passed": true
+    },
+    {
+      "check": "ZIP version matches workspace: docs/REVIEW_SETUP.md",
+      "passed": true
+    },
+    {
+      "check": "ZIP version matches workspace: docs/SIMILAR.md",
+      "passed": true
+    },
+    {
+      "check": "ZIP version matches workspace: submission/build_all.py",
+      "passed": true
+    },
+    {
+      "check": "ZIP version matches workspace: submission/build_archives.py",
+      "passed": true
+    },
+    {
+      "check": "ZIP version matches workspace: submission/build_candidate.py",
+      "passed": true
+    },
+    {
+      "check": "ZIP version matches workspace: submission/build_dataset_zip.py",
+      "passed": true
+    },
+    {
+      "check": "ZIP version matches workspace: submission/build_pdfs.py",
+      "passed": true
+    },
+    {
+      "check": "ZIP version matches workspace: submission/merge_api_docs.py",
+      "passed": true
+    },
+    {
+      "check": "ZIP version matches workspace: plan/build_sample_format_plan.py",
+      "passed": true
+    },
+    {
+      "check": "ZIP version matches workspace: plan/vinyl_plan_content.json",
+      "passed": true
+    },
+    {
+      "check": "ZIP version matches workspace: plan/README.md",
+      "passed": true
+    },
+    {
+      "check": "ZIP version matches workspace: plan/\u9ed1\u80f6\u8ba1\u5212\u4e2d\u6587\u8bf4\u660e.md",
+      "passed": true
+    },
+    {
+      "check": "All four actual collection exports included",
+      "passed": true
+    },
+    {
+      "check": "Collection ZIP matches native export: _auth_revocations.json",
+      "passed": true
+    },
+    {
+      "check": "Collection ZIP matches native export: _seed_metadata.json",
+      "passed": true
+    },
+    {
+      "check": "Collection ZIP matches native export: README.md",
+      "passed": true
+    },
+    {
+      "check": "Collection ZIP matches native export: releases.json",
+      "passed": true
+    },
+    {
+      "check": "Collection ZIP matches native export: users.json",
+      "passed": true
+    },
+    {
+      "check": "Student details filled",
+      "passed": true
+    },
+    {
+      "check": "Exactly one /10 score in assessment row 6",
+      "passed": true
+    },
+    {
+      "check": "Exactly one /10 score in assessment row 8",
+      "passed": true
+    },
+    {
+      "check": "Exactly one /10 score in assessment row 10",
+      "passed": true
+    },
+    {
+      "check": "Exactly one /10 score in assessment row 12",
+      "passed": true
+    },
+    {
+      "check": "Exactly one /10 score in assessment row 14",
+      "passed": true
+    },
+    {
+      "check": "Formal PDF matches published Postman print",
+      "passed": true
+    },
+    {
+      "check": "Packaged reference fingerprint matches checked published contract",
+      "passed": true
+    },
+    {
+      "check": "Actual public Postman payload retained and verified",
+      "passed": true
+    },
+    {
+      "check": "Current GUI evidence matches current collection without inventing a paid native export",
+      "passed": true
+    },
+    {
+      "check": "Current real GUI screenshot preserved",
+      "passed": true
+    },
+    {
+      "check": "Owned desktop test session cleaned up safely",
+      "passed": true
+    },
+    {
+      "check": "PDF opens with no blank pages: CW1_API_Documentation.pdf",
+      "passed": true
+    },
+    {
+      "check": "PDF opens with no blank pages: CW1_API_Endpoints.pdf",
+      "passed": true
+    },
+    {
+      "check": "PDF opens with no blank pages: CW1_API_Reference_Supplement.pdf",
+      "passed": true
+    },
+    {
+      "check": "PDF opens with no blank pages: CW1_Code_Listing.pdf",
+      "passed": true
+    },
+    {
+      "check": "PDF opens with no blank pages: CW1_Postman_Test_Report.pdf",
+      "passed": true
+    },
+    {
+      "check": "PDF opens with no blank pages: CW1_Self_Evaluation.pdf",
+      "passed": true
+    },
+    {
+      "check": "Formal print contains every operation description, PUT and parameter rules",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in CW1_API_Code.zip:app.py",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in CW1_API_Code.zip:README.md",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in CW1_API_Code.zip:vinyl_api/__init__.py",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in CW1_API_Code.zip:vinyl_api/auth.py",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in CW1_API_Code.zip:vinyl_api/catalogue.py",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in CW1_API_Code.zip:vinyl_api/common.py",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in CW1_API_Code.zip:vinyl_api/filters.py",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in CW1_API_Code.zip:vinyl_api/mutations.py",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in CW1_API_Code.zip:vinyl_api/recommendations.py",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in CW1_API_Code.zip:vinyl_api/security.py",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in CW1_API_Code.zip:vinyl_api/statistics.py",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in CW1_API_Code.zip:vinyl_api/validation.py",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in CW1_API_Code.zip:vinyl_api/writes.py",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in CW1_API_Code.zip:tests/test_auth_api.py",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in CW1_API_Code.zip:tests/test_expand_dataset.py",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in CW1_API_Code.zip:tests/test_postman_contracts.py",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in CW1_API_Code.zip:tests/test_prepare_dataset.py",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in CW1_API_Code.zip:tests/test_put_api.py",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in CW1_API_Code.zip:tests/test_read_api.py",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in CW1_API_Code.zip:tests/test_recommendations_api.py",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in CW1_API_Code.zip:tests/test_review_setup.py",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in CW1_API_Code.zip:tests/test_statistics_api.py",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in CW1_API_Code.zip:tests/test_write_api.py",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in CW1_API_Code.zip:data/expand_dataset.py",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in CW1_API_Code.zip:data/export_prepared.py",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in CW1_API_Code.zip:data/export_runtime_snapshot.py",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in CW1_API_Code.zip:data/prepare_dataset.py",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in CW1_API_Code.zip:data/validate_discogs_vinyl.py",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in CW1_API_Code.zip:dev/audit_candidate.py",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in CW1_API_Code.zip:dev/audit_freshness.py",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in CW1_API_Code.zip:dev/auth_test_support.py",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in CW1_API_Code.zip:dev/bootstrap_admin.py",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in CW1_API_Code.zip:dev/build_api_reference.py",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in CW1_API_Code.zip:dev/build_auth_postman.py",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in CW1_API_Code.zip:dev/build_combined_postman.py",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in CW1_API_Code.zip:dev/build_read_postman.py",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in CW1_API_Code.zip:dev/build_statistics_postman.py",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in CW1_API_Code.zip:dev/build_write_postman.py",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in CW1_API_Code.zip:dev/check_environment.py",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in CW1_API_Code.zip:dev/check_video_script.py",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in CW1_API_Code.zip:dev/document_postman.py",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in CW1_API_Code.zip:dev/populate_doc_samples.py",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in CW1_API_Code.zip:dev/postman_gui_session.py",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in CW1_API_Code.zip:dev/postman_ui.py",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in CW1_API_Code.zip:dev/prepare_postman_environment.py",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in CW1_API_Code.zip:dev/print_postman_docs.py",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in CW1_API_Code.zip:dev/process_gui_evidence.py",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in CW1_API_Code.zip:dev/published_contract.py",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in CW1_API_Code.zip:dev/run_review_validation.py",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in CW1_API_Code.zip:dev/smoke_auth_api.py",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in CW1_API_Code.zip:dev/smoke_read_api.py",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in CW1_API_Code.zip:dev/smoke_statistics_api.py",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in CW1_API_Code.zip:dev/smoke_write_api.py",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in CW1_API_Code.zip:dev/stats_test_support.py",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in CW1_API_Code.zip:dev/verify_candidate.py",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in CW1_API_Code.zip:dev/verify_expansion.py",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in CW1_API_Code.zip:dev/requirements-build.txt",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in CW1_API_Code.zip:dev/requirements.txt",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in CW1_API_Code.zip:dev/AUTHENTICATION.md",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in CW1_API_Code.zip:dev/CRUD.md",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in CW1_API_Code.zip:dev/ENVIRONMENT.md",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in CW1_API_Code.zip:dev/STATISTICS.md",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in CW1_API_Code.zip:postman/auth_stage.postman_collection.json",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in CW1_API_Code.zip:postman/COM661 Vinyl API - Test Suite.postman_test_run.json",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in CW1_API_Code.zip:postman/COM661_Vinyl_API_Documentation.postman_collection.json",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in CW1_API_Code.zip:postman/COM661_Vinyl_API_Test_Suite.postman_collection.json",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in CW1_API_Code.zip:postman/read_stage.postman_collection.json",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in CW1_API_Code.zip:postman/statistics_stage.postman_collection.json",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in CW1_API_Code.zip:postman/write_stage.postman_collection.json",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in CW1_API_Code.zip:postman/README.md",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in CW1_API_Code.zip:postman/environments/cw1_vinyl.local_environment.TEMPLATE.json",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in CW1_API_Code.zip:docs/HIGH_BAND_EVIDENCE.md",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in CW1_API_Code.zip:docs/POSTMAN_DOCUMENTATION.md",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in CW1_API_Code.zip:docs/PUT.md",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in CW1_API_Code.zip:docs/REVIEW_SETUP.md",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in CW1_API_Code.zip:docs/SIMILAR.md",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in CW1_API_Code.zip:submission/build_all.py",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in CW1_API_Code.zip:submission/build_archives.py",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in CW1_API_Code.zip:submission/build_candidate.py",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in CW1_API_Code.zip:submission/build_dataset_zip.py",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in CW1_API_Code.zip:submission/build_pdfs.py",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in CW1_API_Code.zip:submission/merge_api_docs.py",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in CW1_API_Code.zip:plan/build_sample_format_plan.py",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in CW1_API_Code.zip:plan/vinyl_plan_content.json",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in CW1_API_Code.zip:plan/README.md",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in CW1_API_Code.zip:plan/\u9ed1\u80f6\u8ba1\u5212\u4e2d\u6587\u8bf4\u660e.md",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in CW1_API_Documentation.pdf",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in CW1_API_Documentation.provenance.json",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in CW1_API_Endpoints.pdf",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in CW1_API_Reference_Supplement.pdf",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in CW1_Assessment_Grid_Completed.xlsx:docProps/app.xml",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in CW1_Assessment_Grid_Completed.xlsx:docProps/core.xml",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in CW1_Assessment_Grid_Completed.xlsx:xl/theme/theme1.xml",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in CW1_Assessment_Grid_Completed.xlsx:xl/worksheets/sheet1.xml",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in CW1_Assessment_Grid_Completed.xlsx:xl/styles.xml",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in CW1_Assessment_Grid_Completed.xlsx:xl/workbook.xml",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in CW1_Assessment_Grid_Completed.xlsx:[Content_Types].xml",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in CW1_Code_Listing.pdf",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in CW1_MongoDB_JSON.zip:_auth_revocations.json",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in CW1_MongoDB_JSON.zip:_seed_metadata.json",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in CW1_MongoDB_JSON.zip:README.md",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in CW1_MongoDB_JSON.zip:releases.json",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in CW1_MongoDB_JSON.zip:users.json",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in CW1_Postman_Test_Report.pdf",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in CW1_Self_Evaluation.pdf",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in CW1_Source_Dataset.zip:prepared/import_validation.json",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in CW1_Source_Dataset.zip:prepared/manifest.json",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in CW1_Source_Dataset.zip:prepared/releases.json",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in CW1_Source_Dataset.zip:prepared/users.json",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in CW1_Source_Dataset.zip:expanded/discogs_vinyl_10000.json",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in CW1_Source_Dataset.zip:expanded/discogs_vinyl_validation.json",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in README.md",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in SELF_EVALUATION_CONFIRMATION.txt",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in verified_facts.json",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in evidence/candidate_audit.json",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in evidence/clean_restore_validation.json",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in evidence/export_validation.json",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in evidence/final_pytest.xml",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in evidence/gui_http_validation.json",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in evidence/gui_run_summary.json",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in evidence/gui_session_summary.json",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in evidence/newman_review_cli.txt",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in evidence/newman_review_run.json",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in evidence/published_reference_source.json",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in evidence/validation_summary.json",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in mongoexport/export_validation.json",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in mongoexport/README.md",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in mongoexport/releases.json",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in mongoexport/users.json",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in mongoexport/_auth_revocations.json",
+      "passed": true
+    },
+    {
+      "check": "No actual local secret in mongoexport/_seed_metadata.json",
+      "passed": true
+    },
+    {
+      "check": "Verified prior-version backup exists",
+      "passed": true
+    },
+    {
+      "check": "Original preserved: submission/CW1_API_Documentation.pdf",
+      "passed": true
+    },
+    {
+      "check": "Original preserved: submission/CW1_API_Endpoints.pdf",
+      "passed": true
+    },
+    {
+      "check": "Original preserved: submission/CW1_Code_Listing.pdf",
+      "passed": true
+    },
+    {
+      "check": "Original preserved: submission/CW1_Postman_Test_Report.pdf",
+      "passed": true
+    },
+    {
+      "check": "Original preserved: submission/CW1_Self_Evaluation.pdf",
+      "passed": true
+    },
+    {
+      "check": "Original preserved: submission/CW1_API_Code.zip",
+      "passed": true
+    },
+    {
+      "check": "Original preserved: submission/CW1_MongoDB_JSON.zip",
+      "passed": true
+    },
+    {
+      "check": "Original preserved: submission/CW1_Source_Dataset.zip",
+      "passed": true
+    },
+    {
+      "check": "Original preserved: COM661 CW1 Specification.pdf",
+      "passed": true
+    },
+    {
+      "check": "Original preserved: API Coursework Clinic - Detail.pdf",
+      "passed": true
+    },
+    {
+      "check": "Original preserved: API Coursework Clinic - Slides.pdf",
+      "passed": true
+    },
+    {
+      "check": "Original preserved: CW1 Assessment Grid.xlsx",
+      "passed": true
+    },
+    {
+      "check": "Original preserved: Top 5 Tips for Dataset Preparation.pdf",
+      "passed": true
+    },
+    {
+      "check": "Clean extraction/restore evidence is for the current ZIPs",
+      "passed": true
+    },
+    {
+      "check": "Clean extraction preserved main DB",
+      "passed": true
+    }
+  ],
+  "originals_preserved": true,
+  "local_secrets_excluded": true,
+  "student_confirmations": [
+    "Proposed assessment scores",
+    "Off-device video content/duration"
+  ]
+}
