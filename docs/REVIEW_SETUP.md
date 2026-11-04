@@ -14,8 +14,9 @@ without it the original default remains `cw1_vinyl`.
 - MongoDB **5.2+** listening on **127.0.0.1:27017** (tested on 8.0.32; similarity uses $sortArray).
 - MongoDB Database Tools (`mongoimport` for restore, `mongoexport` for exports).
 - Postman desktop for collection execution/documentation.
-- The code ZIP and MongoDB JSON ZIP. The extra source-dataset ZIP is optional
-  for API execution; it documents the source/preparation pipeline.
+- The code ZIP and the separately supplied MongoDB JSON ZIP. The latter contains
+  private account hashes and is intentionally not published in the public GitHub repository.
+- Source metadata and preparation provenance are retained under `data/`.
 
 The MongoDB server and Database Tools are external prerequisites, not installed
 or started by the API. Do not use machine-specific legacy `dev/start_mongodb.ps1`
@@ -152,6 +153,4 @@ skip. A successful unit-only run is not proof of full database integration.
 For a clean-machine full legacy regression, explicitly import the same exports
 into a previously unused `cw1_vinyl` as well; never overwrite a pre-existing
 one. Alternatively use Postman against the separate review database to verify
-all API resource operations. `dev/run_review_validation.py` is an operator tool
-for this development workspace and expects its original submitted ZIP plus an
-existing Newman installation; it is not required to run the API.
+all API resource operations.

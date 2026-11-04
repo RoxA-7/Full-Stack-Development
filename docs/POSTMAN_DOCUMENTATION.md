@@ -1,7 +1,21 @@
-# Published Postman API documentation
+# Published API documentation
 
-https://documenter.getpostman.com/view/58874245/2sBYHVxKt9
+https://documenter.getpostman.com/view/58874245/2sBYHXQyPc
 
-Postman's published Final API Reference covers 25 operations. It was published with No Environment. The candidate PDF prints that actual page, with a print-only table-overflow correction, and appends one clearly labelled local ID-binding guide. No published operation text or example was replaced.
+The published reference documents all 25 operations. The runnable collection
+contains 94 scenarios and is imported separately.
 
-The actual anonymous public payload was compared with the packaged reference: operation sets, verbs, descriptions, bodies and headers agree. Packaged GET sample IDs are pre-filled from actual responses; published defaults may be unbound. The appendix explains how to use response IDs and never use source IDs in destructive tests. Saved examples can come from different real regression runs. Provenance records both the packaged-reference and actual public-payload fingerprints.
+Use `submission/CW1_API_Documentation.pdf` for the final submission. It contains
+one labelled local cover with the clickable publication link, followed by the
+student's 28 original Postman-exported pages. Those pages are image-based and
+were preserved without rendered-content changes. The original print time was
+not verified; packaging time is not represented as print time.
+
+The public operation sets, methods, descriptions, request bodies and headers
+were compared with the packaged reference. The final PDF hash and original-page
+visual hashes are recorded in `submission/CW1_API_Documentation.provenance.json`.
+The actual public payload is retained in `submission/evidence/`.
+
+For future documentation changes, use Postman's View documentation and Publish
+controls, then print the published page to PDF. Publish with No Environment and
+inspect for passwords and tokens first. Do not publish PRIVATE LOCAL values.

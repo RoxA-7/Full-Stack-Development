@@ -83,5 +83,5 @@ permissions, revoked tokens, no upsert, exact no-op replays, original-source and
 child preservation, concurrent conflict and unchanged PATCH behaviour.
 
 The Postman CRUD folder also contains eight new PUT/persistence checks. Current
-full execution counts and real results are in the candidate evidence directory;
+full execution counts and real results are in submission/evidence/;
 do not substitute an older historical Runner screenshot for the current run.

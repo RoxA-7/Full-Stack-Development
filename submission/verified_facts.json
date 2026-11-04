@@ -1,36 +1,5 @@
 {
   "operations": 25,
-  "gui": {
-    "executed_at_utc": "2026-10-30T08:45:16.462817+00:00",
-    "collection": "COM661 Vinyl API - Current Regression",
-    "requests": 94,
-    "passed": 358,
-    "failed": 0,
-    "assertion_count_source": "Inspected actual Postman GUI: All 358, Passed 358, Failed 0, Errors 0",
-    "source_requests_match": true,
-    "collection_sha256": "8de34b82626c87ab3db007449659c5f06a5c95dabd942ec800e284f8fd41c4e5",
-    "screenshot_sha256": "b08077378d3cdb1f8148704e69c41582db9962aac10e7e53e039c1d46a09d2b4",
-    "setup_screenshot_sha256": "cd9b681b077deff10412f2eddac2fd2ca238de7e2d8f5459218a004db2711a46",
-    "evidence_kind": "Real desktop screenshots plus independently correlated owned HTTP server log",
-    "native_gui_json_export": false,
-    "export_limitation": "Installed Postman plan requires paid upgrade for run JSON export; no purchase/bypass attempted",
-    "http_scope": "Complete current request sequence, HTTP statuses, query keys and non-variable query values match; request bodies/passwords never logged",
-    "database": "cw1_vinyl_review_gui_a61827a63e224e36bccd0a9b1b12ff4d"
-  },
-  "gui_session": {
-    "purpose": "owned-desktop-postman-review",
-    "identity": "a61827a63e224e36bccd0a9b1b12ff4d",
-    "database": "cw1_vinyl_review_gui_a61827a63e224e36bccd0a9b1b12ff4d",
-    "pid": 57748,
-    "port": 5001,
-    "existing_environment_unchanged": true,
-    "started_at_utc": "2026-10-30T08:38:49.034359+00:00",
-    "collection_sha256": "8de34b82626c87ab3db007449659c5f06a5c95dabd942ec800e284f8fd41c4e5",
-    "ended_at_utc": "2026-10-30T08:45:20.671355+00:00",
-    "main_database_unchanged": true,
-    "review_database_removed": true,
-    "scope": "Actual desktop Postman requests against an owned imported database; not a Newman screenshot"
-  },
   "releases": 10000,
   "tracks": 49594,
   "comments": 99164,
@@ -49,71 +18,15 @@
     "releases": 10000,
     "users": 23
   },
-  "pytest": {
-    "tests": 361,
-    "failures": 0,
-    "errors": 0,
-    "skipped": 0
+  "postman_run": {
+    "run_date_local": "2026-11-03",
+    "run_time_displayed": "Ran today at 06:21:00 PM",
+    "request_inventory_count": 94,
+    "passed_observed": 358,
+    "failed_observed": 0,
+    "skipped_observed": 0,
+    "errors_observed": 0
   },
-  "newman": {
-    "executed_at_utc": "2026-10-30T08:34:09.731945+00:00",
-    "tool": "Newman",
-    "database": "cw1_vinyl_review_9d47b7f19c9b461d8555e37e39e6e805",
-    "imported_releases": 10000,
-    "stats": {
-      "iterations": {
-        "total": 1,
-        "pending": 0,
-        "failed": 0
-      },
-      "items": {
-        "total": 94,
-        "pending": 0,
-        "failed": 0
-      },
-      "scripts": {
-        "total": 190,
-        "pending": 0,
-        "failed": 0
-      },
-      "prerequests": {
-        "total": 94,
-        "pending": 0,
-        "failed": 0
-      },
-      "requests": {
-        "total": 94,
-        "pending": 0,
-        "failed": 0
-      },
-      "tests": {
-        "total": 94,
-        "pending": 0,
-        "failed": 0
-      },
-      "assertions": {
-        "total": 358,
-        "pending": 0,
-        "failed": 0
-      },
-      "testScripts": {
-        "total": 188,
-        "pending": 0,
-        "failed": 0
-      },
-      "prerequestScripts": {
-        "total": 2,
-        "pending": 0,
-        "failed": 0
-      }
-    },
-    "failure_count": 0,
-    "exit_code": 0,
-    "main_database_unchanged": true,
-    "main_database_sha256_before": "9105039337edf670b59bc0015e2f806aa6e00730c6a52f3eae0b7de5f683534e",
-    "main_database_sha256_after": "9105039337edf670b59bc0015e2f806aa6e00730c6a52f3eae0b7de5f683534e",
-    "collection_sha256": "8de34b82626c87ab3db007449659c5f06a5c95dabd942ec800e284f8fd41c4e5",
-    "scope": "Disposable imported database; temporary credentials redacted; not a Postman GUI screenshot."
-  },
-  "video": "The current recording is the student's responsibility; this packaging step does not verify a video."
+  "database_snapshot_note": "Native verified submission snapshot, not a real-time mirror of later test accounts.",
+  "self_evaluation_note": "Proposed scores require student confirmation; video remains a separate student-supplied attachment."
 }

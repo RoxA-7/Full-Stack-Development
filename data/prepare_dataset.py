@@ -291,8 +291,8 @@ def import_and_verify(releases, users, manifest):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--source", type=Path, default=ROOT / "data/expanded/discogs_vinyl_1500.json")
-    parser.add_argument("--output", type=Path, default=ROOT / "data/prepared")
+    parser.add_argument("--source", type=Path, default=ROOT / "data/expanded_10000/discogs_vinyl_10000.json")
+    parser.add_argument("--output", type=Path, default=ROOT / ".secrets/prepared_local")
     parser.add_argument("--import-db", action="store_true", help="Insert missing seed documents into cw1_vinyl only; never reset existing data")
     args = parser.parse_args()
     source, out = args.source.resolve(), args.output.resolve()

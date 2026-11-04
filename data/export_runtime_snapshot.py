@@ -34,8 +34,10 @@ def export_snapshot(db, output):
     output = output.resolve()
     if not output.is_relative_to(ROOT) or output.exists():
         raise ValueError("Snapshot must use a NEW directory inside this project; no overwrite allowed")
-    manifest = json.loads((ROOT / "data/prepared/manifest.json").read_text(encoding="utf-8"))
-    prep.assert_owned_database(db.list_collection_names(), db["_seed_metadata"].find_one({"_id": prep.MARKER_ID}), manifest["source_sha256"])
+    marker = db["_seed_metadata"].find_one({"_id": prep.MARKER_ID})
+    if db.name != prep.DATABASE or not marker or not isinstance(marker.get("source_sha256"), str):
+        raise ValueError("Expected the owned cw1_vinyl database and its source marker")
+    prep.assert_owned_database(db.list_collection_names(), marker, marker["source_sha256"])
     if not EXPORT.is_file():
         raise RuntimeError("Existing mongoexport installation is unavailable")
     before = database_digests(db)

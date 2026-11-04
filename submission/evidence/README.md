@@ -1,28 +1,28 @@
-# Genuine evidence and current formal collection name
+# Submission evidence
 
-The only active submission pack is `submission/`. Old version backups and
-extracted restore copies have been deleted at the student's explicit request.
-Runtime source and native export JSON were compared before deletion; the
-resulting hashes and scope are recorded in `packaging_lineage.json`.
+- `current_desktop_run/`: twelve genuine screenshots of the completed 2026-11-03
+  06:21:00 PM desktop run. The overview, overlapping Grid views and expanded
+  positive/negative cases show 358 passed assertions and no failures/errors.
+  The user-supplied portrait overview is retained unchanged. The manifest is
+  screenshot metadata, NOT a paid native Postman JSON export. Capture did not
+  rerun API requests.
+- `published_reference_source.json`: the anonymously available payload for the
+  student's published 25-operation Postman reference, verified when packaged.
+  The document URL is in `docs/POSTMAN_DOCUMENTATION.md` and the submitted PDF.
+- `export_validation.json`: original native mongoexport fingerprints and counts
+  for the separately supplied database snapshot. Historical paths identify the
+  acquisition process; the final database ZIP is retained in submission/.
+- `packaging_lineage.json`: historical restore hashes and the pre-deletion
+  comparison showing the runtime sources and collection JSON remained intact.
+  This is not a claim of a new full restore.
+- `project_cleanup_validation.json`: core-source preservation and removal of
+  document generators/obsolete files. Private keys and local environments are
+  not included.
+- `cleanup_unit_tests.xml`: current offline preparation/bootstrap test results.
+  It is not a replacement for the desktop Postman screenshots or a claim of a
+  full database-integration rerun.
 
-The current import file is:
-`postman/COM661_Vinyl_Record_Discussion_API.postman_collection.json`
-Its formal Postman name is **COM661 Vinyl Record Discussion API**.
-
-`collection_identity_change.json` records the name-only change. The 94 requests,
-scripts, order, variables, descriptions and saved examples are unchanged.
-Recorded GUI/Newman execution dates, names and hashes have NOT been rewritten.
-The audit reverses only the declared display-name change and verifies the
-original recorded SHA-256, accepting Windows newline normalization only.
-A changed request/script/body cannot pass that comparison.
-
-`clean_restore_validation.json` is historical evidence identifying the original
-verified ZIP hashes, not a claim that today's repackaged ZIPs were executed
-again. `packaging_lineage.json` preserves the pre-deletion comparison with those
-verified ZIPs. `submission_audit.json` checks the current offline package and
-runtime/data preservation. No new full API regression or full restore is
-claimed by repackaging or renaming.
-
-The authentic Postman-generated documentation PDF and its provenance remain
-unchanged; it uses the separate 25-operation reference collection. The optional
-reference import is not an old version or the main sequential collection.
+The formal documentation PDF contains one labelled local link cover and 28
+original image-based Postman-exported pages. Its provenance JSON records the
+source-file hash and visual page hashes. No OCR-based printed-word or secret
+scan of those original page images is claimed.
