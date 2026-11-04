@@ -19,7 +19,8 @@ dev/logs/
 **/demo_credentials.local.json
 **/users.json
 **/*.tmp
-submission/CW1_MongoDB_JSON.zip
+# Keep Blackboard attachments local; publish the project itself only.
+submission/
 *.mp4
 *.mkv
 *.webm

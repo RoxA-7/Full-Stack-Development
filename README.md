@@ -60,6 +60,6 @@ The recorded Postman run completed **94 requests with 358 passed assertions and 
 - Postman collection: `postman/COM661_Vinyl_Record_Discussion_API.postman_collection.json`
 - PUT behaviour: `docs/PUT.md`
 - Recommendation design: `docs/SIMILAR.md`
-- Submission documents: `submission/`
+- Local submission attachments (not published): `submission/`
 
-The database export ZIP, local credentials and recordings are not published in the public repository. The database ZIP remains available in the local `submission/` directory.
+Submission attachments, local credentials and recordings are not published in the public repository. The formal attachments remain available in the local `submission/` directory.
