@@ -1,0 +1,85 @@
+@if (header$ | async; as state) {
+  @switch (state.kind) {
+    @case ('loading') { <div class="container app-container detail-layout"><p role="status" class="panel">Loading track…</p></div> }
+    @case ('error') {
+      <div class="container app-container detail-layout">
+        <a [routerLink]="['/releases', releaseId()]" [state]="catalogueHistory" class="breadcrumb-link">← Back to release</a>
+        <p role="alert" class="panel">{{ state.message }}</p>
+      </div>
+    }
+    @case ('ready') {
+      <app-edition-layout #layout [release]="state.result[0].data" [navigationState]="catalogueHistory" mode="discussion"
+        [currentTrack]="state.result[1].data" [trackPage]="trackPage()">
+        <ng-container ngProjectAs="[edition-intro]">
+        <a [routerLink]="['/releases', releaseId()]" [state]="catalogueHistory" [queryParams]="trackPage() > 1 ? { tracks: trackPage() } : {}" class="breadcrumb-link">← Back to release</a>
+        <header class="panel detail-heading">
+          <p class="eyebrow">Track discussion · {{ state.result[0].data.title || 'Untitled release' }}</p>
+          <h1>{{ state.result[1].data.title || 'Untitled track' }}</h1>
+          <p class="mb-0">{{ state.result[1].data.position || 'Position not listed' }} · {{ state.result[1].data.duration || 'Length not listed' }}</p>
+          @if (account()) {
+            <button class="btn btn-sm btn-outline-secondary mt-2" type="button" [attr.aria-label]="'Add to list: ' + (state.result[1].data.title || 'Untitled track')" (click)="layout.openTrackLists(state.result[1].data)">+ Add to list</button>
+          }
+        </header>
+        </ng-container>
+        <section id="edition-discussion" class="discussion-content mt-4" aria-labelledby="discussion-heading">
+          <div class="section-heading"><p class="eyebrow">Listener notes</p><h2 #discussionHeading id="discussion-heading" tabindex="-1">Discussion</h2></div>
+          <div #composer class="panel mb-3">
+            @if (account()) {
+              <form [formGroup]="commentForm" (ngSubmit)="submit()" aria-label="Comment editor">
+                <label class="form-label" for="comment-draft">{{ editingId() ? 'Edit comment' : 'Write a comment' }}</label>
+                <textarea class="form-control" id="comment-draft" formControlName="text" [readOnly]="busy()" rows="4" maxlength="1000" aria-describedby="comment-limit"></textarea>
+                <p class="form-text" id="comment-limit">{{ draft.value.length }} / 1,000 characters</p>
+                @if (draft.touched && (!draft.value.trim() || draft.invalid)) { <p class="small text-danger">Enter a comment within the character limit.</p> }
+                <div class="d-flex gap-2">
+                  <button class="btn btn-primary" type="submit" [disabled]="busy()">{{ editingId() ? 'Save comment' : 'Post comment' }}</button>
+                  @if (editingId()) { <button class="btn btn-outline-secondary" type="button" [disabled]="busy()" (click)="cancelEdit()">Cancel edit</button> }
+                </div>
+              </form>
+            } @else {
+              <p class="mb-0"><strong>Guest access is read-only.</strong> <button #discussionSignIn type="button" class="btn btn-link p-0 align-baseline" aria-haspopup="dialog" (click)="prompt.open(discussionSignIn)">Sign in</button> to post and manage your own comments.</p>
+            }
+            @if (notice()) { <p class="mt-3 mb-0" role="status">{{ notice() }}</p> }
+            @if (error()) { <p class="text-danger mt-3 mb-0" role="alert">{{ error() }}</p> }
+          </div>
+          <div class="form-check mb-3">
+            <input class="form-check-input" type="checkbox" id="show-examples" #examples [checked]="showExamples()" (change)="changeExamples(examples.checked)">
+            <label class="form-check-label" for="show-examples">Include clearly labelled demonstration comments</label>
+          </div>
+          @if (comments$ | async; as commentsState) {
+            @switch (commentsState.kind) {
+              @case ('loading') { <p class="panel" role="status">Loading comments…</p> }
+              @case ('error') { <div class="panel" role="alert"><p>{{ commentsState.message }}</p><button type="button" class="btn btn-outline-secondary" (click)="retry()">Try again</button></div> }
+              @case ('ready') {
+                @for (comment of commentsState.result.data; track comment.id) {
+                  <article class="panel mb-2">
+                    <div class="d-flex flex-wrap align-items-center gap-2">
+                      <h3 class="h6 mb-0 wrap-text">{{ comment.username }}</h3>
+                      <time class="small text-secondary" [attr.datetime]="comment.created_at">{{ comment.created_at | date:'mediumDate' }}</time>
+                      @if (comment.is_demo) { <span class="badge text-bg-light">Demo · generated</span> }
+                      @if (comment.updated_at) { <span class="small text-secondary">Edited</span> }
+                    </div>
+                    <p class="comment-body mt-2 mb-0">{{ comment.text }}</p>
+                    @if (canManage(comment)) {
+                      @if (confirmId() === comment.id) {
+                        <div class="mt-3"><p class="mb-2">Delete this comment? This cannot be undone.</p>
+                          <button type="button" class="btn btn-sm btn-danger me-2" [disabled]="busy()" (click)="remove(comment)">Confirm comment deletion</button>
+                          <button type="button" class="btn btn-sm btn-outline-secondary" [disabled]="busy()" (click)="confirmId.set(null)">Keep comment</button>
+                        </div>
+                      } @else {
+                        <div class="mt-2 d-flex gap-2">
+                          <button type="button" class="btn btn-sm btn-outline-secondary" [disabled]="busy()" (click)="beginEdit(comment, composer)">Edit comment</button>
+                          <button type="button" class="btn btn-sm btn-outline-danger" [disabled]="busy()" (click)="confirmId.set(comment.id)">Delete comment</button>
+                        </div>
+                      }
+                    }
+                  </article>
+                } @empty { <p class="panel">No comments on this page. {{ showExamples() ? '' : 'Demo comments are hidden by default.' }}</p> }
+                <app-pager [pagination]="commentsState.result.pagination" label="Comment pages" (pageChange)="changePage($event); discussionHeading.focus()" />
+              }
+            }
+          }
+        </section>
+      </app-edition-layout>
+    }
+  }
+}

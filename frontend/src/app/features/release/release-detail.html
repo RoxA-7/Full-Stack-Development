@@ -1,0 +1,90 @@
+@if (release$ | async; as releaseState) {
+  @switch (releaseState.kind) {
+    @case ('loading') { <div class="container app-container detail-layout"><p class="panel" role="status">Loading release…</p></div> }
+    @case ('error') {
+      <div class="container app-container detail-layout">
+        <a routerLink="/releases" [queryParams]="catalogueOrigin?.query" [state]="catalogueHistory" class="breadcrumb-link">← Back to catalogue</a>
+        <div class="panel" role="alert"><p>{{ releaseState.message }}</p><button class="btn btn-outline-secondary" type="button" (click)="retry()">Try again</button></div>
+      </div>
+    }
+    @case ('ready') {
+      @let release = releaseState.result.data;
+      @let read = trackRead();
+      <app-edition-layout #layout [release]="release" [navigationState]="catalogueHistory" [trackPage]="trackPage()"
+        [firstTrackPage]="read.releaseId === release.id && read.page === 1 ? read.request : undefined">
+        <ng-container ngProjectAs="[edition-intro]">
+        <a routerLink="/releases" [queryParams]="catalogueOrigin?.query" [state]="catalogueHistory" class="breadcrumb-link">← Back to catalogue</a>
+        @if (notice) { <p class="alert alert-success" role="status">{{ notice }}</p> }
+        <header id="edition-overview" class="panel release-heading release-hero">
+          <app-release-cover class="detail-art" size="detail" [releaseId]="release.id" [sourceId]="release.discogs_release_id" [title]="release.title || 'Untitled release'" />
+          <div class="detail-summary">
+            <p class="eyebrow">From the archive / Vinyl edition</p>
+            <h1 id="edition-heading" tabindex="-1">{{ release.title || 'Untitled release' }}</h1>
+            <p class="lead">{{ artists(release) }}</p>
+            <p class="release-summary">{{ release.year ?? 'Year unknown' }} · {{ release.country || 'Market not listed' }} · {{ release.formats[0]?.name || 'Vinyl' }}</p>
+            @if (release.genres.length || release.styles.length || release.artists.length) {
+              <ul class="tag-list" aria-label="Genres and styles">
+                @if (release.artists[0]; as artist) { <li><a routerLink="/releases" [queryParams]="{ q: artist.name.slice(0, 120) }">More by this artist</a></li> }
+                @for (genre of release.genres; track $index) { <li><a routerLink="/releases" [queryParams]="{ genre }">{{ genre }}</a></li> }
+                @for (style of release.styles; track $index) { <li><a routerLink="/releases" [queryParams]="{ style }">{{ style }}</a></li> }
+              </ul>
+            }
+          </div>
+        </header>
+        </ng-container>
+        @if (isAdmin()) {
+          <section class="panel mt-3" aria-labelledby="manage-release">
+            <h2 class="h5" id="manage-release">Manage release</h2>
+            <div class="d-flex flex-wrap gap-2">
+              <a class="btn btn-outline-secondary" [routerLink]="['/admin', 'releases', release.id, 'edit']">Edit release</a>
+              <a class="btn btn-outline-secondary" [routerLink]="['/admin', 'releases', release.id, 'tracks', 'new']">Add track</a>
+              @if (deleteId() !== release.id) { <button class="btn btn-outline-danger" type="button" (click)="deleteId.set(release.id); deleteError.set('')">Delete release</button> }
+            </div>
+            @if (deleteId() === release.id) {
+              <div class="mt-3"><p>Delete this edition, its {{ release.track_count }} tracks and all associated comments? This cannot be undone.</p>
+                <button class="btn btn-danger me-2" type="button" [disabled]="deleting()" (click)="remove(release)">Confirm release deletion</button>
+                <button class="btn btn-outline-secondary" type="button" [disabled]="deleting()" (click)="deleteId.set(null); deleteError.set('')">Keep release</button>
+              </div>
+            }
+          </section>
+        }
+        @if (deleteError()) { <p class="alert alert-danger mt-2" role="alert">{{ deleteError() }}</p> }
+        <section class="release-section" aria-labelledby="tracks-heading">
+          <div class="section-heading release-section-title"><div><p class="eyebrow">On this pressing</p><h2 #tracksHeading id="tracks-heading" tabindex="-1">Track listing</h2></div><span>{{ release.track_count }} {{ release.track_count === 1 ? 'track' : 'tracks' }}</span></div>
+          @if (read.releaseId === release.id) {
+            @let state = read.state;
+            @switch (state.kind) {
+              @case ('loading') { <p class="panel" role="status">Loading tracks…</p> }
+              @case ('error') { <div class="panel" role="alert"><p>{{ state.message }}</p><button class="btn btn-outline-secondary" type="button" (click)="retry()">Try again</button></div> }
+              @case ('ready') {
+                @if (state.result.data.length) {
+                  <div class="panel track-panel table-responsive" tabindex="0" role="region" aria-label="Scrollable track table">
+                    <table class="table align-middle mb-0">
+                      <thead><tr><th scope="col">Position</th><th scope="col">Track</th>@if (account()) { <th scope="col" class="track-playlist-cell">Playlist</th> }<th scope="col">Length</th><th scope="col">Comments</th>@if (isAdmin()) { <th scope="col">Manage</th> }</tr></thead>
+                      <tbody>
+                        @for (track of state.result.data; track track.id) {
+                          <tr>
+                            <td>{{ track.position || '—' }}</td>
+                            <th scope="row">
+                              <a [routerLink]="['/releases', release.id, 'tracks', track.id]" [queryParams]="trackPage() > 1 ? { tracks: trackPage() } : {}" [state]="catalogueHistory">{{ track.title || 'Untitled track' }}</a>
+                            </th>
+                            @if (account()) {
+                              <td class="track-playlist-cell"><button class="btn btn-sm btn-outline-secondary track-playlist-button" type="button" [attr.aria-label]="'Add to list: ' + (track.title || 'Untitled track')" (click)="layout.openTrackLists(track)"><span aria-hidden="true">+</span><span>Add to list</span></button></td>
+                            }
+                            <td>{{ track.duration || '—' }}</td><td>{{ track.comment_count }}</td>
+                            @if (isAdmin()) { <td><a [routerLink]="['/admin', 'releases', release.id, 'tracks', track.id, 'edit']" [attr.aria-label]="'Edit track: ' + (track.title || 'Untitled track')">Edit track</a></td> }
+                          </tr>
+                        }
+                      </tbody>
+                    </table>
+                  </div>
+                } @else { <p class="panel">No tracks on this page.</p> }
+                <app-pager [pagination]="state.result.pagination" label="Track pages" (pageChange)="pageTracks($event, tracksHeading)" />
+              }
+            }
+          }
+        </section>
+      </app-edition-layout>
+    }
+  }
+}

@@ -1,0 +1,156 @@
+@let state = state$ | async;
+<div class="archive-frame catalogue-layout">
+  <div id="catalogue-body" class="catalogue-body">
+  <aside class="panel filter-panel" aria-label="Advanced catalogue filters">
+    <div class="filter-rail-content">
+    <button type="button" class="filter-toggle" aria-controls="advanced-filters" [attr.aria-expanded]="filtersExpanded()" (click)="filtersExpanded.set(!filtersExpanded())">Refine catalogue <span aria-hidden="true">{{ filtersExpanded() ? '−' : '+' }}</span></button>
+    <div class="filter-title"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="9" cy="7" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="10" cy="17" r="2"/></svg><h2 class="h5" id="filter-heading">Refine catalogue</h2></div>
+    <div class="rail-genres">
+      <p class="rail-label" id="quick-genres-heading">Browse by genre</p>
+      <div class="genre-strip d-flex align-items-center flex-wrap" role="group" aria-labelledby="quick-genres-heading">
+        @for (genre of genres; track genre) {
+          <button type="button" class="genre-button" [attr.aria-pressed]="committed().genre === genre" (click)="selectGenre(genre)">{{ genre }}</button>
+        }
+      </div>
+    </div>
+    <button #openFilters type="button" class="btn btn-sm btn-outline-secondary compact-filter-trigger" aria-haspopup="dialog" (click)="filterDialog.open(openFilters)">Advanced filters</button>
+    <div class="inline-filters">
+      @if (!filterDialog.opened()) { <ng-container [ngTemplateOutlet]="filterFields" /> }
+    </div>
+    <ng-template #filterFields>
+    <form id="advanced-filters" [class.filters-expanded]="filtersExpanded()" [formGroup]="filters" (ngSubmit)="apply()" novalidate>
+      <p class="rail-label advanced-label">Advanced filters</p>
+      <label class="form-label" for="genre">Genre</label>
+      <input class="form-control mb-3" id="genre" formControlName="genre" maxlength="120" placeholder="e.g. Rock">
+      <label class="form-label" for="style">Style</label>
+      <input class="form-control mb-3" id="style" formControlName="style" maxlength="120" placeholder="e.g. House">
+      <label class="form-label" for="country">Country</label>
+      <input class="form-control mb-3" id="country" formControlName="country" maxlength="120" placeholder="e.g. UK">
+      <fieldset class="mb-3">
+        <legend class="form-label">Release years</legend>
+        <div class="row g-2">
+          <div class="col"><label class="visually-hidden" for="year-min">From year</label>
+            <input id="year-min" class="form-control" formControlName="year_min" inputmode="numeric" maxlength="4" placeholder="From"
+              [attr.aria-invalid]="filters.touched && (filters.hasError('invalidYear') || filters.hasError('yearOrder'))"
+              aria-describedby="year-error"></div>
+          <div class="col"><label class="visually-hidden" for="year-max">To year</label>
+            <input id="year-max" class="form-control" formControlName="year_max" inputmode="numeric" maxlength="4" placeholder="To"
+              [attr.aria-invalid]="filters.touched && (filters.hasError('invalidYear') || filters.hasError('yearOrder'))"
+              aria-describedby="year-error"></div>
+        </div>
+        <div id="year-error" class="small text-danger" aria-live="polite">
+          @if (filters.touched && filters.hasError('invalidYear')) { Enter a year from 1800 to 2100. }
+          @if (filters.touched && filters.hasError('yearOrder')) { The start year must not exceed the end year. }
+        </div>
+      </fieldset>
+      <div class="filter-form-actions">
+        <button type="submit" class="btn btn-primary">Apply filters</button>
+        <button type="button" class="btn btn-outline-secondary" (click)="clear()">Reset</button>
+      </div>
+    </form>
+    </ng-template>
+    <app-archive-dialog #filterDialog heading="Advanced filters" data-compact>
+      @if (filterDialog.opened()) { <ng-container [ngTemplateOutlet]="filterFields" /> }
+    </app-archive-dialog>
+    @let reading = reading$ | async;
+    <section class="wiki-reading" [class.reading-expanded]="filtersExpanded()" aria-labelledby="wiki-heading">
+      <h3 class="rail-label" id="wiki-heading">Vinyl reading <span> / Wikipedia</span></h3>
+      <ng-container [ngTemplateOutlet]="readingLinks" />
+      <button #openReading type="button" class="btn btn-sm btn-outline-secondary compact-reading-trigger" aria-label="Vinyl reading" aria-haspopup="dialog" (click)="readingDialog.open(openReading)">All six articles <span aria-hidden="true">↗</span></button>
+    </section>
+    <app-archive-dialog #readingDialog heading="Vinyl reading" data-compact>
+      @if (readingDialog.opened()) { <ng-container [ngTemplateOutlet]="readingLinks" /> }
+    </app-archive-dialog>
+    <ng-template #readingLinks>
+      @if (reading) {
+        @switch (reading.kind) {
+          @case ('loading') { <p class="rail-note" role="status">Loading reading links…</p> }
+          @case ('error') { <p class="rail-note">Wikipedia links unavailable right now.</p> }
+          @case ('ready') {
+            <ul class="list-unstyled rail-links mb-0">
+              @for (article of reading.result; track article.url) {
+                <li><a [href]="article.url" target="_blank" rel="noopener noreferrer">{{ article.title }} <span aria-hidden="true">↗</span></a></li>
+              } @empty { <li class="rail-note">No reading links available.</li> }
+            </ul>
+          }
+        }
+      }
+    </ng-template>
+    </div>
+  </aside>
+
+  <aside class="crate-panel has-library" aria-label="Library and discovery">
+    <app-home-library [catalogueQuery]="catalogueQuery()" />
+    <app-record-crate [catalogueQuery]="catalogueQuery()" />
+  </aside>
+
+  <section id="catalogue-results" aria-labelledby="results-heading" class="results" tabindex="0">
+    <div class="catalogue-heading">
+      <div><p class="eyebrow">Side A / The catalogue</p><h1 #resultsHeading id="results-heading" tabindex="-1">Release editions</h1></div>
+      @if (state?.kind === 'ready') { <p class="results-count" role="status">{{ state.result.pagination.total | number }} matching editions</p> }
+    </div>
+    <div class="catalogue-tools d-flex align-items-center flex-wrap">
+      <p class="catalogue-context mb-0">
+        @if (committed().q) { Results for <strong>{{ committed().q }}</strong> }
+        @else { Browse the vinyl archive }
+      </p>
+      <div class="catalogue-sort">
+        <label class="visually-hidden" for="sort">Sort by</label>
+        <select #ordering id="sort" class="form-select form-select-sm" [value]="committed().sort + ':' + committed().direction" (change)="changeSort(ordering.value)">
+          <option value="title:asc">Title A–Z</option><option value="title:desc">Title Z–A</option>
+          <option value="year:desc">Newest first</option><option value="year:asc">Oldest first</option>
+          <option value="country:asc">Country A–Z</option><option value="country:desc">Country Z–A</option>
+        </select>
+      </div>
+    </div>
+    @if (facets().length) {
+      <ul class="list-unstyled d-flex flex-wrap gap-1 catalogue-facets" aria-label="Active filters">
+        @for (facet of facets(); track facet.key) {
+          <li><button type="button" class="active-facet" [attr.aria-label]="'Remove ' + facet.label.toLowerCase() + ' filter: ' + facet.value" (click)="removeFacet(facet.key, resultsHeading)"><small>{{ facet.label }}</small> {{ facet.value }} <span aria-hidden="true">×</span></button></li>
+        }
+      </ul>
+    }
+    @if (notice) { <p class="alert alert-success" role="status">{{ notice }}</p> }
+    @if (state) {
+      @switch (state.kind) {
+        @case ('loading') { <p class="panel" role="status">Loading releases…</p> }
+        @case ('error') {
+          <div class="panel" role="alert"><p>{{ state.message }}</p><button type="button" class="btn btn-outline-secondary" (click)="retry()">Try again</button></div>
+        }
+        @case ('ready') {
+          @if (state.result.data.length) {
+            <div class="catalogue-columns" aria-hidden="true"><span>No.</span><span>Edition / Artist</span><span>Year / Country</span><span></span></div>
+          }
+          <div class="release-grid catalogue-grid">
+            @for (release of state.result.data; track release.id; let i = $index) {
+              <article class="release-card catalogue-card">
+                <span class="release-row-index" aria-hidden="true">{{ ((state.result.pagination.page - 1) * state.result.pagination.per_page + i + 1) | number:'2.0-0' }}</span>
+                <div class="release-card-copy release-card-cover-row">
+                  <app-release-cover [releaseId]="release.id" [sourceId]="release.discogs_release_id" [title]="release.title || 'Untitled release'" />
+                  <div class="release-cover-text"><h3><a #resultLink class="stretched-link" [attr.data-release-id]="release.id" [routerLink]="['/releases', release.id]" [state]="{ catalogueOrigin: { query: catalogueQuery(), row: release.id } }">{{ release.title || 'Untitled release' }}</a></h3>
+                  <p class="release-artist">{{ artists(release) }}</p></div>
+                </div>
+                <div class="release-row-meta">
+                  <p class="edition-meta">{{ release.year ?? 'Year unknown' }} <span aria-hidden="true">/</span> {{ release.country || 'Country unknown' }}</p>
+                  <p class="release-track-count">{{ release.track_count }} {{ release.track_count === 1 ? 'track' : 'tracks' }}</p>
+                </div>
+                @if (account()) { <app-favorite-edition class="row-favorite" [releaseId]="release.id" [title]="release.title || 'Untitled release'" [compact]="true" /> }
+                @else { <span class="release-row-arrow" aria-hidden="true">↗</span> }
+              </article>
+            } @empty {
+              <div class="panel empty-grid"><h3 class="h5">No editions on this page</h3><p class="mb-0">Try fewer filters or return to the first page.</p></div>
+            }
+          </div>
+        }
+      }
+    }
+  </section>
+
+  </div>
+
+  @if (state?.kind === 'ready' && (state.result.pagination.total_pages > 1 || state.result.pagination.page > 1)) {
+    <div class="catalogue-pagination">
+      <app-pager [pagination]="state.result.pagination" label="Release pages" (pageChange)="pageChange($event, resultsHeading)" />
+    </div>
+  }
+</div>

@@ -11,6 +11,8 @@ from .auth import auth as auth_blueprint
 from .writes import writes as writes_blueprint
 from .statistics import statistics as statistics_blueprint
 from .recommendations import recommendations as recommendations_blueprint
+from .library import library as library_blueprint
+from .artwork import DiscogsArtwork, artwork as artwork_blueprint
 
 
 def create_app(config=None, *, db=None):
@@ -20,7 +22,7 @@ def create_app(config=None, *, db=None):
                             JWT_SECRET=os.environ.get("JWT_SECRET"),
                             JWT_SECRET_FILE=Path(__file__).resolve().parents[1] / ".secrets/jwt_secret.local",
                             JWT_TTL_SECONDS=3600, JWT_ISSUER="com661-vinyl-api",
-                            JWT_AUDIENCE="com661-vinyl-client")
+                            JWT_AUDIENCE="com661-vinyl-client", DISCOGS_TOKEN=os.environ.get("DISCOGS_TOKEN"))
     if config:
         app.config.update(config)
     app.json.ensure_ascii = False
@@ -36,10 +38,14 @@ def create_app(config=None, *, db=None):
     app.register_blueprint(writes_blueprint)
     app.register_blueprint(statistics_blueprint)
     app.register_blueprint(recommendations_blueprint)
+    app.register_blueprint(library_blueprint)
+    app.extensions['discogs_artwork'] = DiscogsArtwork(app.config['DISCOGS_TOKEN'])
+    app.register_blueprint(artwork_blueprint)
 
     @app.after_request
     def auth_headers(response):
-        if request.path.startswith("/api/v1/auth/") or request.method in {"POST", "PUT", "PATCH", "DELETE"}:
+        if (request.path.startswith(("/api/v1/auth/", "/api/v1/library"))
+                or request.blueprint == 'artwork' or request.method in {"POST", "PUT", "PATCH", "DELETE"}):
             response.headers["Cache-Control"] = "no-store"
         if response.status_code == 401:
             response.headers["WWW-Authenticate"] = "Bearer"

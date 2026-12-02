@@ -3,6 +3,9 @@
 Projections explicitly allow public fields; password hashes, revision counters
 and seed ownership metadata are never returned.
 """
+from collections import Counter
+import re
+
 from flask import Blueprint, jsonify
 from .common import (APIError, database, literal_regex, object_id,
                      paginated, paging, query_arguments, resource, text)
@@ -56,6 +59,36 @@ def release(release_id):
     if not records:
         raise APIError(404, "RELEASE_NOT_FOUND", "Release not found.")
     return jsonify({"data": resource(records[0])})
+
+
+def track_profile(tracks):
+    """Aggregate only explicit A1/B1-style side codes and known positive durations."""
+    sides = Counter()
+    timed = 0
+    seconds = 0
+    for track in tracks:
+        position = track.get("position")
+        side = re.fullmatch(r"([A-Z]+)[1-9][0-9]*", position.strip()) if isinstance(position, str) else None
+        if side:
+            sides[side[1]] += 1
+        duration = track.get("duration_seconds")
+        if isinstance(duration, int) and not isinstance(duration, bool) and duration > 0:
+            seconds += duration
+            timed += 1
+    return {"track_count": len(tracks), "timed_tracks": timed,
+            "total_seconds": seconds if timed and timed == len(tracks) else None,
+            "sides": [{"side": side, "track_count": sides[side]} for side in sorted(sides, key=lambda side: (len(side), side))],
+            "unassigned_tracks": len(tracks) - sum(sides.values())}
+
+
+@catalogue.get("/releases/<release_id>/track-profile")
+def release_track_profile(release_id):
+    query_arguments(set())
+    rid = object_id(release_id, "release_id")
+    release = database().releases.find_one({"_id": rid}, {"_id": 0, "tracks.position": 1, "tracks.duration_seconds": 1})
+    if release is None:
+        raise APIError(404, "RELEASE_NOT_FOUND", "Release not found.")
+    return jsonify({"data": track_profile(release.get("tracks") or [])})
 
 
 @catalogue.get("/releases/<release_id>/tracks")

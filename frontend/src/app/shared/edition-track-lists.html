@@ -1,0 +1,64 @@
+<section class="track-rail" aria-label="Private playlists">
+  @let state = api.state();
+  @let row = list();
+  @let pending = pendingTrack();
+  @if (state?.kind === 'ready') {
+    @if (mode() === 'create' || mode() === 'rename') {
+      <form (submit)="$event.preventDefault(); saveName(name.value)">
+        <label class="form-label mb-1" for="rail-list-name">{{ mode() === 'create' ? 'New list name' : 'Rename list' }}</label>
+        <input #name id="rail-list-name" class="form-control form-control-sm" [value]="mode() === 'rename' ? row?.name : ''" maxlength="80" required [readOnly]="action.busy()">
+        <div class="track-rail-actions">
+          <button class="btn btn-sm btn-primary" type="submit" [disabled]="action.busy()">{{ mode() === 'create' ? 'Create list' : 'Save name' }}</button>
+          <button class="btn btn-sm btn-outline-secondary" type="button" [disabled]="action.busy()" (click)="changeMode('browse')">Cancel</button>
+        </div>
+      </form>
+    } @else if (mode() === 'delete' && row) {
+      <p class="rail-note">Delete this list? Tracks stay in the catalogue.</p>
+      <div class="track-rail-actions">
+        <button class="btn btn-sm btn-danger" type="button" [disabled]="action.busy()" (click)="removeList(row)">Confirm list deletion</button>
+        <button class="btn btn-sm btn-outline-secondary" type="button" [disabled]="action.busy()" (click)="changeMode('browse')">Keep list</button>
+      </div>
+    } @else {
+      @if (pending) { <p class="rail-note rail-ellipsis mb-1" [title]="pending.title || 'Untitled track'">Add: <strong>{{ pending.title || 'Untitled track' }}</strong></p> }
+      @if (row) {
+        <select #choices class="form-select form-select-sm" aria-label="Choose a track list" (change)="choose(choices.value)" [disabled]="action.busy()">
+          @for (item of rows(); track item.id) { <option [value]="item.id" [selected]="item.id === selected()">{{ item.name }}</option> }
+        </select>
+      }
+      <div class="track-rail-actions">
+        @if (pending) {
+          @if (row) {
+            <button class="btn btn-sm btn-primary" type="button" [disabled]="alreadyAdded(row) || action.busy()" (click)="add(row, pending)">{{ alreadyAdded(row) ? 'Already added' : 'Add track to list' }}</button>
+          }
+          <button class="btn btn-sm btn-outline-secondary" type="button" [disabled]="action.busy()" (click)="finishAdding.emit()">Cancel</button>
+        }
+        <button class="btn btn-sm btn-outline-secondary" type="button" [disabled]="action.busy()" (click)="changeMode('create')">New list</button>
+        @if (!pending && row) {
+          <button class="btn btn-sm btn-outline-secondary" type="button" [disabled]="action.busy()" (click)="changeMode('rename')">Rename</button>
+          <button class="btn btn-sm btn-outline-danger" type="button" [disabled]="action.busy()" (click)="changeMode('delete')">Delete list</button>
+        }
+      </div>
+      @if (!pending) {
+        <ul class="list-unstyled mb-0" aria-label="Playlist tracks">
+          @for (track of row?.tracks ?? []; track track.release_id + '/' + track.track_id) {
+            <li class="personal-rail-row">
+              <div class="library-entry">
+                @if (track.available) {
+                  <a [routerLink]="['/releases', track.release_id, 'tracks', track.track_id]">{{ track.title || 'Untitled track' }}</a>
+                  <small>{{ track.release_title || 'Untitled release' }}</small>
+                } @else { <span>Track unavailable</span> }
+              </div>
+              <button class="btn btn-sm btn-outline-secondary" type="button" [disabled]="action.busy()" [attr.aria-label]="'Remove track: ' + (track.title || 'Unavailable or untitled track')"
+                (click)="action.run(api.setTrack(row!.id, track.release_id, track.track_id, false), 'Track removed from list.')">Remove</button>
+            </li>
+          } @empty { <li class="rail-note mt-2">{{ row ? 'This list is empty. Use Add to list on a track.' : 'No track lists yet.' }}</li> }
+        </ul>
+      }
+    }
+  } @else if (state?.kind === 'error') {
+    <p class="rail-note" role="alert">{{ state?.message }}</p>
+    <button class="btn btn-sm btn-outline-secondary mt-2" type="button" (click)="api.reload()">Try again</button>
+  } @else { <p class="rail-note" role="status">Loading your lists…</p> }
+  @if (action.notice()) { <p class="small mt-2 mb-0" role="status">{{ action.notice() }}</p> }
+  @if (action.error()) { <p class="rail-note text-danger mt-1" role="alert">{{ action.error() }}</p> }
+</section>

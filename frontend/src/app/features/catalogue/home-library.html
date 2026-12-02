@@ -1,0 +1,95 @@
+<section class="home-library" aria-labelledby="home-library-heading">
+  <header>
+    <h2 id="home-library-heading">My Library</h2>
+    <button class="btn btn-sm btn-outline-secondary library-toggle" type="button" aria-controls="library-preview" [attr.aria-expanded]="expanded()" (click)="expanded.set(!expanded())">{{ expanded() ? 'Hide library' : 'Show library' }}</button>
+    <button #manage class="btn btn-sm btn-outline-secondary manage" type="button" [disabled]="!account()" (click)="showManager(manager, manage)">Manage<span class="visually-hidden"> library</span></button>
+  </header>
+  <div id="library-preview" [class.preview-expanded]="expanded()">
+      <div class="library-tabs preview-tabs" role="group" aria-label="Library preview">
+        <button class="btn btn-sm btn-outline-secondary" type="button" [attr.aria-pressed]="tab() === 'favorites'" (click)="switchTab('favorites')">Favorites</button>
+        <button class="btn btn-sm btn-outline-secondary" type="button" [attr.aria-pressed]="tab() === 'playlists'" (click)="switchTab('playlists')">Playlists</button>
+        <button class="btn btn-sm btn-outline-secondary" type="button" [attr.aria-pressed]="tab() === 'recent'" (click)="switchTab('recent')">Recently viewed</button>
+      </div>
+      <div class="preview-toolbar">
+        @if (tab() === 'playlists' && playlists().length) {
+          <select #list class="form-select form-select-sm" aria-label="Preview playlist" [value]="selected()" (change)="selected.set(list.value); resetPreviewScroll()">
+            @for (row of playlists(); track row.id) { <option [value]="row.id" [selected]="selected() === row.id">{{ row.name }} · {{ row.tracks.length }}</option> }
+          </select>
+        } @else {
+          <span>{{ tab() === 'recent' ? 'This browser session' : !account() ? 'Private · sign in to unlock' : tab() === 'favorites' ? 'Saved editions · newest first' : 'Private track lists' }}</span>
+        }
+      </div>
+      <div class="library-scroll" #previewScroll role="region" [attr.aria-label]="tab() === 'recent' ? 'Recently viewed editions' : tab() === 'favorites' ? 'Browse favorites' : 'Browse playlist tracks'" tabindex="0">
+      @if (tab() === 'recent') {
+        @if (recent().length) {
+          <ul class="preview-items list-unstyled mb-0">
+            @for (row of recent(); track row.id) {
+              <li><a [routerLink]="['/releases', row.id]" [title]="row.title" [state]="{ catalogueOrigin: { query: catalogueQuery(), row: row.id } }">{{ row.title }}</a><small class="recent-meta">{{ row.year ?? 'Year not listed' }} · {{ row.country || 'Market not listed' }}</small></li>
+            }
+          </ul>
+        } @else { <p class="library-empty"><strong>No recent editions yet</strong><span>Open a release to find it here again.</span></p> }
+      } @else if (!account()) {
+        <div class="library-empty guest-library">
+          <p class="mb-0"><strong>{{ tab() === 'favorites' ? 'Save your favorite editions' : 'Build private playlists' }}</strong><span>Sign in to unlock your library.</span></p>
+          <button #librarySignIn class="btn btn-sm btn-outline-secondary" type="button" aria-haspopup="dialog" (click)="prompt.open(librarySignIn)">Sign in</button>
+        </div>
+      } @else if (data(); as library) {
+      @if (tab() === 'favorites') {
+        <ul class="preview-items list-unstyled mb-0" aria-label="Favorite editions">
+          @for (row of library.favorites; track row.release_id) {
+            <li>
+              @if (row.available) { <a [routerLink]="['/releases', row.release_id]" [state]="{ catalogueOrigin: { query: catalogueQuery(), row: row.release_id } }">{{ row.title || 'Untitled release' }}</a> }
+              @else { <span>Edition unavailable</span> }
+            </li>
+          }
+        </ul>
+        @if (!library.favorites.length) { <p class="library-empty"><strong>No favorites yet</strong><span>Use the heart next to any edition to save it here.</span></p> }
+      } @else {
+        @if (playlists().length) {
+          <ul class="preview-items list-unstyled mb-0" aria-label="Playlist preview tracks">
+            @for (track of tracks(); track track.release_id + '/' + track.track_id) {
+              <li>
+                @if (track.available) { <a [routerLink]="['/releases', track.release_id, 'tracks', track.track_id]" [state]="{ catalogueOrigin: { query: catalogueQuery(), row: track.release_id } }">{{ track.title || 'Untitled track' }}</a> }
+                @else { <span>Track unavailable</span> }
+              </li>
+            }
+          </ul>
+          @if (!tracks().length) { <p class="library-empty"><strong>Playlist is empty</strong><span>Add tracks from any edition.</span></p> }
+        } @else { <p class="library-empty"><strong>No playlists yet</strong><span>Open Manage to create one.</span></p> }
+      }
+      } @else if (api.state()?.kind === 'error') {
+        <button class="btn btn-sm btn-outline-secondary mt-2" type="button" (click)="api.reload()">Retry loading library</button>
+      } @else { <p class="library-empty" role="status">Loading your library…</p> }
+      </div>
+  </div>
+</section>
+<app-archive-dialog #manager heading="My Library" data-full-mobile>
+  @if (manager.opened()) {
+    <div class="btn-group library-tabs manager-tabs" role="group" aria-label="Manage library">
+      <button type="button" class="btn btn-outline-secondary" [attr.aria-pressed]="managerTab() === 'favorites'" (click)="managerTab.set('favorites')">Favorites</button>
+      <button type="button" class="btn btn-outline-secondary" [attr.aria-pressed]="managerTab() === 'playlists'" (click)="managerTab.set('playlists')">Playlists</button>
+    </div>
+    @if (managerTab() === 'playlists') {
+      <app-edition-track-lists />
+    } @else if (data(); as library) {
+      <label class="form-label" for="library-query">Search saved editions</label>
+      <input #term class="form-control" id="library-query" type="search" maxlength="120" placeholder="Title or artist" [value]="query()" (input)="query.set(term.value)">
+      <ul class="list-unstyled mt-2 mb-0" aria-label="Saved editions">
+        @for (row of filtered(); track row.release_id) {
+          <li class="personal-rail-row">
+            <div class="library-entry">
+              @if (row.available) { <a [routerLink]="['/releases', row.release_id]" [state]="{ catalogueOrigin: { query: catalogueQuery(), row: row.release_id } }">{{ row.title || 'Untitled release' }}</a> }
+              @else { <span>Edition unavailable</span> }
+              <small>@for (artist of row.artists; track $index) { {{ artist.name }}{{ $last ? '' : ', ' }} } @if (row.year) { · {{ row.year }} }</small>
+            </div>
+            <button class="btn btn-sm btn-outline-secondary" type="button" [disabled]="action.busy()" [attr.aria-label]="'Remove favorite: ' + (row.title || 'Unavailable or untitled edition')" (click)="action.run(api.setFavorite(row.release_id, false), 'Edition removed.')">Remove</button>
+          </li>
+        } @empty { <li class="small text-secondary">{{ library.favorites.length ? 'No saved editions match your search.' : 'No favorites yet.' }}</li> }
+      </ul>
+      @if (action.notice()) { <p class="small mt-2 mb-0" role="status">{{ action.notice() }}</p> }
+      @if (action.error()) { <p class="small text-danger mt-2 mb-0" role="alert">{{ action.error() }}</p> }
+    } @else if (api.state()?.kind === 'error') {
+      <button class="btn btn-outline-secondary" type="button" (click)="api.reload()">Retry loading library</button>
+    } @else { <p role="status">Loading your library…</p> }
+  }
+</app-archive-dialog>

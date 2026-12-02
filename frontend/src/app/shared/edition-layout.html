@@ -1,0 +1,99 @@
+@let edition = release();
+<div #centre class="edition-main detail-layout" role="region" aria-label="Edition content" tabindex="0">
+  <ng-content select="[edition-intro]" />
+  <nav class="edition-jump" aria-label="Quick edition navigation">
+    <button type="button" class="btn btn-sm btn-outline-secondary" (click)="jump(mode() === 'release' ? 'tracks-heading' : 'discussion-heading')">{{ mode() === 'release' ? 'Tracks' : 'Discussion' }}</button>
+    <button type="button" class="btn btn-sm btn-outline-secondary" (click)="jumpToReferences()">Resources</button>
+    <button type="button" class="btn btn-sm btn-outline-secondary" (click)="focusSection(discoveryTitle())">Related editions</button>
+  </nav>
+  <ng-content />
+</div>
+<aside class="edition-rail edition-rail-left" aria-labelledby="edition-file-heading">
+  <div class="edition-rail-intro">
+    <h2 id="edition-file-heading">Edition file</h2>
+    <p class="edition-file-title"><a [routerLink]="['/releases', edition.id]" [state]="navigationState()">{{ edition.title || 'Untitled release' }}</a></p>
+    <p class="edition-file-artist">{{ artists(edition) }}</p>
+    <nav class="edition-index" aria-label="Edition sections">
+      @if (sectionAway()) {
+        <button class="edition-section-row" type="button" (click)="returnToContext()"><small>01</small> {{ sectionAction() }} <span aria-hidden="true">{{ sectionAhead() ? '↓' : '↑' }}</span></button>
+      } @else {
+        <div class="edition-section-row" aria-current="location"><small>01</small> {{ sectionLabel() }} <span aria-hidden="true">•</span></div>
+      }
+    </nav>
+    <app-edition-track-index [releaseId]="edition.id" [total]="edition.track_count"
+      [currentTrack]="currentTrack()" [inDiscussion]="mode() === 'discussion'" [page]="trackPage()" [firstTrackPage]="firstTrackPage()" [navigationState]="navigationState()" />
+  </div>
+  <app-edition-archive-context [edition]="edition" />
+  <section class="edition-archive-record" aria-labelledby="edition-record-title">
+    <h3 class="rail-label" id="edition-record-title">Archive record</h3>
+    <dl>
+      <div><dt>Source</dt><dd>
+        @if (edition.discogs_release_id; as sourceId) {
+          <a class="edition-source-link" [href]="'https://www.discogs.com/release/' + sourceId" target="_blank" rel="noopener noreferrer">
+            <span>Discogs</span><span>#{{ sourceId }} <span aria-hidden="true">↗</span></span>
+          </a>
+        } @else { Side A catalogue }
+      </dd></div>
+      <div><dt>Release date</dt><dd>
+        @if (archiveDate(); as date) {
+          {{ date.value }} @if (date.precision) { <small>{{ date.precision }}</small> }
+        } @else { Not listed }
+      </dd></div>
+    </dl>
+  </section>
+  <section class="edition-pressing" aria-labelledby="edition-pressing-title">
+      <h3 class="rail-label" id="edition-pressing-title">Pressing details</h3>
+      <dl>
+        <div><dt>Format</dt><dd>
+          @for (format of edition.formats; track $index) {
+            <span>{{ format.name }}{{ format.quantity ? ' × ' + format.quantity : '' }}{{ format.descriptions?.length ? ' · ' + format.descriptions?.join(', ') : '' }}{{ format.text ? ' · ' + format.text : '' }}</span>
+          } @empty { Not listed }
+        </dd></div>
+        <div><dt>Label / catalogue no.</dt><dd>
+          @for (label of edition.labels; track $index) {
+            <span>{{ label.name }}{{ label.catalogue_number ? ' · ' + label.catalogue_number : '' }}</span>
+          } @empty { Not listed }
+        </dd></div>
+      </dl>
+  </section>
+  <div class="edition-file-bottom">
+    <app-edition-track-profile class="edition-file-footer" [releaseId]="edition.id" [year]="edition.year" [trackCount]="edition.track_count" />
+  </div>
+</aside>
+<aside class="edition-rail edition-rail-right" aria-labelledby="edition-explore-heading">
+  <h2 id="edition-explore-heading" class="visually-hidden">Explore this pressing</h2>
+  <div class="edition-market-card">
+    <app-release-market-map [market]="edition.country" [pressing]="pressing(edition)" [summaryOnly]="true" (overviewRequested)="marketMap.open($event)" />
+    <div class="edition-resource-actions" aria-label="Edition actions" role="group">
+      <app-favorite-edition [releaseId]="edition.id" [tile]="true" />
+      <button class="btn btn-sm btn-outline-secondary" type="button" (click)="references.open()">References</button>
+      <a class="btn btn-sm btn-outline-secondary" routerLink="/record-shops" [queryParams]="{ edition: edition.id }" [state]="{ ...navigationState(), shopReturnTrack: currentTrack()?.id }">Find record shops</a>
+      <app-market-tools />
+    </div>
+    @if (edition.country) {
+      <a class="edition-market-link" routerLink="/releases" [queryParams]="{ country: edition.country }">Browse this market <span aria-hidden="true">↗</span></a>
+    }
+  </div>
+  <div #discovery class="edition-discovery">
+    @let market = edition.country;
+    <div class="edition-discovery-body" [class.has-archive-market]="market && market.trim().length && market.length <= 120">
+      <app-edition-explore [release]="edition" [navigationState]="navigationState()" />
+      @if (market && market.trim().length && market.length <= 120) {
+        <app-edition-market-stats [country]="market" />
+      }
+    </div>
+  </div>
+</aside>
+<app-archive-dialog #references heading="References">
+  @if (references.opened()) { <app-edition-reference [edition]="edition" [withPressings]="true" [navigationState]="navigationState()" /> }
+</app-archive-dialog>
+<app-archive-dialog #marketMap heading="Release market map">
+  @if (marketMap.opened()) { <app-release-market-map [market]="edition.country" [openMap]="true" /> }
+</app-archive-dialog>
+@if (account()) {
+  <app-archive-dialog #playlist heading="Add to playlist">
+    @if (playlist.opened()) {
+      <app-edition-track-lists [releaseId]="edition.id" [pendingTrack]="pendingTrack()" (finishAdding)="playlist.close()" />
+    }
+  </app-archive-dialog>
+}

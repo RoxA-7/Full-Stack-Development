@@ -1,0 +1,70 @@
+<section class="edition-references" aria-label="External resources">
+  <div class="reference-heading">
+    <h3>External resources</h3>
+    @if (withPressings()) {
+      <app-wikipedia-search [initialTerm]="(edition().title || '') + ' ' + (edition().artists[0]?.name || '')" />
+    }
+  </div>
+  @if (edition().discogs_release_id; as id) {
+    <a class="reference-row" [href]="'https://www.discogs.com/release/' + id" target="_blank" rel="noopener noreferrer"><span><small>Discogs · Pressing record</small><strong>Original edition #{{ id }}</strong></span><span aria-hidden="true">↗</span></a>
+    @if (album$ | async; as album) {
+      @switch (album.kind) {
+        @case ('loading') { <p class="reference-note" role="status">Checking Apple Music…</p> }
+        @case ('error') { <p class="reference-note">Apple Music is unavailable right now.</p> }
+        @case ('ready') {
+          @if (album.result; as match) {
+            <a class="reference-row" [href]="match.url" target="_blank" rel="noopener noreferrer"><span><small>Apple Music · Digital album</small><strong>{{ match.title }}</strong></span><span aria-hidden="true">↗</span></a>
+          } @else { <p class="reference-note">No exact Apple Music album match.</p> }
+        }
+      }
+    }
+    @if (artistPage$ | async; as article) {
+      @switch (article.kind) {
+        @case ('loading') { <p class="reference-note" role="status">Checking Wikipedia…</p> }
+        @case ('error') { <p class="reference-note">Wikipedia is unavailable right now.</p> }
+        @case ('ready') {
+          @if (article.result; as match) {
+            <a class="reference-row" [href]="match.url" title="Same-name article; artist identity is not independently verified" target="_blank" rel="noopener noreferrer"><span><small>Wikipedia · Artist background</small><strong>{{ match.title }}</strong></span><span aria-hidden="true">↗</span></a>
+          } @else { <p class="reference-note">No exact Wikipedia article match.</p> }
+        }
+      }
+    }
+  } @else { <p class="reference-note">Automatic external links are only available for editions with a Discogs source.</p> }
+</section>
+@if (withPressings()) {
+  <section class="pressing-references" aria-labelledby="pressing-references-heading">
+    <h3 id="pressing-references-heading">Other editions</h3>
+    @if (pressings$ | async; as state) {
+      @switch (state.kind) {
+        @case ('loading') { <p class="reference-note" role="status">Checking the catalogue…</p> }
+        @case ('error') { <p class="reference-note">Edition comparison is unavailable right now.</p> }
+        @case ('ready') {
+          @for (pressing of state.result; track pressing.id) {
+            @let details = format(pressing.formats);
+            <div class="pressing-entry">
+              <a class="reference-row pressing-row" [routerLink]="['/releases', pressing.id]" [state]="navigationState()" [title]="pressingLabel(pressing)">
+                <span><small>{{ pressing.country || 'Market not listed' }} · {{ pressing.year ?? 'Undated' }}{{ details ? ' · ' + details : '' }}</small><strong>{{ pressingLabel(pressing) }}</strong></span>
+                <span aria-hidden="true">↗</span>
+              </a>
+              <button #compareTrigger class="btn btn-sm btn-outline-secondary compare-button" type="button" aria-haspopup="dialog" [attr.aria-label]="'Compare with ' + pressingLabel(pressing)" (click)="compared.set(pressing); comparisonDialog.open(compareTrigger)">Compare</button>
+            </div>
+          } @empty { <p class="reference-note">No other title and lead-artist match in this lookup.</p> }
+        }
+      }
+    }
+  </section>
+  <app-archive-dialog #comparisonDialog heading="Compare pressings" eyebrow="Edition file / Side by side" data-inset (dismissed)="compared.set(null)">
+    @if (compared(); as other) {
+      <p class="comparison-title">{{ edition().title || 'Untitled release' }}</p>
+      <table class="comparison-table">
+        <thead><tr><th scope="col">Field</th><th scope="col">Current edition</th><th scope="col">Selected edition</th></tr></thead>
+        <tbody>
+          @for (field of comparison(); track field.label) {
+            <tr [class.differs]="field.differs"><th scope="row">{{ field.label }}</th><td>{{ field.current }}</td><td>{{ field.other }}</td></tr>
+          }
+        </tbody>
+      </table>
+      <a class="comparison-open" [routerLink]="['/releases', other.id]" [state]="navigationState()" (click)="comparisonDialog.close()">Open selected edition <span aria-hidden="true">↗</span></a>
+    }
+  </app-archive-dialog>
+}

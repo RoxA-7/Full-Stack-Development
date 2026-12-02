@@ -1,0 +1,18 @@
+:host { display: block; }
+.market-section { border-top: 1px solid var(--ink); padding-top: .7rem; }
+h3 { font: 720 .72rem/1.35 var(--mono); letter-spacing: .07em; text-transform: uppercase; margin: 0 0 .35rem; }
+.market-label-row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .15rem .5rem; margin-bottom: .35rem; }
+.market-label, .pressing-country { display: flex; align-items: center; gap: .42rem; }
+.market-label { font: 700 1.37rem/1.17 var(--serif); margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.market-map-link { border: 0; background: transparent; padding: 0; color: var(--accent-dark); font-size: .75rem; font-weight: 680; text-decoration: underline; text-underline-offset: .15em; }
+.market-note, .market-credit { font-size: .73rem; color: var(--muted); margin: .4rem 0 0; }
+.market-credit a, .pressing-origin a { color: var(--accent-dark); }
+.pressing-origin { margin-top: .55rem; padding-top: .45rem; border-top: 1px solid var(--line); }
+.pressing-origin h3 { margin-bottom: .14rem; }
+.pressing-country { margin: 0; font-size: .83rem; }
+.pressing-origin .market-note { margin-top: .14rem; }
+.market-frame { position: relative; min-height: var(--market-height, 165px); margin-top: .6rem; border: 1px solid var(--line); background: #eee4d2; }
+.market-canvas { position: absolute; inset: 0; overflow: hidden; }
+.market-dialog-frame { min-height: clamp(175px, 48dvh, 460px); }
+.market-frame.market-unavailable { min-height: 0; }
+.market-message { position: relative; margin: 0; padding: .6rem; font-size: .8rem; background: var(--panel); }

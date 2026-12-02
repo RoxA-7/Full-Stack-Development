@@ -1,0 +1,42 @@
+<section class="market-section" aria-label="Release market">
+  <h3>Release market</h3>
+  <div class="market-label-row">
+    <p class="market-label">
+      @if (flagCode(label()); as code) { <app-country-flag [code]="code" [label]="label()!" /> }
+      <span>{{ label() || 'Not listed' }}</span>
+    </p>
+    @if (summaryOnly() && bounds()) {
+      <button #overview type="button" class="market-map-link" aria-label="View market map" aria-haspopup="dialog" (click)="overviewRequested.emit(overview)">View map <span aria-hidden="true">↗</span></button>
+    }
+  </div>
+  @if (bounds() && !summaryOnly()) {
+    @if (!openMap()) {
+      <button class="btn btn-sm btn-outline-secondary" type="button" [attr.aria-expanded]="showing()" (click)="toggle()">{{ showing() ? 'Hide map' : 'View market map' }}</button>
+    }
+    @if (showing()) {
+      <div class="market-frame" [class.market-dialog-frame]="openMap()" [class.market-unavailable]="state() === 'unavailable'">
+        <div #canvas class="market-canvas" [attr.role]="state() === 'ready' ? 'img' : null" [attr.aria-label]="(continental() ? 'Continental overview of ' : 'Country-level overview of ') + label()" [attr.aria-hidden]="state() === 'ready' ? null : 'true'"></div>
+        @if (state() === 'loading') { <p class="market-message" role="status">Loading market map…</p> }
+        @if (state() === 'unavailable') { <p class="market-message" role="status">Map unavailable. The original market is listed above.</p> }
+      </div>
+      @if (state() === 'ready') {
+        <p class="market-credit"><a href="https://openfreemap.org/" target="_blank" rel="noopener noreferrer">OpenFreeMap</a> · <a href="https://openmaptiles.org/" target="_blank" rel="noopener noreferrer">© OpenMapTiles</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a></p>
+      }
+    }
+  } @else if (label() && !bounds()) {
+    <p class="market-note">Original market label; no single geographic overview is assigned.</p>
+  }
+  <p class="market-note">{{ continental() && showing() ? 'Geographic overview only; it does not show distribution coverage.' : 'Distribution market, not manufacture location.' }}</p>
+</section>
+@if (pressing() !== undefined) {
+  <section class="pressing-origin" aria-label="Pressed in">
+    <h3>Pressed in</h3>
+    @if (pressing(); as location) {
+      <p class="pressing-country">
+        @if (flagCode(location.country); as code) { <app-country-flag [code]="code" [label]="location.country" /> }
+        <strong>{{ location.country }}</strong>
+      </p>
+      <p class="market-note"><a [href]="location.evidenceUrl" target="_blank" rel="noopener noreferrer" [attr.aria-label]="'Pressing source: ' + location.plant">{{ location.plant }} <span aria-hidden="true">↗</span></a></p>
+    } @else { <p class="market-note">Not documented</p> }
+  </section>
+}

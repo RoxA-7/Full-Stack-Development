@@ -1,0 +1,11 @@
+{
+  "tsconfig": "tsconfig.app.json",
+  "output": "documentation",
+  "name": "Side A | COM661 CW2",
+  "theme": "material",
+  "includes": "guide",
+  "includesName": "Application guide",
+  "disablePrivate": true,
+  "disableProtected": true,
+  "disableConstructors": true
+}

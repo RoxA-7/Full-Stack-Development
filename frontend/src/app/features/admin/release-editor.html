@@ -1,0 +1,89 @@
+<div class="container app-container detail-layout">
+  <a class="breadcrumb-link" [routerLink]="id ? ['/releases', id] : ['/releases']">← Cancel and go back</a>
+  <header class="panel detail-heading mb-3">
+    <p class="eyebrow">Catalogue administration</p>
+    <h1>{{ id ? 'Edit release' : 'Add release' }}</h1>
+    <p class="mb-0">{{ id ? 'Replace the catalogue metadata without changing the source ID, tracks or comments.' : 'Create a new vinyl edition. Add its tracks once it is in the catalogue.' }}</p>
+    @if (title()) { <p class="mb-0 mt-2 text-secondary">Current title: {{ title() }}</p> }
+  </header>
+  @if (loading()) { <p class="panel" role="status">Loading release metadata…</p> }
+  @else if (loadError()) {
+    <div class="panel" role="alert"><p>{{ loadError() }}</p><button type="button" class="btn btn-outline-secondary" (click)="retry()">Try again</button></div>
+  } @else {
+    @if (!isAdmin()) { <p class="panel" role="alert">Your administrator session is no longer active. Sign in before saving.</p> }
+    <form [formGroup]="form" (ngSubmit)="save()" novalidate>
+      <fieldset [disabled]="busy() || !isAdmin()">
+        <section class="panel mb-3" aria-labelledby="release-basics">
+          <h2 id="release-basics" class="h4">Release details</h2>
+          <div class="row g-3">
+            <div class="col-12"><label for="release-title" class="form-label">Release title (required)</label><input id="release-title" class="form-control" formControlName="title" maxlength="500" required>
+              @if (form.controls.title.touched && form.controls.title.invalid) { <p class="small text-danger mb-0">Enter a nonblank release title.</p> }
+            </div>
+            <div class="col-md-4"><label for="release-year" class="form-label">Release year</label><input id="release-year" class="form-control" formControlName="year" inputmode="numeric" maxlength="4" placeholder="e.g. 1984"></div>
+            <div class="col-md-4"><label for="release-date" class="form-label">Release date</label><input id="release-date" class="form-control" formControlName="released" maxlength="10" placeholder="YYYY, YYYY-MM or YYYY-MM-DD"></div>
+            <div class="col-md-4"><label for="release-country" class="form-label">Country</label><input id="release-country" class="form-control" formControlName="country" maxlength="120"></div>
+            @if (form.touched && (form.hasError('invalidYear') || form.hasError('invalidDate') || form.hasError('yearMismatch'))) {
+              <p class="small text-danger mb-0">Enter a valid date from 1800 to 2100. If both fields are present, their years must agree.</p>
+            }
+            <div class="col-md-6"><label for="release-genres" class="form-label">Genres (one per line)</label><textarea id="release-genres" class="form-control" rows="3" formControlName="genres"></textarea>
+              @if (form.controls.genres.touched && form.controls.genres.invalid) { <p class="small text-danger mb-0">Use up to 50 unique entries, each up to 120 characters.</p> }
+            </div>
+            <div class="col-md-6"><label for="release-styles" class="form-label">Styles (one per line)</label><textarea id="release-styles" class="form-control" rows="3" formControlName="styles"></textarea>
+              @if (form.controls.styles.touched && form.controls.styles.invalid) { <p class="small text-danger mb-0">Use up to 50 unique entries, each up to 120 characters.</p> }
+            </div>
+          </div>
+        </section>
+        <section class="panel mb-3" formArrayName="artists" aria-labelledby="editor-artists">
+          <h2 id="editor-artists" class="h4">Artists</h2>
+          @for (row of form.controls.artists.controls; track row; let i = $index) {
+            <div class="editor-row mb-2" [formGroupName]="i">
+              <label [for]="'artist-' + i" class="form-label">Artist {{ i + 1 }} name (required)</label>
+              <div class="d-flex flex-wrap gap-2"><input [id]="'artist-' + i" class="form-control flex-grow-1 w-auto" formControlName="name" maxlength="200" required>
+                @if (form.controls.artists.length > 1) { <button type="button" class="btn btn-sm btn-outline-danger" (click)="form.controls.artists.removeAt(i)">Remove artist {{ i + 1 }}</button> }
+              </div>
+              @if (row.controls.name.touched && row.controls.name.invalid) { <p class="small text-danger mb-0">Enter a nonblank artist name.</p> }
+            </div>
+          }
+          <button type="button" class="btn btn-outline-secondary" [disabled]="form.controls.artists.length >= 20" (click)="addArtist()">Add artist</button>
+        </section>
+        <section class="panel mb-3" formArrayName="formats" aria-labelledby="editor-formats">
+          <h2 id="editor-formats" class="h4">Vinyl formats</h2>
+          @for (row of form.controls.formats.controls; track row; let i = $index) {
+            <div class="editor-row mb-2" [formGroupName]="i">
+              <p class="fw-semibold mb-2">Vinyl format {{ i + 1 }}</p>
+              <div class="row g-2">
+                <div class="col-md-3"><label [for]="'quantity-' + i" class="form-label">Quantity</label><input [id]="'quantity-' + i" class="form-control" formControlName="quantity" inputmode="numeric" maxlength="3">
+                  @if (row.controls.quantity.touched && row.controls.quantity.invalid) { <p class="small text-danger mb-0">Enter 1–100 or leave blank.</p> }
+                </div>
+                <div class="col-md-5"><label [for]="'format-description-' + i" class="form-label">Descriptions (one per line)</label><textarea [id]="'format-description-' + i" class="form-control" formControlName="descriptions" rows="2"></textarea>
+                  @if (row.controls.descriptions.touched && row.controls.descriptions.invalid) { <p class="small text-danger mb-0">Use up to 20 unique entries of 120 characters or fewer.</p> }
+                </div>
+                <div class="col-md-4"><label [for]="'format-text-' + i" class="form-label">Format note</label><input [id]="'format-text-' + i" class="form-control" formControlName="text" maxlength="200"></div>
+              </div>
+              @if (form.controls.formats.length > 1) { <button type="button" class="btn btn-sm btn-outline-danger mt-2" (click)="form.controls.formats.removeAt(i)">Remove format {{ i + 1 }}</button> }
+            </div>
+          }
+          <button type="button" class="btn btn-outline-secondary" [disabled]="form.controls.formats.length >= 10" (click)="addFormat()">Add vinyl format</button>
+        </section>
+        <section class="panel mb-3" formArrayName="labels" aria-labelledby="editor-labels">
+          <h2 id="editor-labels" class="h4">Record labels</h2>
+          @for (row of form.controls.labels.controls; track row; let i = $index) {
+            <div class="editor-row mb-2" [formGroupName]="i">
+              <div class="row g-2">
+                <div class="col-md-6"><label [for]="'label-' + i" class="form-label">Label {{ i + 1 }} name (required)</label><input [id]="'label-' + i" class="form-control" formControlName="name" maxlength="200" required>
+                  @if (row.controls.name.touched && row.controls.name.invalid) { <p class="small text-danger mb-0">Enter a nonblank label name or remove the row.</p> }
+                </div>
+                <div class="col-md-6"><label [for]="'catalogue-' + i" class="form-label">Catalogue number</label><input [id]="'catalogue-' + i" class="form-control" formControlName="number" maxlength="200"></div>
+              </div>
+              <button type="button" class="btn btn-sm btn-outline-danger mt-2" (click)="form.controls.labels.removeAt(i)">Remove label {{ i + 1 }}</button>
+            </div>
+          } @empty { <p class="text-secondary">No labels added.</p> }
+          <button type="button" class="btn btn-outline-secondary" [disabled]="form.controls.labels.length >= 50" (click)="addLabel()">Add label</button>
+        </section>
+        @if (attempted() && form.invalid) { <p class="text-danger" role="alert">Check the highlighted metadata fields before saving.</p> }
+        @if (error()) { <p class="text-danger" role="alert">{{ error() }}</p> }
+        <button class="btn btn-primary" type="submit" [disabled]="busy() || !isAdmin()">{{ busy() ? 'Saving…' : id ? 'Save release' : 'Create release' }}</button>
+      </fieldset>
+    </form>
+  }
+</div>

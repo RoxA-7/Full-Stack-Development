@@ -1,0 +1,19 @@
+<p class="eyebrow">Your Side A account</p>
+<p class="small text-secondary">{{ registering() ? 'Save editions, make playlists and join track discussions.' : 'Access your library and join track discussions.' }}</p>
+<form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+  <fieldset [disabled]="busy()">
+    <label for="account-name" class="form-label">Username</label>
+    <input #username id="account-name" class="form-control" formControlName="username" autocomplete="username" maxlength="32" [attr.aria-describedby]="registering() ? 'username-hint' : null">
+    @if (registering()) { <p id="username-hint" class="form-text mb-0">3–32 letters, digits or underscores, starting with a letter.</p> }
+    @if (form.controls.username.touched && form.controls.username.invalid) { <p class="small text-danger mb-0">Enter a valid username.</p> }
+    <label for="account-password" class="form-label mt-3">Password</label>
+    <input id="account-password" class="form-control" type="password" formControlName="password" [attr.autocomplete]="registering() ? 'new-password' : 'current-password'">
+    @if (form.controls.password.touched && form.controls.password.invalid) { <p class="small text-danger mb-0">Enter a password within 72 UTF-8 bytes.</p> }
+    <button class="btn btn-primary w-100 mt-3" type="submit">{{ busy() ? 'Please wait…' : registering() ? 'Create account' : 'Sign in' }}</button>
+  </fieldset>
+</form>
+@if (error()) { <p class="text-danger mt-2 mb-0" role="alert">{{ error() }}</p> }
+<p class="mt-3 mb-0 pt-3 border-top small">
+  {{ registering() ? 'Already registered?' : 'New to Side A?' }}
+  <button class="btn btn-link account-switch p-0 align-baseline" type="button" [disabled]="busy()" (click)="changeMode()">{{ registering() ? 'Sign in' : 'Create an account' }}</button>
+</p>

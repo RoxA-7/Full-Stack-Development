@@ -1,0 +1,134 @@
+<div class="shop-finder">
+  <a class="breadcrumb-link" [routerLink]="back" [queryParams]="back.length === 1 ? origin?.query : null" [state]="{ catalogueOrigin: origin }">← {{ back.length === 1 ? 'Back to catalogue' : back.length === 2 ? 'Back to edition' : 'Back to discussion' }}</a>
+  <header class="finder-heading">
+    <div>
+      <p class="eyebrow">SIDE A / FIELD GUIDE</p>
+      <h1>Find record shops</h1>
+      <p>Find a place to dig for records, wherever you’re headed.</p>
+    </div>
+    <div class="finder-stamp" aria-hidden="true"><span>SA</span><div>THE VINYL ARCHIVE<small>RECORD SHOP INDEX</small></div></div>
+  </header>
+  <div class="finder-search">
+    <form (submit)="$event.preventDefault(); search()">
+      <label for="shop-city" class="form-label">City name</label>
+      <div class="input-group">
+        <input #searchTerm id="shop-city" class="form-control" type="search" maxlength="80" autocomplete="off" placeholder="e.g. London" [value]="term()" (input)="editCity(searchTerm.value)">
+        <button class="btn btn-outline-secondary" type="submit" [disabled]="!validTerm(term()) || cities.state()?.kind === 'loading'">Search cities</button>
+      </div>
+    </form>
+    @if (cities.state(); as results) {
+      @switch (results.kind) {
+        @case ('loading') { <p role="status">Searching cities…</p> }
+        @case ('error') { <p role="status">City search is unavailable. Try again.</p> }
+        @case ('ready') {
+          @if (results.result.length) {
+            <form (submit)="$event.preventDefault(); findShops()">
+              <label for="shop-city-choice" class="form-label">Matching cities</label>
+              <div class="input-group">
+                <select #choice class="form-select" id="shop-city-choice" [value]="city()?.id ?? ''" (change)="chooseCity(choice.value)">
+                  <option value="">Choose a city</option>
+                  @for (item of results.result; track item.id) { <option [value]="item.id">{{ cityLabel(item) }}</option> }
+                </select>
+                <button class="btn btn-primary" type="submit" [disabled]="!city() || shops.state()?.kind === 'loading'">Find shops</button>
+              </div>
+            </form>
+          } @else { <p role="status">No cities found. Try another spelling.</p> }
+        }
+      }
+    } @else {
+      <div class="city-shortcuts">
+        <span class="form-label">Try a city</span>
+        <div class="city-chips" role="group" aria-label="Example cities">
+          @for (example of suggestedCities; track example) {
+            <button class="btn btn-sm btn-outline-secondary" type="button" (click)="editCity(example); search()">{{ example }}</button>
+          }
+        </div>
+      </div>
+    }
+  </div>
+  @if (city(); as place) {
+    <div class="btn-group finder-tabs" role="group" aria-label="Shop view">
+      <button class="btn btn-outline-secondary" type="button" [attr.aria-pressed]="view() === 'map'" (click)="showView('map')">Map</button>
+      <button class="btn btn-outline-secondary" type="button" [attr.aria-pressed]="view() === 'list'" (click)="showView('list')">Shops@if (visibleShops().length) { · {{ visibleShops().length }} }</button>
+    </div>
+    <div class="finder-grid" [attr.data-view]="view()">
+      <section class="finder-map" aria-label="Shop locations">
+        <app-record-shop-map [city]="place" [shops]="visibleShops()" [selected]="selected()" [focusRequest]="focusRequest()" (shopChosen)="revealShop($event)" />
+        <a class="small d-inline-block mt-2" [href]="mapSearch(place)" target="_blank" rel="noopener noreferrer">Open city in OpenStreetMap ↗</a>
+      </section>
+      <section class="finder-list" aria-labelledby="shop-results-heading">
+        <h2 id="shop-results-heading">Record shops</h2>
+        <div class="small text-secondary" aria-live="polite">
+          @if (shops.state(); as result) {
+            @switch (result.kind) {
+              @case ('loading') { <p>Looking for music shops…</p> }
+              @case ('error') { <p>Live shop listings could not be loaded. Retry Find shops or explore the city map.</p> }
+              @case ('ready') {
+                @if (result.result[0]?.reference) { <p>{{ result.result.length }} documented shops. This is a limited list, not live shop data.</p> }
+                @else if (result.result.length) { <p>{{ result.result.length }} {{ result.result.length === 1 ? 'shop' : 'shops' }} within 8 km of the city centre.</p> }
+                @else { <p>No recorded-music shops were found nearby.</p> }
+              }
+            }
+          } @else { <p>Select Find shops to load locations and check the weather at shops you choose.</p> }
+        </div>
+        @if (visibleShops().length) {
+          <ul #shopList class="shop-results list-unstyled mb-0" aria-label="Recorded-music shops">
+            @for (shop of visibleShops(); track shop.id; let i = $index) {
+              @let open = openWeather().has(shop.id);
+              <li class="shop-row" [class.shop-selected]="selected() === shop.id" tabindex="-1" [attr.data-shop-id]="shop.id">
+                <div class="shop-identity">
+                  <span class="shop-number" aria-hidden="true">{{ i + 1 }}</span>
+                  <div><h3>{{ shop.name }}</h3><p>{{ shop.reference ? 'Documented record shop' : shop.vinylListed ? 'Vinyl tagged' : 'Music shop · vinyl not confirmed' }}</p></div>
+                </div>
+                <div class="shop-actions" role="group" [attr.aria-label]="'Actions for ' + shop.name">
+                  <button class="btn btn-sm btn-outline-secondary" [attr.aria-label]="'Locate on map: ' + shop.name" type="button" (click)="locate(shop)">Locate</button>
+                  @if (shop.reference; as site) { <a class="btn btn-sm btn-outline-secondary" [href]="site" target="_blank" rel="noopener noreferrer">Website ↗</a> }
+                  @else { <a class="btn btn-sm btn-outline-secondary" [href]="shop.mapUrl" [attr.aria-label]="'View map location: ' + shop.name" target="_blank" rel="noopener noreferrer">OSM ↗</a> }
+                  <button class="btn btn-sm btn-outline-secondary" type="button" [attr.aria-expanded]="open" [attr.aria-label]="(open ? 'Hide weather at ' : 'Weather at ') + shop.name" (click)="toggleWeather(shop)">{{ open ? 'Hide weather' : 'Weather' }}</button>
+                </div>
+                @if (open) {
+                  <div class="shop-weather" [attr.aria-label]="'Current weather at ' + shop.name" role="region">
+                    @if (weather().get(shop.id); as forecast) {
+                      @switch (forecast.kind) {
+                        @case ('loading') { <p role="status">Loading current weather…</p> }
+                        @case ('error') { <p role="status">Weather unavailable.</p><button type="button" class="btn btn-sm btn-outline-secondary" (click)="loadWeather(shop)">Retry weather</button> }
+                        @case ('ready') {
+                          @if (forecast.result; as now) {
+                            <p class="weather-summary" role="status"><strong>{{ now.temperature | number:'1.0-1' }} °C</strong> · {{ condition(now.code) }}</p>
+                            <dl class="weather-facts">
+                              <div><dt>Feels like</dt><dd>{{ now.feelsLike == null ? '—' : (now.feelsLike | number:'1.0-1') + ' °C' }}</dd></div>
+                              <div><dt>Precipitation</dt><dd>{{ now.precipitation == null ? '—' : (now.precipitation | number:'1.0-1') + ' mm' }}</dd></div>
+                              <div><dt>Wind</dt><dd>{{ now.wind == null ? '—' : (now.wind | number:'1.0-1') + ' km/h' }}</dd></div>
+                            </dl>
+                            <small>Modelled conditions · {{ now.time.replace('T', ' ') }} {{ now.zone }}</small>
+                          } @else { <p role="status">No current weather returned.</p><button type="button" class="btn btn-sm btn-outline-secondary" (click)="loadWeather(shop)">Retry weather</button> }
+                        }
+                      }
+                    }
+                  </div>
+                }
+              </li>
+            }
+          </ul>
+        }
+      </section>
+    </div>
+  } @else {
+    <div class="finder-grid finder-waiting">
+      <figure class="finder-map map-preview">
+        <figcaption><strong>City map</strong><span>Illustration · not live data</span></figcaption>
+        <img src="shop-field-guide.svg" width="800" height="410" alt="">
+      </figure>
+      <section class="finder-list finder-start" aria-labelledby="finder-start-heading">
+        <span class="eyebrow">HOW TO EXPLORE</span>
+        <h2 id="finder-start-heading">Start with a city</h2>
+        <ol class="finder-steps list-unstyled mb-0">
+          <li><span aria-hidden="true">01</span><div><strong>Pick a city</strong><p>Choose the right match from the search results.</p></div></li>
+          <li><span aria-hidden="true">02</span><div><strong>Find nearby shops</strong><p>Use the map or browse the numbered list.</p></div></li>
+          <li><span aria-hidden="true">03</span><div><strong>Compare the weather</strong><p>Open weather for as many shops as you like.</p></div></li>
+        </ol>
+      </section>
+    </div>
+  }
+  <p class="finder-credits small text-secondary mt-3 mb-0">Listings don’t confirm stock. Shop data from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>. City search and weather by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a>.</p>
+</div>

@@ -1,0 +1,92 @@
+<section class="crate" aria-labelledby="crate-heading">
+  <div class="crate-bar">
+    <h2 id="crate-heading"><span class="crate-section-number" aria-hidden="true">SA</span> The listening crate</h2>
+    <button type="button" class="btn btn-outline-secondary crate-toggle" aria-controls="crate-body" [attr.aria-expanded]="expanded()" (click)="expanded.set(!expanded())">{{ expanded() ? 'Hide picks' : 'Explore picks' }} <span aria-hidden="true">{{ expanded() ? '−' : '+' }}</span></button>
+    <span class="crate-bar-index" aria-hidden="true">FROM THE ARCHIVE</span>
+  </div>
+  <div id="crate-body" [class.crate-expanded]="expanded()">
+    @if (picks(); as records) {
+      @if (active(); as release) {
+        <div class="btn-group crate-tabs" role="tablist" aria-label="Featured release sections" (keydown)="moveTab($event)">
+          @for (tab of tabs; track tab) {
+            <button #crateTab type="button" class="btn btn-sm" role="tab" [id]="'crate-tab-' + tab"
+              [attr.aria-controls]="'crate-pane-' + tab" [attr.aria-selected]="activeTab() === tab"
+              [attr.tabindex]="activeTab() === tab ? 0 : -1" (click)="activeTab.set(tab)">{{ tab }}</button>
+          }
+        </div>
+        <div class="crate-controls">
+          <span class="crate-count" aria-live="polite">{{ index() + 1 }} / {{ records.length }} <span> · EDITOR’S PICKS</span></span>
+          @if (records.length > 1) {
+            <div class="btn-group" role="group" aria-label="Flip through editions">
+              <button type="button" class="btn btn-outline-secondary crate-arrow" aria-label="Previous featured edition" (click)="flip(-1)">←</button>
+              <button type="button" class="btn btn-outline-secondary crate-arrow" aria-label="Next featured edition" (click)="flip(1)">→</button>
+            </div>
+          }
+        </div>
+        @for (tab of tabs; track tab) {
+          <section #cratePane class="crate-pane" [class.crate-resource]="tab !== 'Picks'" role="tabpanel" [id]="'crate-pane-' + tab"
+            [attr.aria-labelledby]="'crate-tab-' + tab" [hidden]="activeTab() !== tab" tabindex="0">
+            @if (activeTab() === tab) {
+              @if (tab !== 'Picks') {
+                <header class="crate-summary" aria-live="polite">
+                  <p>{{ artists(release) }}</p>
+                  <a [routerLink]="['/releases', release.id]" [state]="catalogueHistory()">{{ release.title || 'Untitled release' }}</a>
+                </header>
+              }
+              @switch (tab) {
+                @case ('Picks') {
+                  <article class="spotlight" aria-label="Featured edition">
+                    <div class="spotlight-body">
+                      <app-release-cover size="featured" [releaseId]="release.id" [sourceId]="release.discogs_release_id" [title]="release.title || 'Untitled release'"><span class="cover-placeholder" aria-hidden="true">SIDE A</span></app-release-cover>
+                      <div class="spotlight-text release-cover-text" aria-live="polite" aria-atomic="true">
+                        <p class="spotlight-meta"><span>{{ release.genres[0] || 'Vinyl' }}</span><span>{{ release.year ?? 'Undated' }}</span></p>
+                        <h3><a class="stretched-link" [routerLink]="['/releases', release.id]" [state]="catalogueHistory()" [title]="release.title || 'Untitled release'">{{ release.title || 'Untitled release' }}</a></h3>
+                        <p class="spotlight-artist">{{ artists(release) }}</p>
+                      </div>
+                    </div>
+                    <p class="spotlight-action" aria-hidden="true">View edition <span>↗</span></p>
+                  </article>
+                  @if (records.length > 1) {
+                    <div class="crate-index">
+                      <h3 id="crate-index-title">In this selection</h3>
+                      <ol class="list-unstyled mb-0" aria-labelledby="crate-index-title">
+                        @for (pick of records; track pick.id; let position = $index) {
+                          <li>
+                            <button type="button" class="crate-index-button" [attr.aria-pressed]="index() === position" (click)="index.set(position)">
+                              <span class="crate-index-number" aria-hidden="true">0{{ position + 1 }}</span>
+                              <span class="crate-index-text"><strong>{{ pick.title || 'Untitled release' }}</strong><small>{{ artists(pick) }}</small></span>
+                              <span class="crate-index-number" aria-hidden="true">{{ pick.year ?? '—' }}</span>
+                            </button>
+                          </li>
+                        }
+                      </ol>
+                    </div>
+                  }
+                }
+                @case ('Links') {
+                  <app-edition-reference [edition]="release" />
+                  @if (release.artists[0]?.name; as artist) {
+                    <a class="crate-artist-link" routerLink="/releases" [queryParams]="{ q: artist.slice(0, 120) }">More by this artist <span aria-hidden="true">↗</span></a>
+                  }
+                }
+                @case ('Market') {
+                  @for (marketRelease of [release]; track marketRelease.id) {
+                    <div class="crate-market">
+                      <a class="crate-artist-link mb-2" routerLink="/record-shops" [state]="catalogueHistory()">Find record shops <span aria-hidden="true">↗</span></a>
+                      <app-release-market-map [market]="marketRelease.country" />
+                      @if (market(); as country) { <app-crate-market-profile [country]="country" /> }
+                    </div>
+                  }
+                }
+              }
+            }
+          </section>
+        }
+      } @else {
+        <p class="crate-message">No featured editions available. You can still search the full catalogue.</p>
+      }
+    } @else {
+      <p class="crate-message" role="status">Loading featured editions…</p>
+    }
+  </div>
+</section>

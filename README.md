@@ -4,6 +4,10 @@ A Flask and MongoDB REST API for browsing vinyl release editions, exploring trac
 
 **Student:** Weiqi Luo | **Student ID:** B01089309
 
+## Side A — CW2 frontend
+
+The Angular and Bootstrap application is in [`frontend/`](frontend/). Follow the [frontend setup guide](frontend/README.md) to run it with this Flask API and an isolated MongoDB database. See the [API summary](docs/CW2-API-SUMMARY.md) and [testing notes](docs/CW2-TESTING.md) for the CW2 extensions. The separate coursework submission files are not tracked here.
+
 ## Dataset
 
 Release metadata comes from the official Discogs release dump. The prepared dataset contains:
