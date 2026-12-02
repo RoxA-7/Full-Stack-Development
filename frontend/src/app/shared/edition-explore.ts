@@ -71,8 +71,7 @@ import { remote } from '../core/remote-state';
     @media (min-width: 1200px) and (min-height: 440px) {
       .explore { display: flex; flex-direction: column; height: 100%; }
       .explore header { flex: none; }
-      .explore-scroll { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; padding-right: .2rem; }
-      .explore-scroll::-webkit-scrollbar { display: none; }
+      .explore-scroll { overflow-y: auto; overscroll-behavior: contain; padding-right: .2rem; }
       @container edition-explore (max-height: 91px) { .explore { display: none; } }
     }
   `,

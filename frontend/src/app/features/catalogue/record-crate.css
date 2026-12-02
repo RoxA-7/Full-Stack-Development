@@ -56,9 +56,7 @@
   .crate-index h3 { block-size: 1.55rem; }
   .crate-index-button { block-size: 2.55rem; padding-block: .2rem; }
   .crate-index-text > * { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .crate-resource { min-height: 0; overflow-y: auto; overscroll-behavior-y: contain; scrollbar-width: thin; scrollbar-color: #a48971 transparent; }
-  #crate-pane-Market { scrollbar-width: none; }
-  #crate-pane-Market::-webkit-scrollbar { display: none; }
+  .crate-resource { min-height: 0; overflow-y: auto; overscroll-behavior-y: contain; }
 }
 .crate-artist-link { display: flex; justify-content: space-between; gap: .5rem; margin-top: .55rem; color: var(--accent-dark); font-size: .79rem; font-weight: 650; text-underline-offset: .15em; }
 /* Only expose complete rows within the space left by the library and crate controls. */

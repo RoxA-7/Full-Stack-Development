@@ -38,7 +38,7 @@ export class Discussion {
   protected readonly error = signal('');
   protected readonly editingId = signal<string | null>(null);
   protected readonly confirmId = signal<string | null>(null);
-  protected readonly showExamples = signal(false);
+  protected readonly showExamples = toSignal(this.query.pipe(map(query => query.examples)), { requireSync: true });
   protected readonly draft = new FormControl('', { nonNullable: true, validators: [Validators.maxLength(1000)] });
   protected readonly commentForm = new FormGroup({ text: this.draft });
   protected readonly prompt = inject(AccountPrompt);
@@ -70,12 +70,15 @@ export class Discussion {
 
   protected cancelEdit(): void { this.editingId.set(null); this.draft.reset(); this.error.set(''); }
 
-  protected changeExamples(enabled: boolean): void {
-    this.showExamples.set(enabled);
-    this.changePage(1);
+  protected changeExamples(examples: boolean): void {
+    this.confirmId.set(null);
+    this.query.next({ page: 1, examples });
   }
 
-  protected changePage(page: number): void { this.confirmId.set(null); this.query.next({ page, examples: this.showExamples() }); }
+  protected changePage(page: number): void {
+    this.confirmId.set(null);
+    this.query.next({ ...this.query.value, page });
+  }
   protected retry(): void { this.query.next(this.query.value); }
 
   protected submit(): void {

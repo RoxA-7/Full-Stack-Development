@@ -80,7 +80,7 @@ def authenticate(page, name, password, *, register=False):
     expect(page.get_by_role('button', name='Sign out')).to_be_visible()
 
 
-def usability_checks(browser, base, release_url, discussion_url, db):
+def catalogue_checks(browser, base, release_url, discussion_url, db):
     # Insert public-only pagination fixtures in the disposable test database.
     db.releases.insert_many([{'title': f'Keyboard Test {index:02}', 'artists': [{'name': 'Fixture'}],
                               'country': 'UK', 'genres': ['Electronic'], 'styles': [], 'formats': [], 'labels': [], 'tracks': []}
@@ -117,9 +117,12 @@ def usability_checks(browser, base, release_url, discussion_url, db):
         if url == release_url:
             region = page.get_by_role('region', name='Scrollable track table')
             expect(region).to_be_visible()
+            expect(region).to_have_css('scrollbar-width', 'none')
             assert region.evaluate('(e) => e.scrollWidth > e.clientWidth')
             region.focus()
             expect(region).to_be_focused()
+            region.press('ArrowRight')
+            page.wait_for_function("document.querySelector('.track-panel').scrollLeft > 0")
     page.goto(base + '/releases?q=Keyboard+Test')
     toggle = page.get_by_role('button', name='Refine catalogue')
     expect(toggle).to_have_attribute('aria-expanded', 'false')
@@ -131,7 +134,7 @@ def usability_checks(browser, base, release_url, discussion_url, db):
     expect(page.get_by_text('0 matching editions')).to_be_visible()
     page.get_by_role('button', name='Rock', exact=True).click()
     expect(page.get_by_text('13 matching editions')).to_be_visible()
-    passed('UX-02', '320 px layout, local table scroll, expandable filters and reversible quick genres')
+    passed('UX-02', '320 px layout, scrollbar-free keyboard scrolling in the track table, expandable filters and reversible quick genres')
     page.close()
 
     # Begin with two editions to verify that missing picks do not prevent browsing.
@@ -380,7 +383,10 @@ def usability_checks(browser, base, release_url, discussion_url, db):
     assert parse_qs(urlsplit(page.url).query) == {'q': ['Keyboard Test'], 'genre': ['Electronic'], 'direction': ['desc']}
     page.close()
     passed('UX-09', 'returning from a reloaded edition restores catalogue search, filters, sort, page and focus')
+    return featured_id
 
+
+def edition_discussion_checks(browser, base, release_url, discussion_url, db):
     page = browser_page(browser, viewport={'width': 1440, 'height': 900})
     map_requests = []
     def block_map(route):
@@ -524,6 +530,8 @@ def usability_checks(browser, base, release_url, discussion_url, db):
     source = db.releases.find_one({'_id': rid})
     long_tracks = [{'_id': ObjectId(), 'title': f'Shortcut track {i}', 'position': f'A{i}', 'order': i, 'comments': []} for i in range(1, 13)]
     long_tracks[10]['comments'] = [{'_id': ObjectId(), 'username': 'fixture_listener', 'text': 'Visible fixture note.', 'is_demo': False} for _ in range(8)]
+    long_tracks[10]['comments'].append({'_id': ObjectId(), 'username': 'demo_listener', 'text': 'Generated fixture note.',
+        'created_at': '2026-01-01T00:00:00Z', 'is_demo': True})
     def clone_with_tracks(tracks):
         clone = {k: v for k, v in source.items() if k not in {'_id', 'discogs_release_id'}}
         return db.releases.insert_one({**clone, 'tracks': tracks}).inserted_id
@@ -558,9 +566,30 @@ def usability_checks(browser, base, release_url, discussion_url, db):
     assert overlay.bounding_box()['y'] + overlay.bounding_box()['height'] < page.locator('.site-footer').bounding_box()['y']
     page.keyboard.press('Escape')
     expect(single_listing).to_be_focused()
-    page.goto(f'{base}/releases/{long_id}/tracks/{long_tracks[10]["_id"]}?tracks=2')
+    long_discussion = f'{base}/releases/{long_id}/tracks/{long_tracks[10]["_id"]}'
+    page.goto(long_discussion + '?tracks=2')
     expect(active_context).to_contain_text('Discussion')
+    demo_toggle = page.get_by_role('checkbox', name='Include clearly labelled demonstration comments')
+    demo_badge = page.get_by_text(re.compile(r'^Demo .* generated$'))
+    comment_pages = page.get_by_role('navigation', name='Comment pages')
+    expect(demo_toggle).not_to_be_checked()
     expect(page.get_by_text('Visible fixture note.')).to_have_count(8)
+    expect(demo_badge).to_have_count(0)
+    demo_toggle.check()
+    expect(demo_badge).to_be_visible()
+    expect(comment_pages.get_by_text('Page 1 of 2')).to_be_visible()
+    page_two = f'{base}/api/v1/releases/{long_id}/tracks/{long_tracks[10]["_id"]}/comments?page=2&per_page=8'
+    page.route(page_two, lambda route: route.fulfill(status=503, json={}), times=1)
+    comment_pages.get_by_role('button', name='Next').click()
+    expect(page.get_by_role('button', name='Try again')).to_be_visible()
+    expect(demo_toggle).to_be_checked()
+    with page.expect_response(page_two):
+        page.get_by_role('button', name='Try again').click()
+    expect(comment_pages.get_by_text('Page 2 of 2')).to_be_visible()
+    demo_toggle.uncheck()
+    expect(page.get_by_text('Visible fixture note.')).to_have_count(8)
+    expect(demo_badge).to_have_count(0)
+    expect(comment_pages).to_have_count(0)
     page.locator('.edition-main').evaluate('el => el.scrollTop = el.scrollHeight')
     context.get_by_role('button', name='Back to discussion').click()
     expect(page.locator('#discussion-heading')).to_be_focused()
@@ -579,9 +608,10 @@ def usability_checks(browser, base, release_url, discussion_url, db):
     expect(long_track_table.get_by_role('link', name='Shortcut track 11', exact=True)).to_be_visible()
     assert track_pages[long_track_path] == ['1', '2', '1', '2', '1']
     page.close()
-    passed('UX-06', 'track overlay shares a pending or loaded table page one, loads other pages on demand, and preserves rail bounds and navigation')
+    passed('UX-06', 'track overlay shares page one and preserves rail navigation; demo comment filtering, paging and retry stay in sync')
 
-    pick = db.releases.find_one({'title': 'Bitches Brew'})
+
+def pressing_and_market_checks(browser, base, db, pick):
     alternatives = db.releases.insert_many([{**{k: v for k, v in pick.items() if k != '_id'},
         'discogs_release_id': source, 'title': title, 'country': market, 'year': year,
         'labels': [{'name': 'Columbia', 'catalogue_number': code}],
@@ -757,6 +787,8 @@ def usability_checks(browser, base, release_url, discussion_url, db):
     page.close()
     passed('UX-11', 'market preview cancels and disposes on close, reopens successfully; two continent maps, provenance, exact counts and whole-release track profile')
 
+
+def shop_checks(browser, edition_url):
     page = browser_page(browser, viewport={'width': 390, 'height': 820})
     weather_endpoint = re.compile(r'^https://api\.open-meteo\.com/v1/forecast\?')
     city_style = 'https://tiles.openfreemap.org/styles/liberty'
@@ -798,7 +830,7 @@ def usability_checks(browser, base, release_url, discussion_url, db):
     page.route(re.compile(r'^https://api\.frankfurter\.dev/v2/rates\?'), lambda route: route.fulfill(
         headers={'Access-Control-Allow-Origin': '*'}, json=[{'date': '2026-12-02', 'base': 'GBP', 'quote': 'CNY', 'rate': 8.5}]))
     page.route(re.compile(r'^https://geocoding-api\.open-meteo\.com/v1/search\?'), cities)
-    page.goto(f"{base}/releases/{pick['_id']}")
+    page.goto(edition_url)
     launch = page.get_by_role('link', name='Find record shops')
     expect(launch).to_be_visible()
     assert not sent and not searches and not shops
@@ -898,10 +930,13 @@ def usability_checks(browser, base, release_url, discussion_url, db):
     page.close()
     passed('UX-12', 'slow and repeat Locate; aligned map and list; independent weather and retry; dated currency conversion resets on edit and reopen')
 
+
+def external_resource_checks(browser, base, pressing_id, featured_id):
+    edition_url = f'{base}/releases/{pressing_id}'
     page = browser_page(browser, viewport={'width': 320, 'height': 820})
     article_calls = []
     page.on('request', lambda request: article_calls.append(request.url) if 'generator=search' in request.url else None)
-    page.goto(f"{base}/releases/{pick['_id']}")
+    page.goto(edition_url)
     references = page.get_by_role('button', name='References', exact=True)
     references.click()
     reference_dialog = page.get_by_role('dialog', name='References')
@@ -943,7 +978,7 @@ def usability_checks(browser, base, release_url, discussion_url, db):
     asset = 'https://i.discogs.com/mock-cover.jpg'
     primary = {'image_url': asset, 'thumbnail_url': asset, 'source_url': 'https://www.discogs.com/release/37006'}
     page.route(re.compile(r'/api/v1/releases/[a-f0-9]{24}/artwork$'), lambda route: route.fulfill(json={
-        'data': primary if f"/{pick['_id']}/" in route.request.url else
+        'data': primary if f'/{pressing_id}/' in route.request.url else
         {**primary, 'source_url': 'https://www.discogs.com/release/111692'} if f'/{featured_id}/' in route.request.url else None}))
     page.route(asset, lambda route: route.fulfill(content_type='image/svg+xml',
         body='<svg xmlns="http://www.w3.org/2000/svg" width="150" height="150"><rect width="150" height="150" fill="#333"/></svg>'))
@@ -953,7 +988,7 @@ def usability_checks(browser, base, release_url, discussion_url, db):
     expect(cover).to_be_visible()
     expect(catalogue.get_by_role('link', name='View original Discogs release: Bitches Brew', exact=True)).to_have_attribute('href', 'https://www.discogs.com/release/37006')
     expect(page.get_by_role('article', name='Featured edition').get_by_role('img')).to_be_visible()
-    page.goto(f"{base}/releases/{pick['_id']}")
+    page.goto(edition_url)
     expect(page.get_by_role('img', name='Discogs cover for Bitches Brew', exact=True)).to_be_visible()
     page.route(asset, lambda route: route.abort())
     page.reload()
@@ -1075,7 +1110,9 @@ def library_checks(base, owner, other, release_url, discussion_url, password, db
     market = crate.get_by_role('tabpanel', name='Market')
     expect(market.get_by_role('link', name='Find record shops')).to_be_visible()
     crate.get_by_role('tab', name='Links').click()
-    expect(crate.get_by_role('tabpanel', name='Links').get_by_role('link', name='More by this artist')).to_be_visible()
+    links_pane = crate.get_by_role('tabpanel', name='Links')
+    expect(links_pane).to_have_css('scrollbar-width', 'none')
+    expect(links_pane.get_by_role('link', name='More by this artist')).to_be_visible()
     expect(owner.get_by_role('dialog')).to_have_count(0)
     crate.get_by_role('tab', name='Picks').click()
     expect(pick).to_be_in_viewport()
@@ -1124,14 +1161,46 @@ def library_checks(base, owner, other, release_url, discussion_url, password, db
     library.get_by_role('button', name='Favorites', exact=True).click()
     owner_id = db.users.find_one({'username': 'first_member'})['_id']
     more = [ObjectId() for _ in range(12)]
-    db.libraries.update_one({'_id': owner_id}, {'$set': {'favorites': more}})
+    release_id = ObjectId(urlsplit(release_url).path.rsplit('/', 1)[-1])
+    db.libraries.update_one({'_id': owner_id}, {'$set': {'favorites': more, 'track_lists': [{
+        'id': ObjectId(), 'name': 'Long preview fixture',
+        'tracks': [{'release_id': release_id, 'track_id': track_id} for track_id in more],
+    }]}})
+    owner.evaluate("entries => sessionStorage.setItem('side-a.recent-editions', JSON.stringify(entries))", [
+        {'id': str(row), 'title': f'Recent fixture {i}', 'year': None, 'country': None}
+        for i, row in enumerate(more, start=1)
+    ])
     owner.reload()
-    expect(favorites.get_by_role('listitem')).to_have_count(12)
-    favorites.hover()
-    owner.mouse.wheel(0, 220)
-    owner.wait_for_function("document.querySelector('.library-scroll').scrollTop > 0")
-    assert owner.locator('.crate-panel').evaluate('(el) => el.scrollTop') == 0
-    db.libraries.update_one({'_id': owner_id}, {'$set': {'favorites': []}})
+    owner.set_viewport_size({'width': 1280, 'height': 536})
+    for tab, region_name in [('Favorites', 'Browse favorites'), ('Playlists', 'Browse playlist tracks'),
+                             ('Recently viewed', 'Recently viewed editions')]:
+        library.get_by_role('button', name=tab, exact=True).click()
+        region = library.get_by_role('region', name=region_name)
+        entries = region.get_by_role('listitem')
+        expect(entries).to_have_count(12)
+        expect(region).to_have_css('scrollbar-width', 'none')
+        expect(entries.last).not_to_be_in_viewport()
+        assert region.evaluate('(el) => el.scrollTop') == 0
+        if tab == 'Favorites':
+            region.hover()
+            owner.mouse.wheel(0, 900)
+        else:
+            region.press('End')
+        expect(entries.last).to_be_in_viewport(ratio=.98)
+        assert owner.locator('.crate-panel').evaluate('(el) => el.scrollTop') == 0
+    owner.set_viewport_size({'width': 1280, 'height': 440})
+    library.get_by_role('button', name='Favorites', exact=True).click()
+    library.get_by_role('button', name='Manage library').click()
+    expect(manager).to_have_css('scrollbar-width', 'none')
+    saved_entries = manager.get_by_role('list', name='Saved editions').get_by_role('listitem')
+    expect(saved_entries).to_have_count(12)
+    last_saved = saved_entries.last
+    expect(last_saved).not_to_be_in_viewport()
+    last_saved.scroll_into_view_if_needed()
+    expect(last_saved).to_be_in_viewport(ratio=1)
+    owner.keyboard.press('Escape')
+    db.libraries.update_one({'_id': owner_id}, {'$set': {'favorites': [], 'track_lists': []}})
+    owner.evaluate("sessionStorage.removeItem('side-a.recent-editions')")
     owner.reload()
     owner.set_viewport_size({'width': 1280, 'height': 440})
     expect(owner.locator('.crate-panel')).to_have_css('overflow-y', 'clip')
@@ -1145,7 +1214,7 @@ def library_checks(base, owner, other, release_url, discussion_url, password, db
     owner.keyboard.press('Escape')
     owner.set_viewport_size({'width': 1280, 'height': 720})
     db.releases.delete_one({'_id': pick_id})
-    passed('LIB-02', 'owner-scoped management, fixed-height empty library, wheel scroll confined to the list, and mobile library at 320 px')
+    passed('LIB-02', 'owner-scoped management, all three preview lists and Manage scroll without visible bars, and mobile library fits at 320 px')
 
 
 def browser_checks(base, admin_password, db):
@@ -1259,7 +1328,12 @@ def browser_checks(base, admin_password, db):
         passed('LIVE-06', 'author deletes their own comment; reload verifies session restores before logout and stays signed out after')
 
         library_checks(base, visitor, second_member, release_url, discussion_url, member_password, db)
-        usability_checks(browser, base, release_url, discussion_url, db)
+        featured_id = catalogue_checks(browser, base, release_url, discussion_url, db)
+        edition_discussion_checks(browser, base, release_url, discussion_url, db)
+        pressing = db.releases.find_one({'discogs_release_id': 37006})
+        pressing_and_market_checks(browser, base, db, pressing)
+        shop_checks(browser, f"{base}/releases/{pressing['_id']}")
+        external_resource_checks(browser, base, pressing['_id'], featured_id)
         admin.goto(release_url)
         admin.get_by_role('link', name='Edit track: Groove Revised').click()
         admin.get_by_role('button', name='Delete track').click()

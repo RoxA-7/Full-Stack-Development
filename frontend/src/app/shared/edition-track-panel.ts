@@ -35,8 +35,7 @@ interface TrackEntry { track: Track; page: number; }
   `,
   styles: `
     :host { display: flex; flex-direction: column; min-height: 0; }
-    .track-panel-scroll { min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
-    .track-panel-scroll::-webkit-scrollbar { display: none; }
+    .track-panel-scroll { min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
     .track-panel-scroll:focus-visible, li a:focus-visible { outline-offset: -2px; }
     li + li { border-top: 1px solid var(--line); }
     li a { display: grid; grid-template-columns: minmax(1.35rem, auto) minmax(0, 1fr) auto; gap: .35rem; padding: .44rem .55rem; color: var(--ink); font-weight: 650; font-size: .79rem; text-decoration: none; }

@@ -54,9 +54,9 @@ h1, h2 { font-family: var(--serif); letter-spacing: -.045em; }
 .header-username { color: var(--dark-muted); }
 .site-header .btn-outline-secondary { --bs-btn-color: var(--dark-ink); --bs-btn-border-color: var(--dark-line); --bs-btn-hover-color: var(--dark-ink); --bs-btn-hover-bg: #382820; --bs-btn-hover-border-color: var(--dark-muted); --bs-btn-active-color: var(--dark-ink); --bs-btn-active-bg: #382820; --bs-btn-disabled-color: var(--dark-muted); }
 #main-content { min-width: 0; overflow: auto; overscroll-behavior-y: contain; scroll-padding-block: .75rem; }
-/* Hide the visual scrollbar without changing wheel, touch or keyboard scrolling. */
-#main-content, .catalogue-body, .catalogue-layout .results,
-.catalogue-layout .filter-panel, .catalogue-layout .crate-panel { scrollbar-width: none; }
+/* Hide scrollbars throughout Side A without changing native scrolling. */
+:where(html, body, app-root, app-root *) { scrollbar-width: none; }
+:where(html, body, app-root, app-root *)::-webkit-scrollbar { display: none; }
 #main-content:has(> app-catalogue) { overflow: hidden; }
 app-catalogue { display: block; height: 100%; }
 .skip-link { position: fixed; z-index: 9; left: .75rem; top: .75rem; padding: .6rem 1rem; background: var(--panel); transform: translateY(-200%); }
