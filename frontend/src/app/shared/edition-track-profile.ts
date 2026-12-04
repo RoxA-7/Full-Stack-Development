@@ -48,6 +48,8 @@ import { remote, RemoteState } from '../core/remote-state';
     dd { margin: 0; font: var(--edition-fact-font, 700 1.05rem/1.25 var(--serif)); }
     dd small { display: block; color: var(--muted); font: var(--edition-fact-note-font, 500 .72rem/1.3 system-ui, sans-serif); }
     .side-list { display: flex; flex-wrap: wrap; gap: .15rem .45rem; }
+    .desktop-profile dl { row-gap: .5rem; }
+    .desktop-profile dd { font-size: 1rem; line-height: 1.2; }
     @media (max-width: 1199.98px), (max-height: 439.98px) {
       .desktop-profile { display: none; }
       .narrow-profile { display: block; }

@@ -30,6 +30,7 @@ app-root { display: grid; height: 100vh; height: 100dvh; grid-template-rows: aut
 h1, h2 { font-family: var(--serif); letter-spacing: -.045em; }
 .app-container { max-width: 1310px; padding-inline: clamp(1rem, 4.5vw, 3rem); }
 .archive-frame { width: 100%; max-width: 1840px; margin-inline: auto; padding-inline: clamp(1rem, 2vw, 2.25rem); }
+.shell-frame { width: 100%; padding-left: max(.75rem, env(safe-area-inset-left)); padding-right: max(.75rem, env(safe-area-inset-right)); }
 .site-header { border-top: 4px solid var(--accent); border-bottom: 1px solid var(--ink); background: var(--ink); color: var(--dark-ink); }
 .site-header :is(a, button, input):focus-visible { outline: 2px solid var(--dark-highlight); outline-offset: 3px; box-shadow: none; }
 .site-nav { min-height: 66px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(16rem, 32rem) minmax(0, 1fr); align-items: center; gap: .7rem 1.35rem; padding-block: .62rem; }
@@ -240,6 +241,7 @@ app-archive-dialog .track-rail-actions .btn { font-size: .875rem; padding: .35re
 .editor-row { background: #f1e9db; border: 1px solid var(--line); border-radius: .22rem; padding: .8rem; min-width: 0; }
 .site-footer { border-top: 1px solid var(--line); padding-top: .8rem; padding-bottom: max(.8rem, env(safe-area-inset-bottom)); color: var(--muted); font-size: .82rem; }
 .site-footer strong { color: var(--ink); }
+.footer-source { margin-inline-start: auto; text-align: end; }
 .shop-map-pin[aria-current='true'] { outline: 2px solid var(--accent-dark); outline-offset: 2px; }
 /* Position MapLibre canvases and the shop markers without its default control stylesheet. */
 :is(.market-canvas, .shop-map-canvas) .maplibregl-canvas { position: absolute; top: 0; left: 0; }
@@ -254,7 +256,7 @@ app-archive-dialog .track-rail-actions .btn { font-size: .875rem; padding: .35re
   app-release-detail:has(> app-edition-layout), app-track-discussion:has(> app-edition-layout) { display: block; height: 100%; }
 }
 @media (max-width: 960px) {
-  .site-nav { grid-template-columns: auto minmax(12rem, 1fr) auto; column-gap: .75rem; }
+  .site-nav { grid-template-columns: minmax(0, 1fr) minmax(12rem, 46%) minmax(0, 1fr); column-gap: .75rem; }
   .brand-subtitle { display: none; }
 }
 @media (max-width: 767.98px) {
@@ -275,7 +277,7 @@ app-archive-dialog .track-rail-actions .btn { font-size: .875rem; padding: .35re
 }
 @media (max-width: 570px) {
   .site-footer { padding-top: .45rem; padding-bottom: max(.45rem, env(safe-area-inset-bottom)); font-size: .72rem; }
-  .site-footer > .archive-frame { row-gap: .12rem !important; }
+  .site-footer > .shell-frame { row-gap: .12rem !important; }
   .header-actions { gap: .25rem .6rem; }
   .header-username { display: none; }
   .genre-strip { gap: .24rem; }

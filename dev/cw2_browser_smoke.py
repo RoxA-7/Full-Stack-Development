@@ -33,6 +33,7 @@ def passed(test, message):
 
 def browser_page(browser, **options):
     page = browser.new_page(**options)
+    page.emulate_media(reduced_motion='reduce')  # Keep fixed picks in tests unrelated to autoplay.
     cors = {'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'api-user-agent',
             'Access-Control-Allow-Methods': 'GET, OPTIONS'}
 
@@ -145,7 +146,6 @@ def catalogue_checks(browser, base, release_url, discussion_url, db):
         'country': 'UK & Europe', 'discogs_release_id': 662, 'genres': ['Electronic'],
         'styles': [], 'formats': [], 'labels': [], 'tracks': []})
     page = browser_page(browser, viewport={'width': 390, 'height': 850})
-    page.emulate_media(reduced_motion='reduce')
     page.goto(base + '/releases?q=Keyboard+Test')
     crate = page.get_by_role('region', name='The listening crate')
     explore = crate.get_by_role('button', name='Explore picks')
@@ -191,6 +191,20 @@ def catalogue_checks(browser, base, release_url, discussion_url, db):
         expect(page.get_by_text('13 matching editions')).to_be_visible()
         main = page.get_by_role('main')
         header, footer = page.locator('.site-header'), page.locator('.site-footer')
+        if width == 1280:
+            for edge_width in (1920, 1280, 820, 390, 320):
+                page.set_viewport_size({'width': edge_width, 'height': 650})
+                logo = header.locator('.brand').bounding_box()
+                actions = header.locator('.header-actions').bounding_box()
+                footer_left = footer.locator('.shell-frame > span').first.bounding_box()
+                footer_right = footer.locator('.footer-source').bounding_box()
+                search = header.get_by_role('search').bounding_box()
+                assert abs(logo['x'] - footer_left['x']) < 1 and 8 <= logo['x'] <= 16, edge_width
+                assert abs(edge_width - 12 - actions['x'] - actions['width']) < 1, edge_width
+                assert abs(edge_width - 12 - footer_right['x'] - footer_right['width']) < 1, edge_width
+                assert abs(2 * search['x'] + search['width'] - edge_width) < 1, edge_width
+                assert logo['x'] + logo['width'] < actions['x'], edge_width
+            page.set_viewport_size({'width': width, 'height': 650})
         initial = (header.bounding_box(), footer.bounding_box())
         assert initial[0]['y'] == 0 and abs(initial[1]['y'] + initial[1]['height'] - 650) < 1
         pager = page.get_by_role('navigation', name='Release pages')
@@ -230,7 +244,7 @@ def catalogue_checks(browser, base, release_url, discussion_url, db):
         expect(sign_in).to_be_focused()
         expect(pager.get_by_text('Page 2 of 2')).to_be_visible()
         page.close()
-    passed('UX-04', 'header, footer and pager stay fixed as results scroll; desktop rails fill the available height')
+    passed('UX-04', 'header and footer align to the page edges from 320 to 1920 px; centred search, fixed bars and desktop rails')
 
     # Supply all five picks for the desktop layout and a separate pressing-provenance fixture.
     db.releases.insert_many([{'title': title, 'artists': [{'name': artist}], 'year': year, 'country': market,
@@ -311,7 +325,8 @@ def catalogue_checks(browser, base, release_url, discussion_url, db):
     expect(page).to_have_url(re.compile(r'q=Keyboard(?:%20|\+)Test(?:%20|\+)10.*direction=desc'))
     expect(page.get_by_text('1 matching editions')).to_be_visible()
     page.close()
-    passed('UX-05', 'fixed rails and reading links; Picks fit at five desktop heights, all five editions are selectable at 900 px, arrows wrap, and reload preserves the order; search preserves sort order')
+    verify_picks_rotation(browser, base, expected_picks)
+    passed('UX-05', 'Picks fit at five desktop heights; seven-second autoplay, synchronized selection, pauses and wrap; fixed rails and URL sorting')
 
     page = browser_page(browser, viewport={'width': 1280, 'height': 650})
     stats_requests = []
@@ -384,6 +399,55 @@ def catalogue_checks(browser, base, release_url, discussion_url, db):
     page.close()
     passed('UX-09', 'returning from a reloaded edition restores catalogue search, filters, sort, page and focus')
     return featured_id
+
+
+def verify_picks_rotation(browser, base, titles):
+    page = browser_page(browser, viewport={'width': 1440, 'height': 900})
+    page.clock.install()
+    page.goto(base + '/releases')
+    crate = page.get_by_role('region', name='The listening crate')
+    card = crate.get_by_role('article', name='Featured edition')
+    count = crate.locator('.crate-count')
+    selected = crate.get_by_role('list', name='In this selection').get_by_role('button', pressed=True)
+
+    def expect_pick(index):
+        expect(card.get_by_role('link', name=titles[index], exact=True)).to_be_visible()
+        expect(selected).to_contain_text(titles[index])
+        expect(count).to_contain_text(f'{index + 1} / {len(titles)}')
+
+    expect_pick(0)
+    page.clock.fast_forward(7000)
+    expect_pick(0)  # Reduced motion keeps the manual controls available without rotating.
+    page.emulate_media(reduced_motion='no-preference')
+    expect(count).to_have_attribute('aria-live', 'off')
+    page.clock.fast_forward(6000)
+    expect_pick(0)
+    page.clock.fast_forward(1000)
+    expect_pick(1)
+    card.hover()
+    page.clock.fast_forward(8000)
+    expect_pick(1)
+    page.mouse.move(2, 2)
+    next_pick = crate.get_by_role('button', name='Next featured edition')
+    next_pick.press('Enter')
+    expect_pick(2)
+    page.clock.fast_forward(8000)
+    expect_pick(2)  # Focus inside the crate pauses rotation, even after a manual flip.
+    for tab in ('Links', 'Market'):
+        crate.get_by_role('tab', name=tab).click()
+        page.mouse.move(2, 2)
+        page.get_by_role('heading', name='Release editions').focus()
+        page.clock.fast_forward(8000)
+        expect(crate.get_by_role('tabpanel', name=tab).get_by_role('link', name=titles[2], exact=True)).to_be_visible()
+    crate.get_by_role('tab', name='Picks').click()
+    page.mouse.move(2, 2)
+    page.get_by_role('heading', name='Release editions').focus()
+    expect(count).to_have_attribute('aria-live', 'off')
+    expect_pick(2)
+    for index in (3, 4, 0):
+        page.clock.fast_forward(7000)
+        expect_pick(index)
+    page.close()
 
 
 def edition_discussion_checks(browser, base, release_url, discussion_url, db):

@@ -1,4 +1,6 @@
-<section class="crate" aria-labelledby="crate-heading">
+<section class="crate" aria-labelledby="crate-heading"
+  (pointerenter)="hovered.set($event.pointerType === 'mouse')" (pointerleave)="hovered.set(false)"
+  (focusin)="focusInside.set(true)" (focusout)="leaveFocus($event)">
   <div class="crate-bar">
     <h2 id="crate-heading"><span class="crate-section-number" aria-hidden="true">SA</span> The listening crate</h2>
     <button type="button" class="btn btn-outline-secondary crate-toggle" aria-controls="crate-body" [attr.aria-expanded]="expanded()" (click)="expanded.set(!expanded())">{{ expanded() ? 'Hide picks' : 'Explore picks' }} <span aria-hidden="true">{{ expanded() ? '−' : '+' }}</span></button>
@@ -15,7 +17,7 @@
           }
         </div>
         <div class="crate-controls">
-          <span class="crate-count" aria-live="polite">{{ index() + 1 }} / {{ records.length }} <span> · EDITOR’S PICKS</span></span>
+          <span class="crate-count" [attr.aria-live]="rotating() ? 'off' : 'polite'">{{ index() + 1 }} / {{ records.length }} <span> · EDITOR’S PICKS</span></span>
           @if (records.length > 1) {
             <div class="btn-group" role="group" aria-label="Flip through editions">
               <button type="button" class="btn btn-outline-secondary crate-arrow" aria-label="Previous featured edition" (click)="flip(-1)">←</button>
@@ -38,7 +40,7 @@
                   <article class="spotlight" aria-label="Featured edition">
                     <div class="spotlight-body">
                       <app-release-cover size="featured" [releaseId]="release.id" [sourceId]="release.discogs_release_id" [title]="release.title || 'Untitled release'"><span class="cover-placeholder" aria-hidden="true">SIDE A</span></app-release-cover>
-                      <div class="spotlight-text release-cover-text" aria-live="polite" aria-atomic="true">
+                      <div class="spotlight-text release-cover-text" [attr.aria-live]="rotating() ? 'off' : 'polite'" aria-atomic="true">
                         <p class="spotlight-meta"><span>{{ release.genres[0] || 'Vinyl' }}</span><span>{{ release.year ?? 'Undated' }}</span></p>
                         <h3><a class="stretched-link" [routerLink]="['/releases', release.id]" [state]="catalogueHistory()" [title]="release.title || 'Untitled release'">{{ release.title || 'Untitled release' }}</a></h3>
                         <p class="spotlight-artist">{{ artists(release) }}</p>

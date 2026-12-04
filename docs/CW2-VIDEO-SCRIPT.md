@@ -7,7 +7,7 @@
 ## 录制前准备（不录）
 
 - 录前按 `docs/CW2-REVIEW-START.md` 检查 Flask、Angular 和演示数据库。用三个独立浏览器会话：游客、普通账号、管理员。后两者提前登录；演示账号弹窗时不输入密码，也不展示令牌或浏览器存储。
-- 游客从目录首页开始。在同一标签页打开一张唱片再返回，预先准备 `Recently viewed`。确认首页精选是 `Heart Of Glass`（Blondie，1979 年英国版）。普通账号准备一张尚未收藏的版本，歌单名用 `Late Night`。管理员只改自己的临时发行，准备 `Side A Demo Pressing`、`Demo Artist`、`A1`、`90` 秒，标题改为 `Side A Demo Pressing — Revised`。提前打开下面提到的代码文件。
+- 游客从目录首页开始。在同一标签页打开一张唱片再返回，预先准备 `Recently viewed`。确认首页精选是 `Heart Of Glass`（Blondie，1979 年英国版）。Picks 每 7 秒轮播；开场前刷新并把鼠标停在精选区，暂停在第一张。普通账号准备一张尚未收藏的版本，歌单名用 `Late Night`。管理员只改自己的临时发行，准备 `Side A Demo Pressing`、`Demo Artist`、`A1`、`90` 秒，标题改为 `Side A Demo Pressing — Revised`。提前打开下面提到的代码文件。
 - 把浏览器和编辑器的字调到录出来也能读。先试录对时；如果超过 4:50，先省略 `References` 的画面或评论编辑，不压缩 CRUD 和代码讲解。
 
 ## 0:00–0:23｜介绍项目
@@ -18,7 +18,7 @@
 
 ## 0:23–1:10｜游客：筛选、账号弹窗、最近浏览
 
-**画面：** 选 `Pop`，搜 `Blondie`，切一次排序。用右栏 `My Library` 里的 `Sign in` 打开弹窗，点 `Create an account`，然后按 `Esc`。点 `Recently viewed`，再从 Picks 打开 `Heart Of Glass` 英国版，展开左栏 `Track listing`。有余量才点 `References`。
+**画面：** 选 `Pop`，搜 `Blondie`，切一次排序。用右栏 `My Library` 里的 `Sign in` 打开弹窗，点 `Create an account`，然后按 `Esc`。点 `Recently viewed`；如果 Picks 已换片，先用名单选回 `Heart Of Glass`，再打开英国版并展开左栏 `Track listing`。有余量才点 `References`。
 
 **口播：** As a guest, I can filter by Pop and search for Blondie without clearing the genre. My Library stays in the same place before and after sign-in. I can switch to registration in this dialog and close it without losing my search. Recently viewed works without an account and stays in this browser tab. Here is the UK edition of Heart of Glass. The track list opens inside the left sidebar.
 

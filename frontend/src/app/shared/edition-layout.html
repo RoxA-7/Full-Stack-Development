@@ -10,8 +10,9 @@
 </div>
 <aside class="edition-rail edition-rail-left" aria-labelledby="edition-file-heading">
   <div class="edition-rail-intro">
+    @let title = edition.title || 'Untitled release';
     <h2 id="edition-file-heading">Edition file</h2>
-    <p class="edition-file-title"><a [routerLink]="['/releases', edition.id]" [state]="navigationState()">{{ edition.title || 'Untitled release' }}</a></p>
+    <p class="edition-file-title"><a [routerLink]="['/releases', edition.id]" [state]="navigationState()" [title]="title">{{ title }}</a></p>
     <p class="edition-file-artist">{{ artists(edition) }}</p>
     <nav class="edition-index" aria-label="Edition sections">
       @if (sectionAway()) {
